@@ -1,0 +1,419 @@
+@charset "UTF-8";
+
+:root {
+  --main-color: #1f5c45;
+  --strong-color: #d4f36b;
+  --background-color: #f1f5ea;
+
+  --bright-font-color: #cfe3d8;
+  --dark-font-color: #5f6b64;
+
+  --seed-icon-bg: #f2ebdd;
+  --sprout-icon-bg: #e3f0d5;
+  --tree-icon-bg: #d6e8dc;
+}
+
+body {
+  font-family: "Noto Sans KR", sans-serif;
+}
+
+.sr_only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* -------------------- */
+
+/* 화면 전체 */
+.main {
+  display: flex;
+  min-width: 320px;
+  min-height: 100dvh;
+}
+
+/* 모든 섹션 */
+section {
+  width: 50%;
+}
+
+/* -------------------- */
+
+/* 브랜드 섹션 */
+.brand_section {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  padding: clamp(24px, 4.44vw, 64px) clamp(16px, 4.44vw, 64px);
+  background-color: var(--main-color);
+}
+
+/* -------------------- */
+
+/* 브랜드 로고 */
+.brand_logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 로고 아이콘 */
+.logo_icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: clamp(44px, 3.33vw, 48px);
+  height: clamp(44px, 3.33vw, 48px);
+  border-radius: 12px;
+  background-color: var(--strong-color);
+}
+
+.logo_icon > svg {
+  width: clamp(28px, 2.22vw, 32px);
+  height: clamp(28px, 2.22vw, 32px);
+}
+
+/* 로고 워드마크 */
+.logo_wordmark {
+  width: clamp(90px, 8.33vw, 120px);
+}
+
+/* -------------------- */
+
+/* 컨셉 아이콘 목록 */
+.concept_icon_list {
+  display: flex;
+  align-self: center;
+  gap: clamp(32px, 3.33vw, 48px);
+}
+
+/* 컨셉 아이콘 항목 */
+.concept_icon_items {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 컨셉 아이콘 박스 */
+.concept_icon_box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: clamp(72px, 10vw, 144px);
+  height: clamp(72px, 10vw, 144px);
+  margin-bottom: clamp(8px, 0.83vw, 12px);
+}
+
+/* 꾸미기 점선 */
+.concept_icon_items:not(:last-child) > .concept_icon_box::after {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  transform: translateY(-50%);
+
+  content: "";
+  width: clamp(16px, 2.22vw, 32px);
+  border-bottom: 2px dashed var(--bright-font-color);
+}
+
+/* 컨셉 아이콘 */
+.concept_icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.concept_icon > svg {
+  width: 37.5%;
+  height: 37.5%;
+}
+
+/* 씨앗 */
+.concept_icon_seed {
+  width: 66.67%;
+  height: 66.67%;
+  background-color: var(--seed-icon-bg);
+}
+
+/* 새싹 */
+.concept_icon_sprout {
+  width: 83.33%;
+  height: 83.33%;
+  background-color: var(--sprout-icon-bg);
+}
+
+/* 나무 */
+.concept_icon_tree {
+  width: 100%;
+  height: 100%;
+  background-color: var(--tree-icon-bg);
+}
+
+/* 컨셉 아이콘 항목 텍스트 */
+.concept_icon_items > :nth-child(2) {
+  color: white;
+  font-size: clamp(14px, 1.25vw, 18px);
+  font-weight: bold;
+}
+
+.concept_icon_items > :nth-child(3) {
+  color: var(--bright-font-color);
+  font-size: 14px;
+}
+
+/* -------------------- */
+
+/* 브랜드 섹션 타이틀 */
+.brand_section_title {
+  padding-bottom: 24px;
+
+  color: white;
+  font-size: clamp(24px, 3.33vw, 48px);
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+.brand_section_title > span {
+  display: block;
+  color: var(--strong-color);
+}
+
+/* 브랜드 섹션 서브 타이틀 */
+.brand_section_subtitle {
+  color: var(--bright-font-color);
+  font-size: 15px;
+  word-break: keep-all;
+}
+
+/* -------------------- */
+
+/* 닉네임 섹션 */
+.nickname_section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: clamp(16px, 4.44vw, 64px);
+  background-color: var(--background-color);
+}
+
+/* -------------------- */
+
+/* 닉네임 입력 필드 */
+.nickname_form {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 2.22vw, 32px);
+
+  box-sizing: border-box;
+  width: clamp(320px, 60.56%, 420px);
+  padding: 0 16px;
+}
+
+/* -------------------- */
+
+/* 환영글 */
+.greeting_text {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4px, 0.56vw, 8px);
+}
+
+.greeting_text > h2 {
+  font-size: clamp(24px, 2.22vw, 32px);
+  font-weight: bold;
+}
+
+.greeting_text > p {
+  font-size: 14px;
+}
+
+.greeting_text > p:first-child {
+  color: var(--main-color);
+}
+
+.greeting_text > p:last-child {
+  color: var(--dark-font-color);
+}
+
+/* -------------------- */
+
+/* 입력창 박스*/
+.nickname_input_box {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4px, 0.56vw, 8px);
+}
+
+/* 입력창 */
+.nickname_input {
+  appearance: none;
+  -webkit-appearance: none;
+
+  box-sizing: border-box;
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  border: 2px solid var(--main-color);
+  border-radius: 12px;
+  margin: 0;
+
+  color: inherit;
+  font: inherit;
+}
+
+.nickname_input::placeholder {
+  font-size: 14px;
+}
+
+.nickname_input:focus-visible::placeholder {
+  visibility: hidden;
+}
+
+/* 입력 조건 */
+.input_condition {
+  display: flex;
+  justify-content: space-between;
+
+  color: var(--dark-font-color);
+  font-size: 13px;
+}
+
+/* -------------------- */
+
+/* 제출 버튼 */
+.submit_button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+
+  height: 56px;
+  border-radius: 12px;
+  background-color: var(--main-color);
+}
+
+.submit_button[disabled] {
+  background-color: #a9bbb2;
+}
+
+.submit_button > span {
+  color: white;
+}
+
+/* 화살표 애니메이션 */
+@keyframes movingArrow {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(8px);
+  }
+}
+
+.submit_button:not([disabled]):focus-visible > .moving_arrow {
+  will-change: transform;
+  animation: movingArrow 0.9s ease-in-out infinite alternate;
+}
+
+@media (hover: hover) {
+  .submit_button:not([disabled]):hover > .moving_arrow {
+    will-change: transform;
+    animation: movingArrow 0.9s ease-in-out infinite alternate;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .submit_button:not([disabled]):focus-visible > .moving_arrow,
+  .submit_button:not([disabled]):hover > .moving_arrow {
+    animation: none;
+  }
+}
+
+/* -------------------- */
+
+/* 태블릿 반응형 */
+@media (max-width: 1024px) {
+  /* 화면 전체 */
+  .main {
+    display: block;
+    height: 100vh;
+  }
+
+  /* 모든 섹션 */
+  section {
+    width: auto;
+    height: 50%;
+    overflow: auto;
+  }
+
+  /* -------------------- */
+
+  /* 브랜드 섹션 */
+  .brand_section {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: space-between;
+    border-radius: 0 0 18px 18px;
+  }
+
+  /* 브랜드 섹션 자식 요소들 */
+  .brand_section > :nth-child(1) {
+    width: 100%;
+  }
+
+  .brand_section > :nth-child(2) {
+    order: 1;
+  }
+
+  /* -------------------- */
+
+  /* 컨셉 아이콘 항목 텍스트 */
+  .concept_icon_items > :nth-child(2) {
+    font-weight: normal;
+    color: var(--bright-font-color);
+  }
+
+  .concept_icon_items > :nth-child(3) {
+    display: none;
+  }
+
+  /* -------------------- */
+
+  /* 환영글 */
+  .greeting_text > p:last-child {
+    display: none;
+  }
+}
+
+/* 모바일 반응형 */
+@media (max-width: 768px) {
+  /* 브랜드 섹션 */
+  .brand_section {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+
+  /* 브랜드 섹션 자식 요소들 */
+  .brand_section > :nth-child(2) {
+    order: 0;
+  }
+
+  /* 브랜드 섹션 서브 타이틀 */
+  .brand_section_subtitle {
+    display: none;
+  }
+}
