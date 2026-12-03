@@ -107,5 +107,40 @@
       </div>
     </header>
     <!-- 지빈 헤더 끝 -->
+  <!-- 소영쓰 담당하는 영역 -->
+    <main>
+      <section class="toolbar">
+        <!-- 검색창 -->
+        <div class="search-box">
+          <img
+            src="./images/search.svg"
+            alt="검색 아이콘"
+            class="search-icon"
+          />
+          <input type="text" placeholder="제목 또는 상세 내용을 입력하세요" />
+        </div>
+        <!-- 카테고리 필터 -->
+        <select class="filter-select">
+          <option value="">전체 카테고리</option>
+          <option value="project">프로젝트</option>
+          <option value="design">디자인</option>
+          <option value="development">개발</option>
+        </select>
+        <!-- 우선순위 필터 -->
+        <select class="filter-select">
+          <option value="">전체 우선순위</option>
+          <option value="high">높음</option>
+          <option value="medium">중간</option>
+          <option value="low">낮음</option>
+        </select>
+        <!-- 정렬 -->
+        <select class="filter-select">
+          <option value="lateset">최신 등록순</option>
+          <option value="oldest">오래된 등록순</option>
+        </select>
+        <!-- 초기화 -->
+        <button type="button" class="reset-btn">초기화</button>
+      </section>
+    </main>
   </body>
 </html>
