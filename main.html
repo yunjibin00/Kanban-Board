@@ -107,7 +107,7 @@
       </div>
     </header>
     <!-- 지빈 헤더 끝 -->
-  <!-- 소영쓰 담당하는 영역 -->
+    <!-- 소영쓰 담당하는 영역 -->
     <main>
       <section class="toolbar">
         <!-- 검색창 -->
@@ -140,6 +140,157 @@
         </select>
         <!-- 초기화 -->
         <button type="button" class="reset-btn">초기화</button>
+      </section>
+      <!-- 할 일 카드 영역 -->
+      <section class="card-board">
+        <!-- 씨앗 영역 -->
+        <div class="seed">
+          <div class="column-header">
+            <div class="column-title">
+              <img src="./images/stage-seed.svg" alt="씨앗 아이콘" />
+
+              <div class="column-text">
+                <h2>씨앗</h2>
+                <p>진행 예정</p>
+              </div>
+            </div>
+            
+            <span class="two">2</span>
+          </div>
+          <!-- 첫 번째 카드 -->
+          <div class="task-list">
+            <article class="task-card">
+              <div class="task-badges">
+                <span class="project">#프로젝트</span>
+                <span class="high"
+                  ><svg
+                    width="8"
+                    height="8"
+                    viewBox="0 0 8 8"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <g clip-path="url(#clip0_297_963)">
+                      <mask
+                        id="mask0_297_963"
+                        style="mask-type: luminance"
+                        maskUnits="userSpaceOnUse"
+                        x="0"
+                        y="0"
+                        width="8"
+                        height="8"
+                      >
+                        <path d="M8 0H0V8H8V0Z" fill="white" />
+                      </mask>
+                      <g mask="url(#mask0_297_963)">
+                        <path
+                          d="M3.51086 0.78322C3.56036 0.697002 3.63173 0.62537 3.71776 0.575556C3.8038 0.525743 3.90145 0.499512 4.00086 0.499512C4.10028 0.499512 4.19793 0.525743 4.28397 0.575556C4.37 0.62537 4.44137 0.697002 4.49086 0.78322L7.91936 6.61672C8.14786 7.00572 7.87336 7.50022 7.42936 7.50022H0.571863C0.127363 7.50022 -0.146637 7.00522 0.0818624 6.61672L3.51086 0.78322Z"
+                          fill-rule="evenodd"
+                          clip-rule="evenodd"
+                          fill="#B4232A"
+                        />
+                      </g>
+                    </g>
+                    <defs>
+                      <clipPath id="clip0_297_963">
+                        <rect width="8" height="8" fill="white" />
+                      </clipPath>
+                    </defs>
+                  </svg>
+                  높음</span
+                >
+              </div>
+
+              <h3>요구사항 정리하기</h3>
+
+              <!-- 상세 내용 -->
+              <span class="description">
+                필요한 기능과 우선순위를 정리해요. 팀원과 함께 범위를 맞춰
+                보세요.</span
+              >
+              <p class="date">심은 날 12.01</p>
+
+              <hr class="divider" />
+
+              <!-- 진행 상태 및 수정,삭제 버튼 -->
+            <div class="card-actions">
+              <select class="status-select">
+                <option value="seed">씨앗 · 진행 예정</option>
+                <option value="sprout">새싹 · 진행 중</option>
+                <option value="tree">나무 · 완료</option>
+              </select>
+
+              <button type="button" class="edit-btn">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M10.0666 2.56656L13.3999 5.8999M1.73323 10.8999L0.899902 15.0666L5.06657 14.2332L15.0666 4.23323L11.7332 0.899902L1.73323 10.8999Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#5F6B64"/>
+</svg>
+              </button>
+                <button type="button" class="delete-btn">
+                    <svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0.899902 3.3999H15.8999M5.8999 3.3999V0.899902H10.8999V3.3999M2.56657 3.3999L3.3999 15.8999H13.3999L14.2332 3.3999M6.73323 6.73323V12.5666M10.0666 6.73323V12.5666" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#C53030"/>
+</svg>
+                </button>
+             </div>
+            </article>
+
+            <!-- 두 번째 카드 -->
+            <article class="task-card">
+              <div class="task-badges">
+                <span class="project">#개발</span>
+                <span class="high"
+                  ><svg width="8" height="8" viewBox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_297_977)">
+<path d="M4 8C6.20914 8 8 6.20914 8 4C8 1.79086 6.20914 0 4 0C1.79086 0 0 1.79086 0 4C0 6.20914 1.79086 8 4 8Z" fill="#8A5A00"/>
+</g>
+<defs>
+<clipPath id="clip0_297_977">
+<rect width="8" height="8" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+
+                  </svg>
+                  보통</span
+                >
+              </div>
+
+              <h3>HTML 구조 작성하기</h3>
+
+              <!-- 상세 내용 -->
+              <span class="description">
+                화면의 기본 구조를 시맨틱하게 구성해요. 섹션별 역할을 먼저 나누어 보세요.</span
+              >
+              <p class="date">심은 날 12.01</p>
+
+              <hr class="divider" />
+
+              <!-- 진행 상태 및 버튼 영역 -->
+            <div class="card-actions">
+              <select class="status-select">
+                <option value="seed">씨앗 · 진행 예정</option>
+                <option value="sprout">새싹 · 진행 중</option>
+                <option value="tree">나무 · 완료</option>
+              </select>
+              <button type="button" class="edit-btn">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M10.0666 2.56656L13.3999 5.8999M1.73323 10.8999L0.899902 15.0666L5.06657 14.2332L15.0666 4.23323L11.7332 0.899902L1.73323 10.8999Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#5F6B64"/>
+</svg>
+              </button>
+                <button type="button" class="delete-btn">
+                    <svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0.899902 3.3999H15.8999M5.8999 3.3999V0.899902H10.8999V3.3999M2.56657 3.3999L3.3999 15.8999H13.3999L14.2332 3.3999M6.73323 6.73323V12.5666M10.0666 6.73323V12.5666" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#C53030"/>
+</svg>
+                </button>
+              </div>
+            </article>
+
+            <!-- 씨앗 심기 버튼 -->
+             <button type="button" class="seed-btn">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M6.73323 0.899902V12.5666M0.899902 6.73324H12.5665" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+</svg>
+            <span>씨앗 심기</span></button>
+        </div>
       </section>
     </main>
   </body>

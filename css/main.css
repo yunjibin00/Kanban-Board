@@ -43,7 +43,7 @@ main {
 .search-box input {
   flex: 1;
   min-width: 0;
-  padding: 13px 0;
+  padding: 12px 0;
   box-sizing: border-box;
   color: #5f6b64;
   font-size: 12px;
@@ -86,4 +86,49 @@ main {
   width: 90px;
   height: 44px;
   font-family: "Noto Sans KR", sans-serif;
+}
+
+/*카드 3개 전체 배치*/
+.card-board {
+  display: flex;
+  grid-template-columns: repeat(3, 416px);
+  gap: 16px;
+}
+
+/*씨앗 전체 박스*/
+.seed {
+  width: 416px;
+  height: 720px;
+  padding: 16px;
+  background-color: #f2ebdd;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+/*씨앗 상단 제목 영역*/
+.column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/*씨앗 아이콘과 숫자*/
+.column-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/*제목과 설명*/
+.column-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/*씨앗 제목*/
+.column-text h2 {
+  font-size: 17px;
+  color: #8a5a2b;
+  margin: 0;
 }
