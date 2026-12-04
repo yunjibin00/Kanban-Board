@@ -1,3 +1,189 @@
+/* 지빈 헤더 시작 */
+:root {
+  --container-max: 1440px;
+  --container-pad: 80px;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --container-pad: 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --container-pad: 20px;
+  }
+}
+@media (max-width: 359px) {
+  :root {
+    --container-pad: 16px;
+  }
+}
+
+.header {
+  --primary: #1f5c45;
+  --primary-dark: #11382c;
+  --accent-lime: #d4f36d;
+  --surface: #ffffff;
+  --surface-soft: #f1f5ea;
+  --border: #dde5d3;
+  --text: #17201b;
+  --text-sub: #5f6b64;
+
+  background-color: var(--surface);
+  boerder-bottom: 1px solid var(--border);
+}
+
+.header__inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-pad);
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 79px;
+}
+
+.header svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.header__logo a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.header__logo-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background-color: var(--primary);
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header button {
+  padding: 0;
+  border: none;
+  background: none;
+  fotnt: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.header .btn-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: var(--surface-soft);
+}
+
+.header .btn-menu {
+  display: none;
+}
+
+.header .btn-primary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 12px;
+  background-color: var(--primary);
+  color: var(--surface);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.header .profile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-sub);
+}
+
+.header .profile__avatar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--accent-lime);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.header .profile__name {
+  max-width: 80px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--primary);
+}
+
+.header .btn-icon:hover {
+  background-color: var(--border);
+}
+
+.header .btn-primary:hover {
+  background-color: var(--primary-dark);
+}
+
+.header a:focus-visible,
+.header button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+  .header__inner {
+    height: 64px;
+  }
+
+  .header__actions {
+    gap: 8px;
+  }
+
+  .header .btn-primary,
+  .header .profile__name,
+  .header .profile svg {
+    display: none;
+  }
+
+  .header .btn-menu {
+    display: flex;
+  }
+}
+
+@media (max-width: 374px) {
+  .header__logo-text {
+    display: none;
+  }
+}
+
+/* 지빈 헤더 끝 */
+
 /*소영쓰 구역*/
 /*전체 배경색*/
 body {
