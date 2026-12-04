@@ -8,6 +8,9 @@
   --bright-font-color: #cfe3d8;
   --dark-font-color: #5f6b64;
 
+  --error-font-color: #c53030;
+  --error-input-bg-color: #fdecec;
+
   --seed-icon-bg: #f2ebdd;
   --sprout-icon-bg: #e3f0d5;
   --tree-icon-bg: #d6e8dc;
@@ -216,11 +219,10 @@ section {
 .nickname_form {
   display: flex;
   flex-direction: column;
-  gap: clamp(28px, 2.22vw, 32px);
+  gap: 32px;
 
   box-sizing: border-box;
   width: clamp(320px, 60.56%, 420px);
-  padding: 0 16px;
 }
 
 /* -------------------- */
@@ -239,23 +241,34 @@ section {
 
 .greeting_text > p {
   font-size: 14px;
-}
-
-.greeting_text > p:first-child {
   color: var(--main-color);
-}
-
-.greeting_text > p:last-child {
-  color: var(--dark-font-color);
 }
 
 /* -------------------- */
 
 /* 입력창 박스*/
 .nickname_input_box {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: clamp(4px, 0.56vw, 8px);
+}
+
+/* 에러 메세지 */
+.error_message {
+  position: absolute;
+  bottom: 100%;
+  transform: translateY(-4px);
+
+  color: var(--error-font-color);
+  font-size: 13px;
+
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.error_message.visible {
+  opacity: 1;
 }
 
 /* 입력창 */
@@ -273,6 +286,15 @@ section {
 
   color: inherit;
   font: inherit;
+
+  transition:
+    background-color 1s ease-in-out,
+    border-color 1s ease-in-out;
+}
+
+.nickname_input.error {
+  border-color: var(--error-font-color);
+  background-color: var(--error-input-bg-color);
 }
 
 .nickname_input::placeholder {
@@ -301,6 +323,7 @@ section {
   justify-content: center;
   gap: 4px;
 
+  width: 100%;
   height: 56px;
   border-radius: 12px;
   background-color: var(--main-color);
@@ -356,7 +379,6 @@ section {
   /* 모든 섹션 */
   section {
     width: auto;
-    height: 50%;
     overflow: auto;
   }
 
@@ -367,6 +389,8 @@ section {
     flex-direction: row;
     flex-wrap: wrap;
     align-content: space-between;
+
+    height: 45%;
     border-radius: 0 0 18px 18px;
   }
 
@@ -375,7 +399,7 @@ section {
     width: 100%;
   }
 
-  .brand_section > :nth-child(2) {
+  .concept_icon_list {
     order: 1;
   }
 
@@ -393,9 +417,9 @@ section {
 
   /* -------------------- */
 
-  /* 환영글 */
-  .greeting_text > p:last-child {
-    display: none;
+  /* 닉네임 섹션 */
+  .nickname_section {
+    height: 55%;
   }
 }
 
@@ -408,12 +432,35 @@ section {
   }
 
   /* 브랜드 섹션 자식 요소들 */
-  .brand_section > :nth-child(2) {
+  .concept_icon_list {
     order: 0;
+  }
+
+  /* 컨셉 아이콘 박스 */
+  .concept_icon_box {
+    margin: 0;
+  }
+
+  /* 브랜드 섹션 타이틀 */
+  .brand_section_title {
+    padding: 0;
   }
 
   /* 브랜드 섹션 서브 타이틀 */
   .brand_section_subtitle {
     display: none;
+  }
+
+  /* -------------------- */
+
+  /* 닉네임 입력 필드 */
+  .nickname_form {
+    height: 100%;
+  }
+
+  .submit_button_box {
+    display: flex;
+    align-items: end;
+    flex: 1;
   }
 }
