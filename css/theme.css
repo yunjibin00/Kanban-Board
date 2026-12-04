@@ -1,0 +1,102 @@
+/* ==============================
+   JARANA 공통 물감 상자 (팀 공통)
+   ============================== */
+/* 너비 */
+:root {
+  --container-max: 1440px;
+  --container-pad: 80px;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --container-pad: 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --container-pad: 20px;
+  }
+}
+@media (max-width: 359px) {
+  :root {
+    --container-pad: 16px;
+  }
+}
+
+/* ☀️ 라이트 (기본) */
+:root {
+  /* 브랜드 */
+  --primary: #1f5c45;
+  --primary-dark: #123b2c;
+  --accent-lime: #d4f36b;
+
+  /* 바탕 */
+  --bg: #f1f5ea;
+  --surface: #ffffff;
+  --surface-soft: #f7faf2;
+  --border: #dde5d3;
+
+  /* 글자 */
+  --text: #17201b;
+  --text-sub: #5f6b64;
+  --on-primary-sub: #cfe3d8;
+  --on-accent: #17201b;
+
+  /* ✨ 단계 */
+  --stage-seed-text: #8a5a2b;
+  --stage-seed-bg: #f2ebdd;
+  --stage-sprout-text: #3d7a2a;
+  --stage-sprout-bg: #e3f0d5;
+  --stage-tree-text: #1f5c45;
+  --stage-tree-bg: #d6e8dc;
+
+  /* ✨ 역할 (다크에서 바뀌는 것) */
+  --btn-bg: var(--primary);
+  --btn-text: #ffffff;
+  --btn-hover: var(--primary-dark);
+  --logo-bg: var(--primary);
+  --logo-icon: var(--accent-lime);
+  --brand-text: var(--primary);
+  --link-text: var(--primary);
+  --highlight-bg: var(--primary);
+  --track-bg: var(--primary-dark);
+  --mark-bg: var(--accent-lime);
+  --mark-text: var(--text);
+}
+
+/* 🌙 다크 */
+[data-theme="dark"] {
+  /* 바탕 */
+  --bg: #14211b;
+  --surface: #1e3a2d;
+  --surface-soft: #14211b;
+  --border: #1e4c3a;
+
+  /* 글자 */
+  --text: #ffffff;
+  --text-sub: #a0b3a9;
+  --on-primary-sub: #cfe3d8;
+  --on-accent: #14211b;
+
+  /* 단계 */
+  --stage-seed-text: #e2b98a;
+  --stage-seed-bg: #182b22;
+  --stage-sprout-text: #d4f36b;
+  --stage-sprout-bg: #182b22;
+  --stage-tree-text: #9bd86f;
+  --stage-tree-bg: #182b22;
+
+  /* 역할 */
+  --btn-bg: #d4f36b;
+  --btn-text: #14211b;
+  --btn-hover: #e6fa9c;
+  --logo-bg: #d4f36b;
+  --logo-icon: #14211b;
+  --brand-text: #ffffff;
+  --link-text: #d4f36b;
+  --highlight-bg: #1e3a2d;
+  --track-bg: #14211b;
+  --mark-bg: transparent;
+  --mark-text: #d4f36b;
+}

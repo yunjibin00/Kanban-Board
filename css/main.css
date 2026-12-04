@@ -32,7 +32,7 @@
   --text-sub: #5f6b64;
 
   background-color: var(--surface);
-  boerder-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
 
 .header__inner {
@@ -78,7 +78,7 @@
   padding: 0;
   border: none;
   background: none;
-  fotnt: inherit;
+  font: inherit;
   color: inherit;
   cursor: pointer;
 }
@@ -140,6 +140,14 @@
   font-weight: 400;
   line-height: 1.55;
   color: var(--primary);
+}
+
+.header .profile svg {
+  transition: transform 0.4s;
+}
+
+.header .profile:hover svg {
+  transform: rotate(180deg);
 }
 
 .header .btn-icon:hover {
