@@ -142,6 +142,14 @@
   color: var(--primary);
 }
 
+.header .profile svg {
+  transition: transform 0.4s;
+}
+
+.header .profile:hover svg {
+  transform: rotate(180deg);
+}
+
 .header .btn-icon:hover {
   background-color: var(--border);
 }
