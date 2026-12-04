@@ -325,3 +325,118 @@
     </main>
   </body>
 </html>
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="./css/reset.css" />
+    <link rel="stylesheet" href="./css/main.css" />
+    <script src="./js/main.js"></script>
+  </head>
+  <body>
+    <!-- 재웅 시작 -->
+    <header id="jw-header" class="jw-headercontainer">
+      <div>
+        <p class="jw-greeting-time">
+          <span>좋은 오후에요</span><sapn>·</sapn
+          ><span>오늘의 할 일이 내일의 나를 키워요</span>
+        </p>
+        <h1 class="jw-user-name">
+          <span>지빈님</span>, 오늘도 한 뼘 <mark>자라나</mark> 볼까요?
+        </h1>
+      </div>
+      <dl id="jw-status-summary" class="jw-summary">
+        <div class="jw-summary-total">
+          <dt>전체</dt>
+          <dd>6</dd>
+        </div>
+        <div class="jw-summary-progress">
+          <dt>진행 중</dt>
+          <dd>2</dd>
+        </div>
+        <div class="jw-summary-completed">
+          <dt>완료</dt>
+          <dd>2</dd>
+        </div>
+      </dl>
+    </header>
+    <main id="jw-dashboard-main" class="jw-main">
+      <section class="jw-timer">
+        <header class="jw-timer-header">
+          <h2>집중 타이머</h2>
+        </header>
+        <div class="jw-timer-body">
+          <p class="jw-timer-display">
+            <span>25</span
+            ><svg
+              width="7"
+              height="21"
+              viewBox="0 0 7 21"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle cx="3.5" cy="3.5" r="3.5" fill="#1F5C45" />
+              <circle cx="3.5" cy="17.5" r="3.5" fill="#1F5C45" />
+            </svg>
+            <span>00</span>
+          </p>
+          <p class="jw-timer-message">지금은 한 가지 일에 집중할 시간이에요.</p>
+        </div>
+        <footer class="jw-timer-footer">
+          <button type="button" class="jw-timer-start-btn" data-action="start">
+            시작
+          </button>
+          <button type="button" class="jw-timer-reset-btn" data-action="reset">
+            리셋
+          </button>
+        </footer>
+      </section>
+      <section id="jw-water-section" class="jw-water">
+        <header class="jw-water-header">
+          <h2>오늘의 물 한 모금</h2>
+        </header>
+        <div>
+          <p class="jw-water-message">
+            작은 물방울이 모여<br />
+            큰 나무를 키워요.<br />
+            오늘 한 개면 충분해요.
+          </p>
+        </div>
+        <footer>
+          <button type="button" class="jw-water-change-btn" data-action="">
+            다른 메시지
+          </button>
+        </footer>
+      </section>
+      <section id="jw-grow-section" class="jw-grow">
+        <figure class="jw-grow-image">
+          <img src="" alt="화분 새싹이미지" />
+        </figure>
+        <div class="jw-grow-status">
+          <header class="jw-grow-header">
+            <h2 class="jw-grow-title">나의 성장</h2>
+          </header>
+          <div class="jw-grow-progress">
+            <span class="jw-grow-progress-value">33<svg>%</svg></span>
+            <span class="jw-grow-progress-label">새싹 단계</span>
+          </div>
+        </div>
+        <div class="jw-grow-stats">
+          <div class="jw-grow-stats-progress">
+            <span>씨앗</span><span>0</span><svg>%</svg>
+            <span aria-hidden="true">·</span>
+            <span>새싹</span><span>33</span><svg>%</svg>
+            <span aria-hidden="true">·</span>
+            <span>나무</span><span>100</span><svg>%</svg>
+          </div>
+          <p class="jw-grow-stats-message">
+            완료 2 / 전체 6 · 4개 더 끝내면 나무로 자라나요!
+          </p>
+        </div>
+      </section>
+      <!-- 재웅  끝-->
+    </main>
+  </body>
+</html>
