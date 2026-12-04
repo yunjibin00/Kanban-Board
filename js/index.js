@@ -34,18 +34,6 @@ function visibleError(message) {
 
 // ------------------------------
 
-// 저장소 키 유효성 검사
-function validStorageKey(key) {
-  // 키가 유효한지
-  if (typeof key !== "string" || key.trim() === "") {
-    const error = new Error("키가 유효하지 않습니다.");
-    error.code = "HANDLED_ERROR";
-    throw error;
-  }
-
-  return key;
-}
-
 // 저장소 값 유효성 검사
 function getValidValue(value) {
   // 저장소에 키가 없을때
@@ -133,15 +121,9 @@ function setValidValue(value) {
 
 // 로컬 저장소 값 가져오기
 function getStorageValue() {
-  let validKey = null;
-
   try {
-    // 로컬 저장소 키 유효성 검사
-    const keyValidResult = validStorageKey(LOCAL_STORAGE_KEY);
-    validKey = keyValidResult;
-
     // 로컬 저장소의 값을 가져오기
-    const nicknameArray = JSON.parse(localStorage.getItem(validKey));
+    const nicknameArray = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY));
 
     // 가져온 값의 유효성 검사
     const getValidResult = getValidValue(nicknameArray);
@@ -158,7 +140,7 @@ function getStorageValue() {
     if (getError?.code === "INVALID_ITEM") {
       try {
         // 정제된 배열을 덮어쓰기
-        localStorage.setItem(validKey, JSON.stringify(getError.data));
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(getError.data));
       } catch (overwriteError) {
         printUnexpectedError("정제 배열 덮어쓰기 실패", overwriteError);
       }
@@ -177,9 +159,6 @@ function getStorageValue() {
 // 로컬 저장소에 입력값 저장하기
 function setStorageValue(input) {
   try {
-    // 로컬 저장소 키 유효성 검사
-    const keyValidResult = validStorageKey(LOCAL_STORAGE_KEY);
-
     // 입력값 유효성 검사
     const setValidResult = setValidValue(input);
 
@@ -188,28 +167,29 @@ function setStorageValue(input) {
 
     // 중복 검사
     if (nicknameArray.includes(setValidResult)) {
-      const error = new Error("이미 사용중인 닉네임입니다.");
-      error.code = "HANDLED_ERROR";
-      throw error;
+      return { ok: true, isNew: false };
     }
 
     // 닉네임 배열에 입력값을 추가
     nicknameArray.push(setValidResult);
 
     // 저장소에 저장
-    localStorage.setItem(keyValidResult, JSON.stringify(nicknameArray));
+    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(nicknameArray));
 
-    return true;
+    return { ok: true, isNew: true };
   } catch (setError) {
     // 제어된 오류
     if (setError?.code === "HANDLED_ERROR") {
       console.warn(setError);
-      return setError;
+      return { ok: false, message: setError.message };
     }
 
     // 예상치 못한 오류
     printUnexpectedError("로컬 저장소에 저장 중 오류 발생", setError);
-    return setError;
+    return {
+      ok: false,
+      message: "닉네임 저장 중 오류 발생, 다시 시도해주세요.",
+    };
   }
 }
 
@@ -231,7 +211,7 @@ nicknameForm.addEventListener("submit", function (event) {
   const setResult = setStorageValue(inputValue);
 
   // 저장 실패
-  if (setResult instanceof Error) {
+  if (!setResult.ok) {
     // 혹시 모를 타이머를 제거 및 시각적 에러 출력
     clearTimeout(errorTimerId);
     visibleError(setResult.message);
@@ -241,48 +221,47 @@ nicknameForm.addEventListener("submit", function (event) {
     nicknameInput.dispatchEvent(new Event("input"));
   }
   // 저장 성공
-  else if (setResult) {
+  else if (setResult.ok) {
     // 오류를 보여주는 2초 안에 제출에 성공 했을때의 방어 코드
     clearTimeout(errorTimerId);
     errorMessage.classList.remove("visible");
     nicknameInput.classList.remove("error");
 
     try {
-      // 세션 저장소 키 유효성 검사
-      const keyValidResult = validStorageKey(SESSION_STORAGE_KEY);
-
       // 세션 저장소에 현재 닉네임을 저장
-      sessionStorage.setItem(keyValidResult, inputValue);
+      sessionStorage.setItem(SESSION_STORAGE_KEY, inputValue);
     } catch (CurNickError) {
       // 닉네임 저장 실패 시
-      // 로컬 저장소 롤백
-      try {
-        // 로컬 저장소 키 유효성 검사
-        const keyValidResult = validStorageKey(LOCAL_STORAGE_KEY);
+      // 새로운 닉네임이면 입력값 롤백
+      if (setResult.isNew) {
+        try {
+          // 로컬 저장소 배열 가져오기
+          const nicknameArray = getStorageValue();
 
-        // 로컬 저장소 배열 가져오기
-        const nicknameArray = getStorageValue();
+          // 로컬 저장소에 마지막으로 추가한 값을 제거해 롤백
+          if (nicknameArray.length > 0) {
+            nicknameArray.pop();
 
-        // 로컬 저장소에 마지막으로 추가한 값을 제거해 롤백
-        if (nicknameArray.length > 0) {
-          nicknameArray.pop();
+            // 처음 입력한 값이 세션 저장소 저장에 실패했을때
+            if (nicknameArray.length === 0)
+              localStorage.removeItem(LOCAL_STORAGE_KEY);
+            // 남은 값이 있다면 덮어쓰기
+            else
+              localStorage.setItem(
+                LOCAL_STORAGE_KEY,
+                JSON.stringify(nicknameArray),
+              );
+          }
+        } catch (rollbackError) {
+          // 롤백 실패 시
+          printUnexpectedError("로컬 저장소 롤백 실패", rollbackError);
+          visibleError("닉네임 전달 실패 및 롤백 실패. 브라우저 확인 요망.");
 
-          // 처음 입력한 값이 세션 저장소 저장에 실패했을때
-          if (nicknameArray.length === 0)
-            localStorage.removeItem(keyValidResult);
-          // 남은 값이 있다면 덮어쓰기
-          else
-            localStorage.setItem(keyValidResult, JSON.stringify(nicknameArray));
+          // 후처리
+          nicknameInput.focus();
+          nicknameInput.dispatchEvent(new Event("input"));
+          return;
         }
-      } catch (rollbackError) {
-        // 롤백 실패 시
-        printUnexpectedError("로컬 저장소 롤백 실패", rollbackError);
-        visibleError("닉네임 전달 실패 및 롤백 실패. 브라우저 확인 요망.");
-
-        // 후처리
-        nicknameInput.focus();
-        nicknameInput.dispatchEvent(new Event("input"));
-        return;
       }
 
       printUnexpectedError("세션 저장소 저장 중 오류발생", CurNickError);
@@ -295,7 +274,6 @@ nicknameForm.addEventListener("submit", function (event) {
     }
 
     // 모두 성공 시 다음 페이지로 이동
-    nicknameInput.value = "";
     nicknameInput.dispatchEvent(new Event("input"));
     nicknameForm.submit();
   }
@@ -311,4 +289,5 @@ nicknameInput.addEventListener("input", function () {
 
 // ------------------------------
 
+nicknameInput.value = "";
 nicknameInput.dispatchEvent(new Event("input"));
