@@ -32,7 +32,7 @@
   --text-sub: #5f6b64;
 
   background-color: var(--surface);
-  boerder-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
 
 .header__inner {
@@ -78,7 +78,7 @@
   padding: 0;
   border: none;
   background: none;
-  fotnt: inherit;
+  font: inherit;
   color: inherit;
   cursor: pointer;
 }
@@ -309,7 +309,6 @@ main {
 .column-text {
   display: flex;
   flex-direction: column;
-  gap: 4px;
 }
 
 /*씨앗 제목*/
@@ -317,7 +316,396 @@ main {
   font-size: 17px;
   color: #8a5a2b;
   margin: 0;
+  font-family: "Noto Sans KR", sans-serif;
 }
+
+/*진행 예정*/
+.column-text p {
+  font-size: 12px;
+  color: #5f6b64;
+  margin: 0;
+  font-family: "Noto Sans KR", sans-serif;
+  font-weight: 500;
+}
+
+/*할 일 개수*/
+.two {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: #fff;
+  color: #8a5a2b;
+  font-weight: 500;
+  font-size: 13px;
+  font-family: "Noto Sans KR", sans-serif;
+}
+
+/*씨앗 아이콘 박스*/
+.column-title img {
+  width: 44px;
+  height: 44px;
+  padding: 12px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-sizing: border-box;
+  animation: seed-glow 2s ease-in-out infinite;
+}
+
+/* 씨앗 브라운 빛 효과 */
+@keyframes seed-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 3px rgba(198, 154, 107, 0.2);
+  }
+
+  50% {
+    box-shadow: 0 0 14px rgba(198, 154, 107, 0.8);
+  }
+}
+
+/*할 일 목록 전체 영역*/
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+/*개별 할 일 카드*/
+.task-card {
+  width: 384px;
+  height: 275px;
+  padding: 16px;
+  background-color: #fff;
+  border: 1px solid #dde5d3;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+/*프로젝트 및 우선순위 뱃지 영역*/
+.task-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/*프로젝트 뱃지*/
+.project {
+  width: 100px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f1f5ea;
+  border-radius: 12px;
+  font-size: 14px;
+  box-sizing: border-box;
+  color: #1f5c45;
+  font-weight: 500;
+  font-family: "Noto Sans KR", sans-serif;
+}
+
+/*우선순위 뱃지*/
+.high {
+  width: 80px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fdecec;
+  border-radius: 12px;
+  font-size: 14px;
+  box-sizing: border-box;
+  color: #b4232a;
+  font-weight: 500;
+  font-family: "Noto Sans KR", sans-serif;
+  gap: 8px;
+}
+
+.medium {
+  width: 80px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fff2d6;
+  border-radius: 12px;
+  font-size: 14px;
+  box-sizing: border-box;
+  color: #8a5a00;
+  font-weight: 500;
+  font-family: "Noto Sans KR", sans-serif;
+  gap: 8px;
+}
+
+/*할 일 제목*/
+.task-card h3 {
+  margin: 16px 0 0;
+}
+
+/*할 일 상세 내용*/
+.description {
+  display: block;
+  white-space: normal;
+  color: #5f6b64;
+  font-size: 14px;
+  font-family: "Noto Sans KR", sans-serif;
+  margin-top: 16px;
+}
+
+.date {
+  margin-top: 16px;
+  color: #5f6b64;
+  font-size: 14px;
+  font-family: "Noto Sans KR", sans-serif;
+  font-weight: 500;
+}
+
+.dashed-line {
+  width: 100%;
+  height: 1px;
+  border: 0;
+  margin: 0;
+  background: repeating-linear-gradient(
+    to right,
+    #dde5d3 0 4px,
+    transparent 4px 8px
+  );
+  margin-top: 16px;
+}
+
+/*진행 상태 및 버튼 영역*/
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+/*진행 상태 드롭다운*/
+.status-select {
+  width: 246px;
+  height: 44px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid #dde5d3;
+  background-color: #f7faf2;
+  outline: none;
+  cursor: pointer;
+  font-family: "Noto Sans KR", sans-serif;
+}
+
+/*수정 및 삭제 버튼*/
+.edit-btn,
+.delete-btn {
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.edit-btn {
+  background-color: #f7faf2;
+  border-radius: 14px;
+  transition: background-color 0.2s ease;
+}
+
+.delete-btn {
+  background-color: #fdecec;
+  border-radius: 14px;
+  transition: background-color 0.2s ease;
+}
+
+/*수정 버튼 호버*/
+.edit-btn:hover {
+  background-color: #dde5d3;
+}
+
+/*삭제 버튼 호버*/
+.delete-btn:hover {
+  background-color: #f8d5d5;
+}
+
+/*씨앗 심기 버튼*/
+.seed-btn {
+  position: relative;
+  width: 100%;
+  height: 44px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 14px;
+  font-family: "Noto Sans KR", sans-serif;
+  border: 0;
+}
+
+.seed-btn.todo {
+  color: #8a5a00;
+}
+.seed-btn.todo svg:first-of-type path {
+  stroke: #8a5a00;
+}
+
+.seed-btn.in-progress {
+  color: #3d7a2a;
+}
+
+.seed-btn.in-progress svg:first-of-type path {
+  stroke: #3d7a2a;
+}
+
+.seed-btn.done {
+  color: #1f5c45;
+}
+
+.seed-btn.done svg:first-of-type path {
+  stroke: #1f5c45;
+}
+
+.dashed-btn-border {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.dashed-btn-border rect {
+  x: 0.5px;
+  y: 0.5px;
+  width: calc(100% - 1px);
+  height: calc(100% - 1px);
+  rx: max(0px, calc(12px - 0.5px));
+  fill: none;
+  stroke-width: 1px;
+  stroke-dasharray: 4 4;
+}
+
+.seed-btn.todo .dashed-btn-border rect {
+  stroke: #8a5a2b;
+}
+
+.seed-btn.in-progress .dashed-btn-border rect {
+  stroke: #3d7a2a;
+}
+
+.seed-btn.done .dashed-btn-border rect {
+  stroke: #1f5c45;
+}
+
+/*새싹 전체 박스*/
+.sprout {
+  width: 416px;
+  height: 720px;
+  padding: 16px;
+  background-color: #e3f0d5;
+  border-radius: 12px;
+  box-sizing: border-box;
+  align-self: flex-start;
+}
+
+.sprout .column-text h2 {
+  color: #3d7a2a;
+}
+
+/* 새싹 아이콘 반짝임 */
+.sprout .column-title img {
+  animation: sprout-glow 2s ease-in-out infinite;
+}
+
+@keyframes sprout-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 3px rgba(61, 122, 42, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 14px rgba(61, 122, 42, 0.8);
+  }
+}
+
+/* 새싹 날짜 + 수정 버튼 */
+.date-area {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.date-area .date {
+  margin: 0;
+}
+
+.date-edit-btn {
+  border: none;
+  background: none;
+  color: #9a601b;
+  font-size: 14px;
+  cursor: pointer;
+  font-family: "Noto Sans KR", sans-serif;
+  gap: 8px;
+  font-weight: 500;
+}
+
+/*나무 전체 박스*/
+.tree {
+  width: 416px;
+  height: 720px;
+  padding: 16px;
+  background-color: #d6e8dc;
+  border-radius: 12px;
+  box-sizing: border-box;
+  align-self: flex-start;
+}
+
+.tree .column-text h2 {
+  color: #1f5c45;
+}
+
+.tree .date-edit-btn {
+  color: #1f5c45;
+  font-family: "Noto Sans KR", sans-serif;
+  gap: 8px;
+  font-weight: 500;
+}
+
+/* 나무 아이콘 반짝임 */
+.tree .column-title img {
+  animation: tree-glow 2s ease-in-out infinite;
+}
+
+@keyframes tree-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 3px rgba(31, 92, 69, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 14px rgba(31, 92, 69, 0.8);
+  }
+}
+
+.tree .medium {
+  background-color: #e3f3ea;
+  color: #1a6b45;
+}
+
+/*소영쓰 구역 끝이당*/
 /* ===== 0. 데스크탑 (기본) ===== */
 #jw-header.jw-headercontainer {
   max-width: 1280px;
