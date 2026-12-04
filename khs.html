@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="./css/reset.css" />
+    <link rel="stylesheet" href="./css/khs.css" />
+    <script src="./js/main.js" defer></script>
+  </head>
+  <body>
+    <!-- 헤성시작 -->
+    <main class="container">
+      <!--새로운 할 일 등록-->
+      <section class="modal" id="register-modal">
+        <header class="modal-header">
+          <h2 id="form-title">새로운 할 일 등록</h2>
+          <button type="button" class="close-button" id="register-close">
+            &times;
+          </button>
+        </header>
+
+        <form id="todo-form">
+          <!-- 제목 입력 -->
+          <div class="form-group">
+            <div class="label-row">
+              <label for="todo-title"
+                >제목<span class="required">*</span></label
+              >
+              <span class="count" id="title-count">0/50</span>
+            </div>
+
+            <input
+              type="text"
+              class="invalid"
+              id="todo-title"
+              maxlength="50"
+              placeholder="할 일의 제목을 입력해 주세요."
+            />
+
+            <p class="error-message" id="title-error">제목을 입력해 주세요.</p>
+          </div>
+
+          <!-- 상세 내용 입력 -->
+          <div class="form-group">
+            <div class="label-row">
+              <label for="todo-description">상세 내용(선택)</label>
+              <span class="count" id="description-count">0/500</span>
+            </div>
+
+            <textarea
+              id="todo-description"
+              maxlength="500"
+              placeholder="할 일의 내용을 적어 주세요."
+            ></textarea>
+          </div>
+
+          <!-- 카테고리와 진행상태 -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="category">카테고리</label>
+              <select id="category">
+                <option value="">카테고리 선택</option>
+                <option value="디자인">디자인</option>
+                <option value="개발">개발</option>
+                <option value="공부">공부</option>
+                <option value="기타">기타</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="status">진행 상태</label>
+              <select id="status">
+                <option value="씨앗 · 진행 예정">씨앗 · 진행 예정</option>
+                <option value="새싹 · 진행 중">새싹 · 진행 중</option>
+                <option value="나무 · 완료">나무 · 완료</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 우선 순위 -->
+          <div class="form-group">
+            <label>우선 순위</label>
+
+            <div class="priority-group">
+              <button type="button" class="priority high" data-priority="높음">
+                ▲ 높음
+              </button>
+              <button
+                type="button"
+                class="priority medium active"
+                data-priority="보통"
+              >
+                ● 보통
+              </button>
+              <button type="button" class="priority low" data-priority="낮음">
+                ▼ 낮음
+              </button>
+            </div>
+          </div>
+
+          <!-- 하단 버튼 -->
+          <div class="button-group">
+            <button type="button" class="button cancel" id="register-cancel">
+              취소
+            </button>
+
+            <button
+              type="submit"
+              class="button primary"
+              id="register-button"
+              disabled
+            >
+              등록하기
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 2.할 일 상세히 보기 -->
+      <section class="modal" id="detail-modal">
+        <header class="modal-header">
+          <div class="badge-group">
+            <span class="badge status-badge" id="detail-status"
+              >새싹 · 진행 중</span
+            >
+            <span class="badge category-badge" id="detail-category"
+              >#디자인</span
+            >
+            <span class="badge high" id="detail-priority">▲ 높음</span>
+          </div>
+          <button type="button" class="close-button" id="detail-close">
+            &times;
+          </button>
+        </header>
+
+        <h2 class="detail-title" id="detail-title">Figma UI 디자인하기</h2>
+        <div class="detail-description" id="detail-description">
+          칸반보드의 첫 화면을 디자인합니다. 기존 컴포넌트와 색상 변수를
+          재사용해요. º씨앗·새싹·나무 상태를 구분하기 º카드의 제목과 우선순위를
+          읽기 쉽게 정리하기 º검색 및 필터의 빈 상태 준비하기
+        </div>
+
+        <div class="date-group">
+          <div class="date-row">
+            <span>등록일</span>
+            <time id="created-date">2026.12.01.10:30</time>
+          </div>
+
+          <div class="date-row">
+            <span>수정일</span>
+            <time id="updated-date">2026.12.02.14:10</time>
+          </div>
+        </div>
+
+        <div class="button-group">
+          <button type="button" class="button delete" id="delete-button">
+            삭제
+          </button>
+          <button type="button" class="button primary" id="edit-button">
+            수정하기
+          </button>
+        </div>
+      </section>
+
+      <!-- 3.삭제 확인 -->
+      <section class="modal delete-modal" id="delete-modal">
+        <div class="delete-icon">
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          ></svg>
+        </div>
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 20 20"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M2.5 5H17.5M7.5 5V2.5H12.5V5M4.16667 5L5 17.5H15L15.8333 5M8.33333 8.33333V14.1667M11.6667 8.33333V14.1667"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke="#C53030"
+          />
+        </svg>
+
+        <h2>할 일을 삭제 하시겠습니까?</h2>
+        <div class="delete-target" id="delete-target">"HTML 구조 작성하기</div>
+        <p class="delete-message">삭제한 할 일은 복구할 수 없습니다.</p>
+        <div class="button-group">
+          <button type="button" class="button cancel" id="delete-cancel">
+            취소
+          </button>
+          <button type="button" class="button danger" id="delete-confirm">
+            삭제하기
+          </button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
