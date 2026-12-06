@@ -265,6 +265,14 @@
             placeholder="제목 또는 상세 내용을 입력하세요"
           />
         </div>
+        <div class="filter-icon-box">
+          <img
+            src="./images/filter-icon.svg"
+            alt="필터 아이콘"
+            class="filter-icon"
+          />
+        </div>
+
         <!-- 카테고리 필터 -->
         <select class="filter-select" name="category">
           <option value="">전체 카테고리</option>
@@ -287,6 +295,104 @@
         <!-- 초기화 -->
         <button type="button" class="reset-btn">초기화</button>
       </section>
+
+      <!-- 모바일 탭 버튼 -->
+      <input
+        type="radio"
+        name="mobile-tab"
+        id="tab-seed"
+        class="mobile-tab-radio"
+        checked
+      />
+      <input
+        type="radio"
+        name="mobile-tab"
+        id="tab-sprout"
+        class="mobile-tab-radio"
+      />
+      <input
+        type="radio"
+        name="mobile-tab"
+        id="tab-tree"
+        class="mobile-tab-radio"
+      />
+
+      <nav class="mobile-tabs">
+        <label for="tab-seed">
+          <svg
+            width="16"
+            height="21"
+            viewBox="0 0 16 21"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M7.8999 0.899902C4.8999 4.8999 0.899902 8.8999 0.899902 12.8999C0.899902 14.7564 1.6374 16.5369 2.95015 17.8496C4.26291 19.1624 6.0434 19.8999 7.8999 19.8999C9.7564 19.8999 11.5369 19.1624 12.8496 17.8496C14.1624 16.5369 14.8999 14.7564 14.8999 12.8999C14.8999 8.8999 10.8999 4.8999 7.8999 0.899902Z"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke="#8A5A2B"
+            />
+            <path
+              d="M4.8999 14.8999L9.8999 8.8999"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke="#8A5A2B"
+            />
+          </svg>
+
+          <span>씨앗 2</span>
+        </label>
+
+        <label for="tab-sprout">
+          <svg
+            width="20"
+            height="19"
+            viewBox="0 0 20 19"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M9.8999 17.8999V8.8999C9.8999 3.8999 6.8999 0.899902 0.899902 0.899902C0.899902 6.8999 2.8999 10.8999 9.8999 10.8999C15.8999 10.8999 18.8999 7.8999 18.8999 1.8999C12.8999 1.8999 9.8999 4.8999 9.8999 9.8999"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke="#3D7A2A"
+            />
+          </svg>
+
+          <span>새싹 2</span>
+        </label>
+
+        <label for="tab-tree">
+          <svg
+            width="16"
+            height="22"
+            viewBox="0 0 16 22"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M14.8999 7.8999C14.8999 11.7659 11.7659 14.8999 7.8999 14.8999C4.03391 14.8999 0.899902 11.7659 0.899902 7.8999C0.899902 4.03391 4.03391 0.899902 7.8999 0.899902C11.7659 0.899902 14.8999 4.03391 14.8999 7.8999Z"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke="#1F5C45"
+            />
+            <path
+              d="M7.8999 7.8999V20.8999M3.8999 20.8999H11.8999"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke="#1F5C45"
+            />
+          </svg>
+
+          <span>나무 2</span>
+        </label>
+      </nav>
+
       <!-- 씨앗 할 일 카드 영역 -->
       <section class="card-board">
         <!-- 씨앗 영역 -->
@@ -516,7 +622,7 @@
         <div class="sprout">
           <div class="column-header">
             <div class="column-title">
-              <img src="./images/sprout.svg" alt="새싹 아이콘" />
+              <img src="./images/stage-sprout.svg" alt="새싹 아이콘" />
 
               <div class="column-text">
                 <h2>새싹</h2>
@@ -729,7 +835,7 @@
                   stroke="#8a5a00"
                 />
               </svg>
-              <span>새싹 심기</span>
+              <span>씨앗 심기</span>
               <svg class="dashed-btn-border">
                 <rect />
               </svg>
@@ -974,7 +1080,7 @@
                   stroke="#8a5a00"
                 />
               </svg>
-              <span>새싹 심기</span>
+              <span>씨앗 심기</span>
               <svg class="dashed-btn-border">
                 <rect />
               </svg>
