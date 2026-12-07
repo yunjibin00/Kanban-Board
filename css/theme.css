@@ -63,6 +63,20 @@
   --track-bg: var(--primary-dark);
   --mark-bg: var(--accent-lime);
   --mark-text: var(--text);
+
+  /* 상태  (우선순위, 삭제) */
+  --priority-high-bg: #fdecec;
+  --priority-high-text: #b4232a;
+  --priority-mediuym-bg: #fff2d6;
+  --priority-medium-text: #8a5a00;
+  --priority-low-bg: #e3f3ea;
+  --priority-low-text: #1a6b45;
+  --danger-soft: #fdecec;
+  --danger-soft-hover: #f8d5d5;
+
+  /* 헤더 */
+  --header-bg: var(--surface);
+  --icon-btn-bg: var(--bg);
 }
 
 /* 🌙 다크 */
@@ -99,4 +113,17 @@
   --track-bg: #14211b;
   --mark-bg: transparent;
   --mark-text: #d4f36b;
+
+  --priority-high-bg: #3a1f22;
+  --priority-high-text: #f2a3a6;
+  --priority-medium-bg: #3a3118;
+  --priority-medium-text: #f0c766;
+  --priority-low-bg: #1a4535;
+  --priority-low-text: #9bd86f;
+  --danger-soft: #3a1f22;
+  --danger-soft-hover: #4a262a;
+
+  /* 헤더 */
+  --header-bg: #14211b;
+  --icon-btn-bg: #1e3a2d;
 }
