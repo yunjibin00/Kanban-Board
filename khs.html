@@ -4,19 +4,37 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
+
     <link rel="stylesheet" href="./css/reset.css" />
     <link rel="stylesheet" href="./css/khs.css" />
-    <script src="./js/main.js" defer></script>
+
+    <script src="./js/khs.js" defer></script>
   </head>
+
   <body>
     <!-- 헤성시작 -->
     <main class="container">
-      <!--새로운 할 일 등록-->
+      <!-- 1. 새로운 할 일 등록 -->
       <section class="modal" id="register-modal">
         <header class="modal-header">
           <h2 id="form-title">새로운 할 일 등록</h2>
+
           <button type="button" class="close-button" id="register-close">
-            &times;
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 14 14"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M0.899902 0.899902L12.8999 12.8999M0.899902 12.8999L12.8999 0.899902"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke="#5F6B64"
+              />
+            </svg>
           </button>
         </header>
 
@@ -24,9 +42,10 @@
           <!-- 제목 입력 -->
           <div class="form-group">
             <div class="label-row">
-              <label for="todo-title"
-                >제목<span class="required">*</span></label
-              >
+              <label for="todo-title">
+                제목<span class="required">*</span>
+              </label>
+
               <span class="count" id="title-count">0/50</span>
             </div>
 
@@ -45,6 +64,7 @@
           <div class="form-group">
             <div class="label-row">
               <label for="todo-description">상세 내용(선택)</label>
+
               <span class="count" id="description-count">0/500</span>
             </div>
 
@@ -54,38 +74,191 @@
               placeholder="할 일의 내용을 적어 주세요."
             ></textarea>
           </div>
+          
+          <!-- 카테고리와 진행 상태 -->
+          <div class="form-row"> 
+          <!-- 카테고리 -->
+          <div class="form-group">
+            <label for="category-trigger">카테고리</label>
 
-          <!-- 카테고리와 진행상태 -->
-          <div class="form-row">
-            <div class="form-group">
-              <label for="category">카테고리</label>
-              <select id="category">
-                <option value="">카테고리 선택</option>
-                <option value="디자인">디자인</option>
-                <option value="개발">개발</option>
-                <option value="공부">공부</option>
-                <option value="기타">기타</option>
-              </select>
-            </div>
+            <div class="custom-select" id="category-select">
+              <input type="hidden" id="category" value="" />
 
-            <div class="form-group">
-              <label for="status">진행 상태</label>
-              <select id="status">
-                <option value="씨앗 · 진행 예정">씨앗 · 진행 예정</option>
-                <option value="새싹 · 진행 중">새싹 · 진행 중</option>
-                <option value="나무 · 완료">나무 · 완료</option>
-              </select>
+              <button
+                type="button"
+                class="custom-select-trigger"
+                id="category-trigger"
+                aria-expanded="false"
+                aria-controls="category-options"
+              >
+                <span id="category-value">카테고리 선택</span>
+
+                <span class="custom-arrow" aria-hidden="true">
+                  <svg
+                    width="10"
+                    height="6"
+                    viewBox="0 0 10 6"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M1 1L5 5L9 1"
+                      stroke="#5F6B64"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+              </button>
+
+              <div
+                class="custom-select-menu"
+                id="category-options"
+                hidden
+              >
+                <button
+                  type="button"
+                  class="custom-option"
+                  data-value="디자인"
+                >
+                  카테고리 1
+                </button>
+
+                <button
+                  type="button"
+                  class="custom-option"
+                  data-value="개발"
+                >
+                  카테고리 2
+                </button>
+
+                <button
+                  type="button"
+                  class="custom-option"
+                  data-value="공부"
+                >
+                  카테고리 3
+                </button>
+              </div>
             </div>
           </div>
+          <!-- 진행 상태 -->
+          <div class="form-group">
+            <label for="status-trigger">진행 상태</label>
 
+             <div class="custom-select" id="status-select">
+              <input
+                type="hidden"
+                id="status"
+                value="씨앗 · 진행 예정"
+              />
+
+              <button
+                type="button"
+                class="custom-select-trigger"
+                id="status-trigger"
+                aria-expanded="false"
+                aria-controls="status-options"
+              >
+                <span id="status-value">씨앗 · 진행 예정</span>
+
+                <span class="custom-arrow" aria-hidden="true">
+                  <svg
+                    width="10"
+                    height="6"
+                    viewBox="0 0 10 6"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M1 1L5 5L9 1"
+                      stroke="#5F6B64"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+              </button>
+
+              <div
+                class="custom-select-menu"
+                id="status-options"
+                hidden
+              >
+                <button
+                  type="button"
+                  class="custom-option"
+                  data-value="씨앗 · 진행 예정"
+                >
+                  씨앗 · 진행 예정
+                </button>
+
+                <button
+                  type="button"
+                  class="custom-option"
+                  data-value="새싹 · 진행 중"
+                >
+                  새싹 · 진행 중
+                </button>
+
+                <button
+                  type="button"
+                  class="custom-option"
+                  data-value="나무 · 완료"
+                >
+                  나무 · 완료
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>  
+
+           
           <!-- 우선 순위 -->
           <div class="form-group">
             <label>우선 순위</label>
 
             <div class="priority-group">
               <button type="button" class="priority high" data-priority="높음">
-                ▲ 높음
+                <svg
+                 width="8"
+                  height="8"
+                  viewBox="0 0 8 8"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <g clip-path="url(#clip0_297_963)">
+                    <mask
+                      id="mask0_297_963"
+                      style="mask-type: luminance"
+                      maskUnits="userSpaceOnUse"
+                      x="0"
+                      y="0"
+                      width="8"
+                      height="8"
+                    >
+                      <path d="M8 0H0V8H8V0Z" fill="white" />
+                    </mask>
+                    <g mask="url(#mask0_297_963)">
+                      <path
+                        d="M3.51086 0.78322C3.56036 0.697002 3.63173 0.62537 3.71776 0.575556C3.8038 0.525743 3.90145 0.499512 4.00086 0.499512C4.10028 0.499512 4.19793 0.525743 4.28397 0.575556C4.37 0.62537 4.44137 0.697002 4.49086 0.78322L7.91936 6.61672C8.14786 7.00572 7.87336 7.50022 7.42936 7.50022H0.571863C0.127363 7.50022 -0.146637 7.00522 0.0818624 6.61672L3.51086 0.78322Z"
+                        fill-rule="evenodd"
+                        clip-rule="evenodd"
+                        fill="#B4232A"
+                      />
+                    </g>
+                  </g>
+                  <defs>
+                    <clipPath id="clip0_297_963">
+                      <rect width="8" height="8" fill="white" />
+                    </clipPath>
+                  </defs>
+                </svg>
+                높음
               </button>
+
               <button
                 type="button"
                 class="priority medium active"
@@ -93,8 +266,42 @@
               >
                 ● 보통
               </button>
+
               <button type="button" class="priority low" data-priority="낮음">
-                ▼ 낮음
+                <svg
+                  width="8"
+                  height="8"
+                  viewBox="0 0 8 8"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <g clip-path="url(#clip0_297_979)">
+                    <mask
+                      id="mask0_297_979"
+                      style="mask-type: luminance"
+                      maskUnits="userSpaceOnUse"
+                      x="0"
+                      y="0"
+                      width="8"
+                      height="8"
+                    >
+                      <path d="M8 8H0V0H8V8Z" fill="white" />
+                    </mask>
+                      <g mask="url(#mask0_297_979)">
+                      <path
+                        d="M3.51087 7.21676C3.56036 7.30298 3.63173 7.37461 3.71776 7.42442C3.8038 7.47424 3.90145 7.50047 4.00087 7.50047C4.10028 7.50047 4.19793 7.47424 4.28397 7.42442C4.37 7.37461 4.44137 7.30298 4.49087 7.21676L7.91937 1.38326C8.14787 0.994256 7.87337 0.499756 7.42937 0.499756H0.571863C0.127363 0.499756 -0.146637 0.994756 0.0818627 1.38326L3.51087 7.21676Z"
+                        fill-rule="evenodd"
+                        clip-rule="evenodd"
+                        fill="#1A6B45"/>
+                      </g>
+                
+                  <defs>
+                    <clipPath id="clip0_297_979">
+                      <rect width="8" height="8" fill="white" />
+                    </clipPath>
+                  </defs>
+                </svg>
+                낮음
               </button>
             </div>
           </div>
@@ -117,54 +324,97 @@
         </form>
       </section>
 
-      <!-- 2.할 일 상세히 보기 -->
+      <!-- 2. 할 일 상세히 보기 -->
       <section class="modal" id="detail-modal">
         <header class="modal-header">
           <div class="badge-group">
-            <span class="badge status-badge" id="detail-status"
-              >새싹 · 진행 중</span
-            >
-            <span class="badge category-badge" id="detail-category"
-              >#디자인</span
-            >
-            <span class="badge high" id="detail-priority">▲ 높음</span>
+            <span class="badge status-badge" id="detail-status">
+              새싹 · 진행 중
+            </span>
+
+            <span class="badge category-badge" id="detail-category">
+              #디자인
+            </span>
+
+            <span class="badge high" id="detail-priority"> ▲ 높음 </span>
           </div>
+
           <button type="button" class="close-button" id="detail-close">
-            &times;
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 14 14"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M0.899902 0.899902L12.8999 12.8999M0.899902 12.8999L12.8999 0.899902"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke="#5F6B64"
+              />
+            </svg>
           </button>
         </header>
 
+        <!-- 상세 보기 제목 -->
         <h2 class="detail-title" id="detail-title">Figma UI 디자인하기</h2>
+
+        <!-- 상세 내용 -->
         <div class="detail-description" id="detail-description">
           칸반보드의 첫 화면을 디자인합니다. 기존 컴포넌트와 색상 변수를
           재사용해요. º씨앗·새싹·나무 상태를 구분하기 º카드의 제목과 우선순위를
           읽기 쉽게 정리하기 º검색 및 필터의 빈 상태 준비하기
         </div>
 
+        <!-- 등록일과 수정일 -->
         <div class="date-group">
           <div class="date-row">
             <span>등록일</span>
-            <time id="created-date">2026.12.01.10:30</time>
+
+            <div class="date-edit">
+              <time id="created-date">2026.12.01 10:30</time>
+
+              <input
+                type="datetime-local"
+                id="created-input"
+                aria-label="등록일 변경"
+                value="2026-12-01T10:30"
+              />
+            </div>
           </div>
 
           <div class="date-row">
             <span>수정일</span>
-            <time id="updated-date">2026.12.02.14:10</time>
+
+            <div class="date-edit">
+              <time id="updated-date">2026.12.02 14:10</time>
+
+              <input
+                type="datetime-local"
+                id="updated-input"
+                aria-label="수정일 변경"
+                value="2026-12-02T14:10"
+              />
+            </div>
           </div>
         </div>
-
+        <!-- 상세 보기 하단 버튼 -->
         <div class="button-group">
           <button type="button" class="button delete" id="delete-button">
             삭제
           </button>
+
           <button type="button" class="button primary" id="edit-button">
             수정하기
           </button>
         </div>
       </section>
 
-      <!-- 3.삭제 확인 -->
+      <!-- 3. 삭제 확인 -->
       <section class="modal delete-modal" id="delete-modal">
+        <!-- 휴지통 아이콘 -->
         <div class="delete-icon">
           <svg
             width="24"
@@ -175,31 +425,29 @@
             stroke-width="1.8"
             stroke-linecap="round"
             stroke-linejoin="round"
-          ></svg>
+          >
+            <path d="M3 6h18" />
+            <path d="M8 6V4h8v2" />
+            <path d="M5 6l1 14h12l1-14" />
+            <path d="M10 10v6M14 10v6" />
+          </svg>
         </div>
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 20 20"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M2.5 5H17.5M7.5 5V2.5H12.5V5M4.16667 5L5 17.5H15L15.8333 5M8.33333 8.33333V14.1667M11.6667 8.33333V14.1667"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke="#C53030"
-          />
-        </svg>
 
+        <!-- 삭제 확인 제목 -->
         <h2>할 일을 삭제 하시겠습니까?</h2>
-        <div class="delete-target" id="delete-target">"HTML 구조 작성하기</div>
+
+        <!-- 삭제 대상 -->
+        <div class="delete-target" id="delete-target">"HTML 구조 작성하기"</div>
+
+        <!-- 삭제 안내 문구 -->
         <p class="delete-message">삭제한 할 일은 복구할 수 없습니다.</p>
+
+        <!-- 삭제 확인 하단 버튼 -->
         <div class="button-group">
           <button type="button" class="button cancel" id="delete-cancel">
             취소
           </button>
+
           <button type="button" class="button danger" id="delete-confirm">
             삭제하기
           </button>
