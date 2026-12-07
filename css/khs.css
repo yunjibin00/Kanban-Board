@@ -1,18 +1,11 @@
 @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap");
+
+/* 1. 기본 디자인 */
 body {
-  min-height: 100vh;
   background-color: #eff3e8;
   color: #202923;
   font-family: "Noto Sans KR", sans-serif;
   font-size: 14px;
-  line-height: 1.5;
-}
-
-button,
-input,
-select,
-textarea {
-  font: inherit;
 }
 
 button {
@@ -27,10 +20,9 @@ button {
 /* 2. 전체 화면 배치 */
 .container {
   display: flex;
-  flex-direction: row;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 24px;
+  gap: 28px;
   width: 100%;
   max-width: 1440px;
   min-height: 704px;
@@ -54,13 +46,11 @@ button {
 
 .modal-header {
   display: flex;
-  flex-direction: row;
   align-items: center;
   justify-content: space-between;
   width: 100%;
   height: 44px;
   flex-shrink: 0;
-  padding: 0;
   gap: 8px;
 }
 
@@ -72,6 +62,7 @@ h2 {
   line-height: 1.4;
 }
 
+/* 닫기 버튼 */
 .close-button {
   display: flex;
   align-items: center;
@@ -87,10 +78,16 @@ h2 {
   line-height: 1;
 }
 
+/* 4. 입력창과 제목 */
 .label-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-bottom: 8px;
+}
+
+.label-row label {
+  margin-bottom: 0;
 }
 
 label {
@@ -98,10 +95,6 @@ label {
   margin-bottom: 6px;
   font-size: 12px;
   font-weight: 600;
-}
-
-.required {
-  color: #e34848;
 }
 
 .count {
@@ -127,40 +120,37 @@ select {
   height: 40px;
 }
 
+/* 키보드로 입력창 선택 */
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid #738076;
+  outline-offset: 2px;
+}
+
+/* 상세 내용 입력창 */
 textarea {
-  min-height: 100px;
-  resize: vertical;
+  min-height: 112px;
+  resize: none;
+  border-radius: 12px;
 }
 
 input.invalid {
   border-color: #e65b5b;
 }
 
-.error-message {
-  margin-top: 5px;
-  color: #dc4444;
-  font-size: 11px;
-}
-
+/* 할 일 등록 폼 */
 #todo-form {
   display: flex;
   flex-direction: column;
   gap: 24px;
 }
 
-#todo > .form-group:first-child {
+#todo-form > .form-group:first-child {
   display: flex;
   flex-direction: column;
   width: 100%;
-  gap: 8px;
-  margin: 0;
-}
-
-#todo-form > .form-group:first-child .label-row {
-  display: flex;
-  justify-content: space-between;
-  height: 20px;
-  align-items: center;
+  gap: 0;
 }
 
 label[for="todo-title"] {
@@ -191,13 +181,31 @@ label[for="todo-title"] .required {
   font-weight: 500;
 }
 
+/* 제목 입력창 클릭 효과 */
+#todo-title:focus,
+#todo-title:focus-visible #todo-description:focus,
+#todo-description:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 0;
+  border-color: #000000;
+  box-shadow: none;
+}
+
+/* 제목 클릭 및 입력 오류 시 빨간색 */
+#todo-title.touch-active,
+#todo-title.invalid {
+  border-color: #e65b5b;
+}
+
 #todo-title::placeholder {
   color: #738076;
   font-weight: 500;
 }
 
 #title-error {
-  margin: 0;
+  margin: 8px 0 0;
+  width: 100%;
+  text-align: left;
   font-size: 12px;
   font-weight: 600;
   line-height: 20px;
@@ -205,23 +213,30 @@ label[for="todo-title"] .required {
 }
 
 /* 5. 카테고리와 진행 상태 */
-.form-group {
-  margin-bottom: 0;
-}
 .form-row {
   display: flex;
+  align-items: flex-start;
   gap: 8px;
+  width: 100%;
 }
 
 .form-row .form-group {
-  flex: 1;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
   min-width: 0;
-  margin-bottom: 0;
+  gap: 8px;
+}
+
+.form-row label {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
 }
 
 select {
   cursor: pointer;
-  padding: 10px 8px;
 }
 
 /* 6. 우선순위 */
@@ -231,13 +246,22 @@ select {
 }
 
 .priority {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
   flex: 1;
-  height: 40px;
+  height: 44px;
   padding: 10px 5px;
-  border: 2px solid transparent;
-  border-radius: 10px;
+  border: 3px solid transparent;
+  border-radius: 12px;
   font-size: 12px;
   font-weight: 600;
+}
+
+.priority svg {
+  display: block;
+  flex-shrink: 0;
 }
 
 .high {
@@ -255,24 +279,24 @@ select {
   color: #387b59;
 }
 
+/* 선택한 버튼의 테두리 색상 */
 .priority.active {
-  border-color: #e53935;
+  border-color: currentColor;
 }
 
 /* 7. 공통 버튼 */
 .button-group {
   display: flex;
   gap: 8px;
-  margin-top: 20px;
 }
 
 .button {
   flex: 1;
-  padding: 11px 8px;
-  border-radius: 10px;
-  font-size: 13px;
-  font-weight: 600;
-  transition: background-color 200ms ease;
+  height: 44px;
+  padding: 0 8px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .cancel {
@@ -284,10 +308,6 @@ select {
   flex: 2;
   background-color: #1e5945;
   color: #ffffff;
-}
-
-.primary:hover:not(:disabled) {
-  background-color: #164634;
 }
 
 .primary:disabled {
@@ -306,48 +326,29 @@ select {
   color: #ffffff;
 }
 
-.danger:hover {
-  background-color: #a91f1f;
-}
-
-/* 8. 상세 보기 */
-#detail-modal {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  max-width: 440px;
-  height: auto;
+/* 8. 등록 및 상세 보기 팝업 */
+#register-modal {
+  width: 440px;
+  min-height: 640px;
+  gap: 24px;
   padding: 24px;
-  gap: 20px;
-  border-radius: 24px;
 }
 
-#detail-modal[hidden] {
+#detail-modal {
+  width: 440px;
+  max-width: 100%;
+  min-height: 530px;
+  gap: 24px;
+  padding: 24px;
+}
+
+#register-modal[hidden],
+#detail-modal[hidden],
+#delete-modal[hidden] {
   display: none;
 }
 
-#detail-modal .detail-title {
-  margin-bottom: 0;
-}
-
-#detail-modal .data-group {
-  margin-top: 0;
-}
-
-#detail-modal .button-group {
-  margin-top: 0;
-}
-
-#register-modal {
-  gap: 24px;
-}
-
-#register-modal[hidden] {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
+/* 상세 보기 상단 배지 */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -358,6 +359,10 @@ select {
   font-weight: 700;
   line-height: 1.5;
   white-space: nowrap;
+}
+
+#detail-priority {
+  gap: 4px;
 }
 
 .status-badge {
@@ -372,14 +377,18 @@ select {
 
 .detail-title {
   margin-bottom: 18px;
-  overflow-wrap: anywhere;
 }
 
+#detail-modal .detail-title {
+  margin-bottom: 0;
+}
+
+/* 상세 내용 및 스크롤바 */
 .detail-description {
-  max-height: 176px;
-  overflow-y: auto;
+  height: 176px;
+  overflow-y: scroll;
+  overflow-x: hidden;
   overflow-wrap: anywhere;
-  white-space: pre-line;
   padding: 16px;
   background-color: #f5f8ef;
   color: #738076;
@@ -388,7 +397,7 @@ select {
   line-height: 1.6;
   text-align: left;
   scrollbar-width: thin;
-  scrollbar-color: #d5dfca transparent;
+  scrollbar-color: #a5b5a0 #f5f8ef;
 }
 
 /* 9. 등록일과 수정일 */
@@ -396,26 +405,17 @@ select {
   display: flex;
   flex-direction: column;
   width: 100%;
-  height: auto;
-  margin: 0;
-  padding: 0;
-  gap: 0;
 }
 
-/* 등록일과 수정일 각각의 영역 */
 .date-row {
   display: flex;
   align-items: center;
   width: 100%;
   height: 44px;
-  gap: 0;
-  padding: 0;
   font-size: 14px;
   color: #738076;
-  box-sizing: border-box;
 }
 
-/* 등록일, 수정일 글씨 */
 .date-row span {
   width: 80px;
   flex-shrink: 0;
@@ -424,7 +424,6 @@ select {
   color: #738076;
 }
 
-/* 날짜와 시간 글씨 */
 .date-row time {
   font-size: 14px;
   font-weight: 500;
@@ -441,21 +440,14 @@ select {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: flex-start;
   flex: 0 0 auto;
   width: 440px;
   max-width: 100%;
   height: 365px;
   padding: 24px;
   gap: 24px;
-  box-sizing: border-box;
-  background-color: #ffffff;
-  border-radius: 24px;
   text-align: center;
-}
-
-/* 팝업 숨기기 */
-#delete-modal[hidden] {
-  display: none;
 }
 
 /* 휴지통 아이콘 */
@@ -466,20 +458,25 @@ select {
   width: 64px;
   height: 64px;
   flex-shrink: 0;
-  margin: 0;
+  margin: 0 auto;
   background-color: #fce9e9;
   color: #c82c2c;
   border-radius: 50%;
 }
 
+.delete-icon svg {
+  display: block;
+}
+
 /* 삭제 확인 제목 */
 #delete-modal h2 {
+  width: 100%;
   font-size: 22px;
   font-weight: 900;
   letter-spacing: -0.8px;
   line-height: 32px;
-  margin: 0;
   flex-shrink: 0;
+  text-align: center;
 }
 
 /* 삭제할 할 일 제목 */
@@ -500,24 +497,20 @@ select {
 
 /* 삭제 안내 문구 */
 .delete-message {
-  margin: 0;
+  width: 100%;
   color: #849087;
   font-size: 14px;
   line-height: 25px;
   flex-shrink: 0;
+  text-align: center;
 }
 
-/* 하단 버튼 전체 영역 */
+/* 삭제 확인 하단 버튼 */
 #delete-modal .button-group {
-  display: flex;
-  flex-direction: row;
   width: 100%;
-  gap: 8px;
-  margin: 0;
   flex-shrink: 0;
 }
 
-/* 취소, 삭제하기 버튼 */
 #delete-modal .button {
   flex: 1 1 0;
   min-width: 0;
@@ -528,6 +521,7 @@ select {
   font-weight: 500;
   white-space: nowrap;
 }
+
 /* 11. 태블릿 반응형 */
 @media (max-width: 1023px) {
   .container {
@@ -535,18 +529,6 @@ select {
     justify-content: center;
     min-height: 100vh;
     padding: 24px;
-  }
-
-  .modal {
-    flex: 1 1 300px;
-  }
-
-  .delete-modal {
-    flex: none;
-    width: 440px;
-    max-width: 100%;
-    height: 365px;
-    box-sizing: border-box;
   }
 }
 
@@ -563,7 +545,6 @@ select {
   .modal {
     flex: none;
     width: 100%;
-    max-width: 440px;
     padding: 20px;
   }
 
@@ -571,6 +552,8 @@ select {
     font-size: 20px;
   }
 }
+
+/* 13. 버튼 움직임 효과 */
 .priority,
 .button,
 .close-button {
@@ -595,33 +578,24 @@ select {
   transform: scale(0.96);
 }
 
-/* 취소 버튼 */
 .cancel:hover {
   background-color: #dfe8d7;
 }
 
-/* 등록하기, 수정하기 버튼 */
 .primary:hover:not(:disabled) {
   background-color: #164634;
 }
 
-/* 삭제 버튼 */
 .delete:hover {
   background-color: #f7cece;
 }
 
-/* 삭제하기 버튼 */
 .danger:hover {
   background-color: #a91f1f;
 }
 
-/* 닫기 버튼 */
 .close-button:hover {
   background-color: #e4ebdc;
-}
-
-.close-button:active {
-  transform: scale(0.96);
 }
 
 /* 팝업 등장 효과 */
@@ -652,4 +626,104 @@ select {
   .modal:not([hidden]) {
     animation: none;
   }
+}
+
+/* 16. 커스텀 카테고리 목록 */
+.custom-select {
+  position: relative;
+  width: 100%;
+  max-width: 192px;
+  height: 44px;
+}
+
+.custom-select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 44px;
+  padding: 0 20px 0 16px;
+  background-color: #ffffff;
+  border: 1px solid #dce3da;
+  border-radius: 12px;
+  color: #738076;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.custom-select-trigger:focus {
+  outline: none;
+}
+
+.custom-select-trigger:focus-visible {
+  outline: 2px solid #738076;
+  outline-offset: 2px;
+}
+
+.custom-select.open .custom-select-trigger {
+  border-radius: 12px 12px 0 0;
+}
+
+.custom-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.custom-arrow svg {
+  display: block;
+  transition: transform 200ms ease;
+}
+
+.custom-select.open .custom-arrow svg {
+  transform: rotate(180deg);
+}
+
+.custom-select-menu {
+  position: absolute;
+  top: 44px;
+  left: 0;
+  width: 100%;
+  height: 132px;
+  background-color: #ffffff;
+  border-radius: 0 0 12px 12px;
+  overflow: hidden;
+  z-index: 100;
+}
+
+.custom-option {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  height: 44px;
+  padding: 0 16px;
+  background-color: #ffffff;
+  border: 1px solid #dce3da;
+  border-top: 0;
+  border-radius: 0;
+  color: #5f6b64;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.custom-option:last-child {
+  border-radius: 0 0 12px 12px;
+}
+
+.custom-option:hover,
+.costom-option:active,
+.costom-option:focus {
+  background-color: #f5f8ef;
+  outline: none;
+}
+
+.custom-option:focus-visible {
+  outline: 2px solid #738076;
+  outline-offset: -2px;
+}
+.custom-select-menu[hidden] {
+  display: none;
 }

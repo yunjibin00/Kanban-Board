@@ -3,10 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>JARANA</title>
+    <!-- JARANA favicon -->
+    <link
+      rel="icon"
+      type="image/png"
+      href="./images/favicon/favicon-96x96.png"
+      sizes="96x96"
+    />
+    <link rel="icon" type="image/svg+xml" href="./images/favicon/favicon.svg" />
+    <link rel="shortcut icon" href="./images/favicon/favicon.ico" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="./images/favicon/apple-touch-icon.png"
+    />
+    <link rel="manifest" href="./images/favicon/site.webmanifest" />
+    <!-- Noto Sans KR font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./css/reset.css" />
+    <link rel="stylesheet" href="./css/theme.css" />
     <link rel="stylesheet" href="./css/main.css" />
-    <script src="./js/main.js" defer></script>
+    <script type="module" src="./js/main.js"></script>
   </head>
   <body>
     <!-- 지빈 헤더 시작 -->
@@ -27,11 +50,12 @@
                   stroke-width="1.8"
                   stroke-linecap="round"
                   stroke-linejoin="round"
-                  stroke="#D4F36B"
+                  stroke="currentColor"
                 />
               </svg>
             </span>
             <svg
+              class="header__logo-text"
               width="120"
               height="23"
               viewBox="0 0 120 23"
@@ -40,11 +64,11 @@
             >
               <path
                 d="M7.51995 22.8479C5.21595 22.8479 3.38129 22.2186 2.01595 20.9599C0.671952 19.7012 -4.78029e-05 17.9412 -4.78029e-05 15.6799V13.5679H4.22395V15.6799C4.22395 16.6826 4.50129 17.4719 5.05595 18.0479C5.61062 18.6026 6.38929 18.8799 7.39195 18.8799C8.33062 18.8799 9.05595 18.6026 9.56795 18.0479C10.1013 17.4932 10.368 16.7039 10.368 15.6799V3.8399H6.52795V-9.91821e-05H17.152V3.8399H14.592V15.6799C14.592 18.0052 13.9626 19.7866 12.704 21.0239C11.4453 22.2399 9.71729 22.8479 7.51995 22.8479ZM17.8645 22.3999L23.7525 -9.91821e-05H31.1125L37.0005 22.3999H32.6485L31.4325 17.4719H23.4325L22.2165 22.3999H17.8645ZM24.4245 13.5679H30.4405L27.7205 2.6559H27.1445L24.4245 13.5679ZM39.6817 22.3999V-9.91821e-05H49.4097C50.8177 -9.91821e-05 52.0444 0.245234 53.0897 0.735901C54.135 1.22657 54.9457 1.9199 55.5217 2.8159C56.0977 3.7119 56.3857 4.7679 56.3857 5.9839V6.3679C56.3857 7.7119 56.0657 8.7999 55.4257 9.6319C54.7857 10.4639 53.9964 11.0719 53.0577 11.4559V12.0319C53.911 12.0746 54.5724 12.3732 55.0417 12.9279C55.511 13.4612 55.7457 14.1759 55.7457 15.0719V22.3999H51.5217V15.6799C51.5217 15.1679 51.383 14.7519 51.1057 14.4319C50.8497 14.1119 50.4124 13.9519 49.7937 13.9519H43.9057V22.3999H39.6817ZM43.9057 10.1119H48.9617C49.9644 10.1119 50.743 9.84524 51.2977 9.3119C51.8737 8.75723 52.1617 8.0319 52.1617 7.1359V6.8159C52.1617 5.9199 51.8844 5.20523 51.3297 4.6719C50.775 4.11723 49.9857 3.8399 48.9617 3.8399H43.9057V10.1119ZM58.3645 22.3999L64.2524 -9.91821e-05H71.6124L77.5005 22.3999H73.1485L71.9324 17.4719H63.9324L62.7165 22.3999H58.3645ZM64.9245 13.5679H70.9405L68.2205 2.6559H67.6445L64.9245 13.5679Z"
-                fill="#1F5C45"
+                fill="currentColor"
               />
               <path
                 d="M80.1817 22.3999V-9.91821e-05H88.2137L92.6617 19.5199H93.2377V-9.91821e-05H97.3977V22.3999H89.3657L84.9177 2.8799H84.3417V22.3999H80.1817ZM100.083 22.3999L105.971 -9.91821e-05H113.331L119.219 22.3999H114.867L113.651 17.4719H105.651L104.435 22.3999H100.083ZM106.643 13.5679H112.659L109.939 2.6559H109.363L106.643 13.5679Z"
-                fill="#1F5C45"
+                fill="currentColor"
               />
             </svg>
           </a>
@@ -63,7 +87,7 @@
                 stroke-width="1.8"
                 stroke-linecap="round"
                 stroke-linejoin="round"
-                stroke="#1F5C45"
+                stroke="currentColor"
               />
             </svg>
           </button>
@@ -80,7 +104,7 @@
                 stroke-width="1.8"
                 stroke-linecap="round"
                 stroke-linejoin="round"
-                stroke="white"
+                stroke="currentColor"
               />
             </svg>
             씨앗 심기
@@ -89,6 +113,7 @@
           <button
             type="button"
             class="profile"
+            id="profileBtn"
             aria-label="프로필 메뉴"
             aria-expanded="false"
           >
@@ -108,7 +133,7 @@
                 stroke-width="1.8"
                 stroke-linecap="round"
                 stroke-linejoin="round"
-                stroke="#5F6B64"
+                stroke="currentColor"
               />
             </svg>
           </button>
@@ -129,7 +154,7 @@
                 d="M0.75 0.75H14.0833M0.75 5.75H14.0833M0.75 10.75H14.0833"
                 stroke-width="1.5"
                 stroke-linecap="round"
-                stroke="#1F5C45"
+                stroke="currentColor"
               />
             </svg>
           </button>
@@ -138,7 +163,7 @@
     </header>
     <!-- 지빈 헤더 끝 -->
 
-    <main>
+<main>
       <!-- 재웅 시작 -->
       <section id="jw-header" class="jw-headercontainer">
         <div>
@@ -173,7 +198,7 @@
           </header>
           <div class="jw-timer-body">
             <p class="jw-timer-display">
-              <span>25</span
+              <span class="jw-timer-minutes">25</span
               ><svg
                 width="7"
                 height="21"
@@ -183,8 +208,7 @@
               >
                 <circle cx="3.5" cy="3.5" r="3.5" fill="#1F5C45" />
                 <circle cx="3.5" cy="17.5" r="3.5" fill="#1F5C45" />
-              </svg>
-              <span>00</span>
+              ></svg><span class="jw-timer-seconds">00</span>
             </p>
             <p class="jw-timer-message">
               지금은 한 가지 일에 집중할 시간이에요.
@@ -236,7 +260,21 @@
                 <h2 class="jw-grow-title">나의 성장</h2>
               </header>
               <div class="jw-grow-progress">
-                <span class="jw-grow-progress-value">33<span>%</span></span>
+                <span class="jw-grow-progress-value">
+                  <span>33</span>
+                  <svg
+                    width="31"
+                    height="48"
+                    viewBox="0 0 29 30"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M4.87996 29.04L1.83996 26.6L23.36 1.71661e-05L26.4 2.44002L4.87996 29.04ZM21.76 28.92C19.7333 28.92 18.1466 28.3867 17 27.32C15.8533 26.2267 15.28 24.7467 15.28 22.88V22.6C15.28 20.7067 15.8533 19.2267 17 18.16C18.1466 17.0667 19.7333 16.52 21.76 16.52C23.7333 16.52 25.3066 17.0667 26.48 18.16C27.6533 19.2267 28.24 20.7067 28.24 22.6V22.88C28.24 24.7467 27.6666 26.2267 26.52 27.32C25.3733 28.3867 23.7866 28.92 21.76 28.92ZM21.76 25.64C22.5333 25.64 23.1333 25.4 23.56 24.92C24.0133 24.44 24.24 23.8134 24.24 23.04V22.4C24.24 21.6267 24.0133 21 23.56 20.52C23.1333 20.04 22.5333 19.8 21.76 19.8C20.9866 19.8 20.3733 20.04 19.92 20.52C19.4933 21 19.28 21.6267 19.28 22.4V23.04C19.28 23.8134 19.4933 24.44 19.92 24.92C20.3733 25.4 20.9866 25.64 21.76 25.64ZM6.47996 12.52C4.45329 12.52 2.86663 11.9867 1.71996 10.92C0.573294 9.82668 -3.91006e-05 8.34669 -3.91006e-05 6.48002V6.20002C-3.91006e-05 4.30669 0.573294 2.82669 1.71996 1.76002C2.86663 0.666685 4.45329 0.120018 6.47996 0.120018C8.45329 0.120018 10.0266 0.666685 11.2 1.76002C12.3733 2.82669 12.96 4.30669 12.96 6.20002V6.48002C12.96 8.34669 12.3866 9.82668 11.24 10.92C10.0933 11.9867 8.50663 12.52 6.47996 12.52ZM6.47996 9.24002C7.25329 9.24002 7.85329 9.00002 8.27996 8.52002C8.73329 8.04002 8.95996 7.41335 8.95996 6.64002V6.00002C8.95996 5.22669 8.73329 4.60002 8.27996 4.12002C7.85329 3.64002 7.25329 3.40002 6.47996 3.40002C5.70663 3.40002 5.09329 3.64002 4.63996 4.12002C4.21329 4.60002 3.99996 5.22669 3.99996 6.00002V6.64002C3.99996 7.41335 4.21329 8.04002 4.63996 8.52002C5.09329 9.00002 5.70663 9.24002 6.47996 9.24002Z"
+                      fill="#D4F36B"
+                    />
+                  </svg>
+                </span>
                 <span class="jw-grow-progress-label">새싹 단계</span>
               </div>
             </div>
@@ -259,6 +297,7 @@
         </div>
       </section>
       <!-- 재웅 끝 -->
+    </main>
 
       <!-- 소영쓰 담당하는 영역 -->
       <section class="toolbar">
@@ -476,7 +515,7 @@
 
               <!-- 진행 상태 및 수정,삭제 버튼 -->
               <div class="card-actions">
-                <select class="status-select" name="status">
+                <select class="status-select">
                   <option value="seed">씨앗 · 진행 예정</option>
                   <option value="sprout">새싹 · 진행 중</option>
                   <option value="tree">나무 · 완료</option>
@@ -526,7 +565,7 @@
             <article class="task-card">
               <div class="task-badges">
                 <span class="project">#개발</span>
-                <span class="medium"
+                <span class="high"
                   ><svg
                     width="8"
                     height="8"
@@ -554,7 +593,7 @@
 
               <!-- 상세 내용 -->
               <span class="description">
-                화면의 기본 구조를 시맨틱하게 구성해요.<br />섹션별 역할을 먼저
+                화면의 기본 구조를 시맨틱하게 구성해요. 섹션별 역할을 먼저
                 나누어 보세요.</span
               >
               <p class="date">심은 날 12.01</p>
@@ -563,7 +602,7 @@
 
               <!-- 진행 상태 및 버튼 영역 -->
               <div class="card-actions">
-                <select class="status-select" name="status">
+                <select class="status-select">
                   <option value="seed">씨앗 · 진행 예정</option>
                   <option value="sprout">새싹 · 진행 중</option>
                   <option value="tree">나무 · 완료</option>
@@ -609,7 +648,7 @@
             </article>
 
             <!-- 씨앗 심기 버튼 -->
-            <button type="button" class="seed-btn todo">
+            <button type="button" class="seed-btn">
               <svg
                 width="14"
                 height="14"
@@ -624,7 +663,7 @@
                   stroke-linejoin="round"
                   stroke="#8a5a00"
                 />
-              </svg>
+              </svg> 
               <span>씨앗 심기</span>
               <svg class="dashed-btn-border">
                 <rect />
@@ -1112,11 +1151,99 @@
               <svg class="dashed-btn-border">
                 <rect />
               </svg>
+                  stroke="white"
+                />
+              </svg>
+              <span>씨앗 심기</span>
             </button>
           </div>
         </div>
       </section>
       <!-- 소영쓰 담당하는 영역 끝이다앙 으악!!! -->
     </main>
+    <!-- 지빈 프로필 모달 시작 -->
+    <div class="profile-modal is-hidden" id="profileModal">
+      <div
+        class="profile-modal__dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="profileModalTitle"
+      >
+        <section class="profile-modal__card">
+          <h2 class="profile-modal__title" id="profileModalTitle">
+            프로필 설정
+          </h2>
+          <div class="profile-modal__user">
+            <span
+              class="profile-modal__avatar"
+              id="modalAvatar"
+              aria-hidden="true"
+              >새</span
+            >
+            <strong class="profile-modal__name" id="modalName">새싹</strong>
+          </div>
+
+          <label class="profile-modal__label" for="modalNicknameInput"
+            >닉네임</label
+          >
+          <input
+            type="text"
+            class="profile-modal__input"
+            id="modalNicknameInput"
+            maxlength="5"
+            placeholder="닉네임을 입력하세요."
+          />
+          <p class="profile-modal__count" id="modalNicknameCount">0/5자</p>
+
+          <fieldset class="profile-modal__colors">
+            <legend class="profile-modal__label">프로필 색</legend>
+            <div class="profile-modal__color-list">
+              <label class="color-option">
+                <input type="radio" name="profileColor" value="lime" />
+                <span
+                  class="color-option__circle color-option__circle--lime"
+                ></span>
+                <span class="color-option__name">라임</span>
+              </label>
+              <label class="color-option">
+                <input type="radio" name="profileColor" value="mint" />
+                <span
+                  class="color-option__circle color-option__circle--mint"
+                ></span>
+                <span class="color-option__name">민트</span>
+              </label>
+              <label class="color-option">
+                <input type="radio" name="profileColor" value="sky" />
+                <span
+                  class="color-option__circle color-option__circle--sky"
+                ></span>
+                <span class="color-option__name">하늘</span>
+              </label>
+              <label class="color-option">
+                <input type="radio" name="profileColor" value="peach" />
+                <span
+                  class="color-option__circle color-option__circle--peach"
+                ></span>
+                <span class="color-option__name">복숭아</span>
+              </label>
+              <label class="color-option">
+                <input type="radio" name="profileColor" value="lavender" />
+                <span
+                  class="color-option__circle color-option__circle--lavender"
+                ></span>
+                <span class="color-option__name">라벤더</span>
+              </label>
+            </div>
+          </fieldset>
+          <button type="button" class="profile-modal__save" id="profileSaveBtn">
+            저장하기
+          </button>
+        </section>
+        <section class="profile-modal__card">
+          <h2 class="profile-modal__title">테마 설정</h2>
+        </section>
+      </div>
+    </div>
+    <!-- 지빈 프로필 모달 끝 -->
   </body>
 </html>
