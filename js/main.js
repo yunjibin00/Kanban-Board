@@ -1,4 +1,5 @@
-const STORAGE_KEY = "JARANA_v1:nickname_key";
+const NICKNAME_LIST_KEY = "JARANA_v1:localstorage_nickname_key";
+const CURRENT_NICKNAME_KEY = "JARANA_v1:sessionstorage_nickname_key";
 
 const COLOR_KEY = "JARANA_v1:profile_color";
 
@@ -12,13 +13,14 @@ const PROFILE_COLORS = {
 
 let userColor = localStorage.getItem(COLOR_KEY) || "lime";
 
-let userName = localStorage.getItem(STORAGE_KEY) || "새싹";
+let userName = sessionStorage.getItem(CURRENT_NICKNAME_KEY) || "새싹";
 
 const profileAvatar = document.querySelector("#profileAvatar");
 const profileName = document.querySelector("#profileName");
 
 profileName.textContent = userName;
 profileAvatar.textContent = userName[0];
+profileAvatar.style.backgroundColor = PROFILE_COLORS[userColor];
 
 const profileBtn = document.querySelector("#profileBtn");
 const profileModal = document.querySelector("#profileModal");
@@ -120,7 +122,14 @@ profileSaveBtn.addEventListener("click", () => {
   }
 
   userName = newName;
-  localStorage.setItem(STORAGE_KEY, userName);
+  sessionStorage.setItem(CURRENT_NICKNAME_KEY, userName);
+
+  const nicknameList =
+    JSON.parse(localStorage.getItem(NICKNAME_LIST_KEY)) || [];
+  if (!nicknameList.includes(userName)) {
+    nicknameList.push(userName);
+    localStorage.setItem(NICKNAME_LIST_KEY, JSON.stringify(nicknameList));
+  }
 
   profileName.textContent = userName;
   profileAvatar.textContent = userName[0];
