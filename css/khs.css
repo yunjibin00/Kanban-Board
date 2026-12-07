@@ -181,22 +181,19 @@ label[for="todo-title"] .required {
   font-weight: 500;
 }
 
-/* 제목 및 상세 내용 입력창 클릭 효과 */
+/* 제목 입력창 클릭 효과 */
 #todo-title:focus,
-#todo-description:focus {
-  outline: none;
+#todo-title:focus-visible #todo-description:focus,
+#todo-description:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 0;
+  border-color: #000000;
   box-shadow: none;
 }
 
-/* 키보드 선택 상태 */
-#todo-title:focus-visible,
-#todo-description:focus-visible {
-  outline: none;
-  border-color: #738076;
-}
-
-/* 제목 입력 오류 상태 */
-#todo-title.invalid:focus {
+/* 제목 클릭 및 입력 오류 시 빨간색 */
+#todo-title.touch-active,
+#todo-title.invalid {
   border-color: #e65b5b;
 }
 
@@ -364,6 +361,10 @@ select {
   white-space: nowrap;
 }
 
+#detail-priority {
+  gap: 4px;
+}
+
 .status-badge {
   background-color: #e1edd3;
   color: #598447;
@@ -384,11 +385,10 @@ select {
 
 /* 상세 내용 및 스크롤바 */
 .detail-description {
-  max-height: 176px;
+  height: 176px;
   overflow-y: scroll;
   overflow-x: hidden;
   overflow-wrap: anywhere;
-  white-space: pre-line;
   padding: 16px;
   background-color: #f5f8ef;
   color: #738076;
@@ -433,32 +433,6 @@ select {
 /* 가운데 구분선 */
 .date-row + .date-row {
   border-top: 1px solid #dce3da;
-}
-
-/* 날짜 변경 영역 */
-.date-edit {
-  position: relative;
-  display: flex;
-  align-items: center;
-  height: 44px;
-  cursor: pointer;
-}
-
-/* 날짜 입력창 투명하게 설정 */
-.date-edit input {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  opacity: 0;
-  cursor: pointer;
-}
-
-.date-edit:focus-within {
-  outline: 1px solid #738076;
-  border-radius: 4px;
 }
 
 /* 10. 삭제 확인 화면 */

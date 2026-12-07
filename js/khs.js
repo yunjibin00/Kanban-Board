@@ -14,9 +14,6 @@ const registerButton = document.querySelector("#register-button");
 
 const priorityButtons = document.querySelectorAll(".priority");
 
-const createdInput = document.querySelector("#created-input");
-const updatedInput = document.querySelector("#updated-input");
-
 const createdDate = document.querySelector("#created-date");
 const updatedDate = document.querySelector("#updated-date");
 
@@ -70,22 +67,11 @@ function updateDescriptionLimit() {
 function updateTitleState() {
   const validResult = validValue(titleInput.value);
 
-  if (validResult instanceof Error) {
-    titleError.textContent = validResult.message;
-    titleError.hidden = false;
-
-    titleInput.classList.add("invalid");
-    registerButton.disabled = true;
-
-    return;
-  }
-
   titleError.hidden = true;
   titleInput.classList.remove("invalid");
 
-  registerButton.disabled = false;
+  registerButton.disabled = validResult instanceof Error;
 }
-
 // ------------------------------
 // 6. 제목 입력 이벤트
 // ------------------------------
@@ -123,56 +109,70 @@ priorityButtons.forEach(function (button) {
 // 9. 등록일과 수정일 변경 기능
 // ------------------------------
 
-function connectDate(dateInput, dateText) {
-  if (!dateInput || !dateText) {
-    return;
-  }
+function formatDate(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  const hours = String(date.getHours()).padStart(2, "0");
+  const minutes = String(date.getMinutes()).padStart(2, "0");
 
-  // 클릭했을 때 달력 열기
-  dateInput.addEventListener("click", function () {
-    if (typeof dateInput.showPicker === "function") {
-      dateInput.showPicker();
-    }
-  });
-
-  // 날짜와 시간이 변경되었을 때
-  dateInput.addEventListener("change", function () {
-    if (dateInput.value.length === 0) {
-      return;
-    }
-
-    dateText.textContent = dateInput.value
-      .replaceAll("-", ".")
-      .replace("T", " ");
-
-    dateText.dateTime = dateInput.value;
-  });
+  return `${year}.${month}.${day} ${hours}:${minutes}`;
 }
 
-// 등록일 변경
-connectDate(createdInput, createdDate);
+// 등록일과 수정일 최초 기록
+function updateCreatedDate() {
+  const now = new Date();
+
+  createdDate.textContent = formatDate(now);
+  createdDate.dateTime = now.toISOString();
+
+  updatedDate.textContent = formatDate(now);
+  updatedDate.dateTime = now.toISOString();
+}
 
 // 수정일 변경
-connectDate(updatedInput, updatedDate);
+function updateModifiedDate() {
+  const now = new Date();
+
+  updatedDate.textContent = formatDate(now);
+  updatedDate.dateTime = now.toISOString();
+}
 
 // ------------------------------
 // 10. 등록 버튼 유효성 검사
 // ------------------------------
+
+let errorTimer;
 
 todoForm.addEventListener("submit", function (event) {
   event.preventDefault();
 
   const validResult = validValue(titleInput.value);
 
+  // 제목 입력값이 유효하지 않을 때
   if (validResult instanceof Error) {
-    window.alert(validResult.message);
-    titleInput.focus();
+    titleError.textContent = validResult.message;
+    titleError.hidden = false;
+
+    titleInput.classList.add("invalid");
+    registerButton.disabled = true;
+
+    clearTimeout(errorTimer);
+
+    // 3초 후 빨간색 테두리와 오류 메시지 제거
+    errorTimer = setTimeout(function () {
+      titleError.hidden = true;
+      titleInput.classList.remove("invalid");
+    }, 3000);
 
     return;
   }
 
   console.log("제목:", titleInput.value);
   console.log("상세 내용:", descriptionInput.value);
+
+  // 등록일과 수정일 자동 기록
+  updateCreatedDate();
 });
 
 // ------------------------------
@@ -246,3 +246,13 @@ connectSelect(
   "#status-value",
   "#status",
 );
+
+// ------------------------------
+// 14. 수정일 변경 테스트
+// ------------------------------
+
+const editButton = document.querySelector("#edit-button");
+
+editButton.addEventListener("click", function () {
+  updateModifiedDate();
+});
