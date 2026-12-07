@@ -1,3 +1,5 @@
+// 지빈시작
+
 const NICKNAME_LIST_KEY = "JARANA_v1:localstorage_nickname_key";
 const CURRENT_NICKNAME_KEY = "JARANA_v1:sessionstorage_nickname_key";
 
@@ -143,6 +145,8 @@ profileSaveBtn.addEventListener("click", () => {
 
   closeModal();
 });
+// 지빈 끝
+
 const INITIAL_SECONDS = 25 * 60;
 
 const minutesEl = document.querySelector(".jw-timer-minutes");
