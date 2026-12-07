@@ -38,7 +38,7 @@
         <h1 class="header__logo">
           <a href="./main.html" aria-label="JARANA 홈으로">
             <span class="header__logo-icon">
-              <svg
+              <svg aria-hidden="true"
                 width="26"
                 height="25"
                 viewBox="0 0 26 25"
@@ -54,7 +54,7 @@
                 />
               </svg>
             </span>
-            <svg
+            <svg aria-hidden="true"
               class="header__logo-text"
               width="120"
               height="23"
@@ -74,8 +74,8 @@
           </a>
         </h1>
         <div class="header__actions">
-          <button type="button" class="btn-icon" aria-label="다크 모드 전환">
-            <svg
+          <button type="button" class="btn-icon" id="themeBtn" aria-label="다크 모드 전환">
+            <svg aria-hidden="true"
               width="17"
               height="17"
               viewBox="0 0 17 17"
@@ -91,8 +91,8 @@
               />
             </svg>
           </button>
-          <button type="button" class="btn-primary">
-            <svg
+          <button type="button" class="btn-primary" aria-label="씨앗 심기">
+            <svg aria-hidden="true"
               width="14"
               height="14"
               viewBox="0 0 14 14"
@@ -107,7 +107,7 @@
                 stroke="currentColor"
               />
             </svg>
-            씨앗 심기
+            <span class="btn-primary__text">씨앗 심기</span>
           </button>
 
           <button
@@ -121,42 +121,6 @@
               >새</span
             >
             <span class="profile__name" id="profileName">새싹</span>
-            <svg
-              width="10"
-              height="6"
-              viewBox="0 0 10 6"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M0.900391 0.900391L4.90039 4.90039L8.90039 0.900391"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke="currentColor"
-              />
-            </svg>
-          </button>
-          <button
-            type="button"
-            class="btn-icon btn-menu"
-            aria-label="메뉴 열기"
-            aria-expanded="false"
-          >
-            <svg
-              width="15"
-              height="12"
-              viewBox="0 0 15 12"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M0.75 0.75H14.0833M0.75 5.75H14.0833M0.75 10.75H14.0833"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke="currentColor"
-              />
-            </svg>
           </button>
         </div>
       </div>
@@ -1235,9 +1199,7 @@
             저장하기
           </button>
         </section>
-        <section class="profile-modal__card">
-          <h2 class="profile-modal__title">테마 설정</h2>
-        </section>
+       
       </div>
     </div>
     <!-- 지빈 프로필 모달 끝 -->
