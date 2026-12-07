@@ -7,18 +7,7 @@
   --container-pad: 80px;
 }
 
-@media (max-width: 1024px) {
-  :root {
-    --container-pad: 40px;
-  }
-}
-
-@media (max-width: 767px) {
-  :root {
-    --container-pad: 20px;
-  }
-}
-@media (max-width: 359px) {
+@media (max-width: 1023px) {
   :root {
     --container-pad: 16px;
   }

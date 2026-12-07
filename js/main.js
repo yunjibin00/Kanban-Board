@@ -1,5 +1,28 @@
 // 지빈시작
 
+// 다크모드 시작
+
+const THEME_KEY = "JARANA_v1:theme";
+
+const themeBtn = document.querySelector("#themeBtn");
+const root = document.documentElement;
+
+if (localStorage.getItem(THEME_KEY) === "dark") {
+  root.setAttribute("data-theme", "dark");
+}
+
+themeBtn.addEventListener("click", () => {
+  if (root.getAttribute("data-theme") === "dark") {
+    root.removeAttribute("data-theme");
+    localStorage.setItem(THEME_KEY, "light");
+  } else {
+    root.setAttribute("data-theme", "dark");
+    localStorage.setItem(THEME_KEY, "dark");
+  }
+});
+
+// 다크모드 끝
+
 const NICKNAME_LIST_KEY = "JARANA_v1:localstorage_nickname_key";
 const CURRENT_NICKNAME_KEY = "JARANA_v1:sessionstorage_nickname_key";
 
