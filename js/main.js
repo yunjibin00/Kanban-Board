@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 const STORAGE_KEY = "JARANA_v1:nickname_key";
 
 const COLOR_KEY = "JARANA_v1:profile_color";
@@ -135,7 +134,6 @@ profileSaveBtn.addEventListener("click", () => {
 
   closeModal();
 });
-=======
 const INITIAL_SECONDS = 25 * 60;
 
 const minutesEl = document.querySelector(".jw-timer-minutes");
@@ -211,4 +209,3 @@ resetBtn.addEventListener("click", resetTimer);
 
 // 초기 화면 렌더링
 renderTimer();
->>>>>>> ca22522 (feat:  타이머 js 구현 추가)
