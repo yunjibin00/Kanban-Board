@@ -395,7 +395,7 @@ priorityFilter.addEventListener("change", filterCards);
 sortFilter.addEventListener("change", filterCards);
 
 // 초기화 버튼
-resetBtn.addEventListener("click", function () {
+resetbtn?.addEventListener("click", function () {
   searchInput.value = "";
   categoryFilter.value = "";
   priorityFilter.value = "";
@@ -563,6 +563,20 @@ document.addEventListener("click", (e) => {
     closeDropdown();
   }
 });
+
+function position() {
+  const rect = select.getBoundingClientRect();
+
+  clickArea.style.top = rect.top + "px";
+  clickArea.style.left = rect.left + "px";
+  clickArea.style.width = rect.width + "px";
+  clickArea.style.height = rect.height + "px";
+
+  if (currentMenu && currentMenu.dataset.target === select.dataset.dropdownId) {
+    currentMenu.style.top = rect.bottom + "px";
+    currentMenu.style.left = rect.left + "px";
+  }
+}
 
 //소영쓰 영역 끝//
 
