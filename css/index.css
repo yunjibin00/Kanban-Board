@@ -1,9 +1,11 @@
 @charset "UTF-8";
 
 :root {
+  --hover-main-color: #123b2c;
   --main-color: #1f5c45;
   --strong-color: #d4f36b;
-  --background-color: #f1f5ea;
+  --hover-bg-color: #dde5d3;
+  --bg-color: #f1f5ea;
 
   --bright-font-color: #cfe3d8;
   --dark-font-color: #5f6b64;
@@ -61,6 +63,12 @@ section {
 
 /* -------------------- */
 
+/* 브랜드 섹션 링크, 다크모드 버튼 박스 */
+.brand_button_box {
+  display: flex;
+  justify-content: space-between;
+}
+
 /* 브랜드 로고 */
 .brand_logo {
   display: inline-flex;
@@ -88,6 +96,26 @@ section {
 /* 로고 워드마크 */
 .logo_wordmark {
   width: clamp(90px, 8.33vw, 120px);
+}
+
+/* 다크모드 버튼 */
+.dark_btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: var(--bg-color);
+
+  color: #1f5c45;
+}
+
+@media (hover: hover) {
+  .dark_btn:hover {
+    background-color: var(--hover-bg-color);
+  }
 }
 
 /* -------------------- */
@@ -210,7 +238,7 @@ section {
   justify-content: center;
 
   padding: clamp(16px, 4.44vw, 64px);
-  background-color: var(--background-color);
+  background-color: var(--bg-color);
 }
 
 /* -------------------- */
@@ -337,6 +365,11 @@ section {
   color: white;
 }
 
+.submit_button:not([disabled]):focus-visible > .moving_arrow {
+  will-change: transform;
+  animation: movingArrow 0.9s ease-in-out infinite alternate;
+}
+
 /* 화살표 애니메이션 */
 @keyframes movingArrow {
   from {
@@ -347,12 +380,11 @@ section {
   }
 }
 
-.submit_button:not([disabled]):focus-visible > .moving_arrow {
-  will-change: transform;
-  animation: movingArrow 0.9s ease-in-out infinite alternate;
-}
-
 @media (hover: hover) {
+  .submit_button:not([disabled]):hover {
+    background-color: var(--hover-main-color);
+  }
+
   .submit_button:not([disabled]):hover > .moving_arrow {
     will-change: transform;
     animation: movingArrow 0.9s ease-in-out infinite alternate;
@@ -405,6 +437,11 @@ section {
 
   /* -------------------- */
 
+  /* 컨셉 아이콘 박스 */
+  .concept_icon_box {
+    margin: 0;
+  }
+
   /* 컨셉 아이콘 항목 텍스트 */
   .concept_icon_items > :nth-child(2) {
     font-weight: normal;
@@ -434,11 +471,6 @@ section {
   /* 브랜드 섹션 자식 요소들 */
   .concept_icon_list {
     order: 0;
-  }
-
-  /* 컨셉 아이콘 박스 */
-  .concept_icon_box {
-    margin: 0;
   }
 
   /* 브랜드 섹션 타이틀 */
