@@ -1938,7 +1938,7 @@ main {
 .jw-timer-display {
   margin-bottom: 8px;
   font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(22px, 3.2vw, 40px);
+  font-size: 40px;
   font-weight: 700;
   color: var(--brand-text);
   line-height: 1.2;
@@ -2079,7 +2079,7 @@ main {
   align-items: center;
   gap: 0.08em;
   font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(22px, 3.2vw, 40px);
+  font-size: 40px;
   font-weight: 700;
   color: var(--accent-lime);
   line-height: 1;
@@ -2152,12 +2152,16 @@ main {
   margin: 0 0.1em;
 }
 
+.jw-user-name .mobile-only {
+  display: none;
+}
+
 .jw-icon-slash {
   height: 0.95em;
   margin: 0 0.12em;
 }
 
-/* 태블릿 (769px ~ 1024px) */
+/* 태블릿 (768px ~ 1024px) */
 @media (max-width: 1024px) {
   #jw-header {
     padding: 24px 0 16px;
@@ -2292,7 +2296,7 @@ main {
 }
 
 /* 모바일 (~768px) */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   #jw-header {
     padding: 14px 0 10px;
     flex-direction: column;
@@ -2304,6 +2308,15 @@ main {
     font-size: 10px;
     gap: 4px;
     margin-bottom: 4px;
+  }
+
+  .jw-greeting-message,
+  .jw-icon-dot {
+    display: none;
+  }
+
+  .jw-user-name .mobile-only {
+    display: inline;
   }
 
   .jw-user-name {
@@ -2332,6 +2345,9 @@ main {
   .jw-timer-header h2,
   .jw-water-header h2 {
     font-size: 13px;
+  }
+  .jw-timer-display {
+    font-size: 32px;
   }
 
   .jw-timer-footer {
@@ -2365,6 +2381,9 @@ main {
     padding: 16px 14px;
     grid-template-columns: 64px minmax(0, 1fr);
     column-gap: 14px;
+  }
+  .jw-grow-progress-value {
+    font-size: 32px;
   }
 
   .jw-grow-content {
