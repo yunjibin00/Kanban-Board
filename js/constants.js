@@ -46,27 +46,27 @@ export const WATER_MESSAGES = [
 export const GROW_STAGES = {
   empty: {
     label: "빈 화분 단계",
-    imgSrc: "./images/stage-empty.svg", // 빈 화분 이미지 경로
+    imgSrc: "./images/jw-empty.svg", // 빈 화분 이미지 경로
     imgAlt: "빈 화분 이미지",
   },
   seed: {
     label: "씨앗 단계",
-    imgSrc: "./images/stage-seed2..svg",
+    imgSrc: "./images/jw-seed.svg",
     imgAlt: "화분 씨앗 이미지",
   },
   plant: {
     label: "새싹 단계",
-    imgSrc: "./images/stage-plant.svg",
+    imgSrc: "./images/jw-plant.svg",
     imgAlt: "화분 새싹 이미지",
   },
   tree: {
     label: "나무 단계",
-    imgSrc: "./images/stage-tree.svg",
+    imgSrc: "./images/jw-tree.svg",
     imgAlt: "화분 나무 이미지",
   },
   fruit: {
     label: "열매 단계",
-    imgSrc: "./images/stage-fruit-tree.svg",
+    imgSrc: "./images/jw-fruit-tree.svg",
     imgAlt: "화분 열매 이미지",
   },
 };
