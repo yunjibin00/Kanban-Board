@@ -1,196 +1,107 @@
-// ------------------------------
-// 1. HTML 요소 가져오기
-// ------------------------------
+const registerModal = document.querySelector("#register-modal");
+const detailModal = document.querySelector("#detail-modal");
+const deleteModal = document.querySelector("#delete-modal");
 
 const todoForm = document.querySelector("#todo-form");
 const titleInput = document.querySelector("#todo-title");
 const descriptionInput = document.querySelector("#todo-description");
-
 const titleCount = document.querySelector("#title-count");
 const descriptionCount = document.querySelector("#description-count");
-
 const titleError = document.querySelector("#title-error");
 const registerButton = document.querySelector("#register-button");
+const categorySelect = document.querySelector("#category");
+const statusSelect = document.querySelector("#status");
+const priorityButtons = todoForm.querySelectorAll(".priority");
 
-const priorityButtons = document.querySelectorAll(".priority");
-
-const createdDate = document.querySelector("#created-date");
-const updatedDate = document.querySelector("#updated-date");
-
-// ------------------------------
-// 2. 제목 입력값 유효성 검사
-// ------------------------------
-
-function validValue(value) {
-  try {
-    // 입력값이 문자열이 아닐 때
-    if (typeof value !== "string") {
-      throw new Error("문자열만 입력할 수 있습니다.");
-    }
-
-    // 제목을 입력하지 않았을 때
-    if (value.trim().length === 0) {
-      throw new Error("제목을 입력해 주세요.");
-    }
-
-    // 제목이 50자를 초과했을 때
-    if (value.length > 50) {
-      throw new Error("50자 이하로 입력해 주세요.");
-    }
-
-    return value;
-  } catch (error) {
-    return error;
-  }
-}
-
-// ------------------------------
-// 3. 제목 글자 수 업데이트
-// ------------------------------
-
-function updateInputLimit() {
+function updateForm() {
   titleCount.textContent = `${titleInput.value.length}/${titleInput.maxLength}`;
-}
-
-// ------------------------------
-// 4. 상세 내용 글자 수 업데이트
-// ------------------------------
-
-function updateDescriptionLimit() {
   descriptionCount.textContent = `${descriptionInput.value.length}/${descriptionInput.maxLength}`;
+
+  const emptyTitle = titleInput.value.trim() === "";
+  const onlySpaces = emptyTitle && titleInput.value.length > 0;
+
+  registerButton.disabled = emptyTitle;
+  titleError.hidden = !onlySpaces;
+  titleInput.classList.toggle("invalid", onlySpaces);
 }
 
-// ------------------------------
-// 5. 제목 입력값 검사 및 버튼 활성화
-// ------------------------------
-
-function updateTitleState() {
-  const validResult = validValue(titleInput.value);
-
-  titleError.hidden = true;
-  titleInput.classList.remove("invalid");
-
-  registerButton.disabled = validResult instanceof Error;
+function selectPriority(priority) {
+  priorityButtons.forEach(function (button) {
+    const selected = button.dataset.priority === priority;
+    button.classList.toggle("active", selected);
+    button.setAttribute("aria-pressed", selected);
+  });
 }
-// ------------------------------
-// 6. 제목 입력 이벤트
-// ------------------------------
-
-titleInput.addEventListener("input", function () {
-  updateInputLimit();
-  updateTitleState();
-});
-
-// ------------------------------
-// 7. 상세 내용 입력 이벤트
-// ------------------------------
-
-descriptionInput.addEventListener("input", function () {
-  updateDescriptionLimit();
-});
-
-// ------------------------------
-// 8. 우선순위 버튼 선택 기능
-// ------------------------------
 
 priorityButtons.forEach(function (button) {
   button.addEventListener("click", function () {
-    // 모든 버튼의 선택 상태 제거
-    priorityButtons.forEach(function (item) {
-      item.classList.remove("active");
-      item.setAttribute("aria-pressed", "false");
-    });
-
-    // 클릭한 버튼에 테두리 표시
-    button.classList.add("active");
-    button.setAttribute("aria-pressed", "true");
+    selectPriority(button.dataset.priority);
   });
 });
 
-// ------------------------------
-// 9. 등록일과 수정일 변경 기능
-// ------------------------------
+todoForm.addEventListener("input", updateForm);
 
-function formatDate(date) {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  const hours = String(date.getHours()).padStart(2, "0");
-  const minutes = String(date.getMinutes()).padStart(2, "0");
+// 수정할때도 등록 폼을 그대로 사용
+export function openForm(todo, status) {
+  todoForm.reset();
+  document.querySelector("#form-title").textContent = todo ? "할 일 수정" : "새로운 할 일 등록";
+  registerButton.textContent = todo ? "수정하기" : "등록하기";
 
-  return `${year}.${month}.${day} ${hours}:${minutes}`;
-}
-
-// 등록일과 수정일 최초 기록
-function updateCreatedDate() {
-  const now = new Date();
-
-  createdDate.textContent = formatDate(now);
-  createdDate.dateTime = now.toISOString();
-
-  updatedDate.textContent = formatDate(now);
-  updatedDate.dateTime = now.toISOString();
-}
-
-// 수정일 변경
-function updateModifiedDate() {
-  const now = new Date();
-
-  updatedDate.textContent = formatDate(now);
-  updatedDate.dateTime = now.toISOString();
-}
-
-// ------------------------------
-// 10. 등록 버튼 유효성 검사
-// ------------------------------
-
-let errorTimer;
-
-todoForm.addEventListener("submit", function (event) {
-  event.preventDefault();
-
-  const validResult = validValue(titleInput.value);
-
-  // 제목 입력값이 유효하지 않을 때
-  if (validResult instanceof Error) {
-    titleError.textContent = validResult.message;
-    titleError.hidden = false;
-
-    titleInput.classList.add("invalid");
-    registerButton.disabled = true;
-
-    clearTimeout(errorTimer);
-
-    // 3초 후 빨간색 테두리와 오류 메시지 제거
-    errorTimer = setTimeout(function () {
-      titleError.hidden = true;
-      titleInput.classList.remove("invalid");
-    }, 3000);
-
-    return;
+  if (todo) {
+    titleInput.value = todo.title;
+    descriptionInput.value = todo.description;
+    categorySelect.value = todo.category;
+    statusSelect.value = todo.status;
+  } else {
+    statusSelect.value = status;
   }
 
-  console.log("제목:", titleInput.value);
-  console.log("상세 내용:", descriptionInput.value);
+  // 버튼에 붙인 클래스는 reset으로 초기화가 안됨
+  selectPriority(todo ? todo.priority : "medium");
+  updateForm();
+  registerModal.showModal();
+  registerModal.scrollTop = 0;
+}
 
-  // 등록일과 수정일 자동 기록
-  updateCreatedDate();
-});
+export function getFormValues() {
+  const priority = todoForm.querySelector(".priority.active");
+  return {
+    title: titleInput.value.trim(),
+    description: descriptionInput.value.trim(),
+    category: categorySelect.value,
+    status: statusSelect.value,
+    categoryName: categorySelect.selectedOptions[0].textContent,
+    priority: priority.dataset.priority,
+    priorityName: priority.textContent,
+  };
+}
 
-// ------------------------------
-// 11. 초기 화면 설정
-// ------------------------------
+export function openDetailModal(todo) {
+  const status = statusSelect.querySelector(`option[value="${todo.status}"]`);
+  const category = categorySelect.querySelector(`option[value="${todo.category}"]`);
+  const priority = todoForm.querySelector(`[data-priority="${todo.priority}"]`);
+  const badge = document.querySelector("#detail-priority");
 
-updateInputLimit();
-updateDescriptionLimit();
-updateTitleState();
+  document.querySelector("#detail-status").textContent = status.textContent;
+  document.querySelector("#detail-category").textContent = todo.category ? "#" + category.textContent : "미분류";
+  badge.className = "badge " + todo.priority;
+  badge.textContent = priority.textContent;
 
-// ------------------------------
-// 12. 수정일 변경 테스트
-// ------------------------------
+  document.querySelector("#detail-title").textContent = todo.title;
+  document.querySelector("#detail-description").textContent = todo.description || "상세 내용이 없습니다.";
+  document.querySelector("#created-date").textContent = todo.createdAt;
+  document.querySelector("#updated-date").textContent = todo.updatedAt;
+  detailModal.showModal();
+}
 
-const editButton = document.querySelector("#edit-button");
+export function openDeleteModal(todo) {
+  document.querySelector("#delete-target").textContent = `"${todo.title}"`;
+  deleteModal.showModal();
+}
 
-editButton.addEventListener("click", function () {
-  updateModifiedDate();
+// 닫기나 취소를 누른 모달만 닫아줌
+document.querySelectorAll(".todo-modal .close-button, .todo-modal .cancel").forEach(function (button) {
+  button.addEventListener("click", function () {
+    button.closest("dialog").close();
+  });
 });

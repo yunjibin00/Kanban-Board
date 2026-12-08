@@ -29,6 +29,7 @@
     <link rel="stylesheet" href="./css/reset.css" />
     <link rel="stylesheet" href="./css/theme.css" />
     <link rel="stylesheet" href="./css/main.css" />
+    <link rel="stylesheet" href="./css/khs.css" />
     <script type="module" src="./js/main.js"></script>
   </head>
   <body>
@@ -99,7 +100,7 @@
               />
             </svg>
           </button>
-          <button type="button" class="btn-primary" aria-label="씨앗 심기">
+          <button type="button" class="btn-primary" id="add-todo" aria-label="씨앗 심기">
             <svg
               aria-hidden="true"
               width="14"
@@ -370,7 +371,7 @@
             />
           </svg>
 
-          <span>씨앗 2</span>
+          <span>씨앗 <span id="tab-seed-count">2</span></span>
         </label>
 
         <label for="tab-sprout">
@@ -390,7 +391,7 @@
             />
           </svg>
 
-          <span>새싹 2</span>
+          <span>새싹 <span id="tab-sprout-count">2</span></span>
         </label>
 
         <label for="tab-tree">
@@ -417,7 +418,7 @@
             />
           </svg>
 
-          <span>나무 2</span>
+          <span>나무 <span id="tab-tree-count">2</span></span>
         </label>
       </nav>
 
@@ -438,8 +439,8 @@
             <span class="two" id="seed-count">2</span>
           </div>
           <!-- 첫 번째 카드 -->
-          <div class="task-list">
-            <article class="task-card">
+          <div class="task-list" data-status="seed">
+            <article class="task-card" data-category="project" data-priority="high">
               <div class="task-badges">
                 <span class="project">#프로젝트</span>
                 <span class="high"
@@ -481,7 +482,7 @@
                 >
               </div>
 
-              <h3>요구사항 정리하기</h3>
+              <h3><button type="button" class="detail-btn">요구사항 정리하기</button></h3>
 
               <!-- 상세 내용 -->
               <span class="description">
@@ -500,7 +501,7 @@
                   <option value="tree">나무 · 완료</option>
                 </select>
 
-                <button type="button" class="edit-btn">
+                <button type="button" class="edit-btn" aria-label="할 일 수정">
                   <svg
                     width="16"
                     height="16"
@@ -517,7 +518,7 @@
                     />
                   </svg>
                 </button>
-                <button type="button" class="delete-btn">
+                <button type="button" class="delete-btn" aria-label="할 일 삭제">
                   <svg
                     width="17"
                     height="17"
@@ -541,10 +542,10 @@
             </article>
 
             <!-- 두 번째 카드 -->
-            <article class="task-card">
+            <article class="task-card" data-category="development" data-priority="medium">
               <div class="task-badges">
                 <span class="project">#개발</span>
-                <span class="high"
+                <span class="medium"
                   ><svg
                     width="8"
                     height="8"
@@ -568,7 +569,7 @@
                 >
               </div>
 
-              <h3>HTML 구조 작성하기</h3>
+              <h3><button type="button" class="detail-btn">HTML 구조 작성하기</button></h3>
 
               <!-- 상세 내용 -->
               <span class="description">
@@ -586,7 +587,7 @@
                   <option value="sprout">새싹 · 진행 중</option>
                   <option value="tree">나무 · 완료</option>
                 </select>
-                <button type="button" class="edit-btn">
+                <button type="button" class="edit-btn" aria-label="할 일 수정">
                   <svg
                     width="16"
                     height="16"
@@ -603,7 +604,7 @@
                     />
                   </svg>
                 </button>
-                <button type="button" class="delete-btn">
+                <button type="button" class="delete-btn" aria-label="할 일 삭제">
                   <svg
                     width="17"
                     height="17"
@@ -627,7 +628,7 @@
             </article>
 
             <!-- 씨앗 심기 버튼 -->
-            <button type="button" class="seed-btn todo">
+            <button type="button" aria-label="씨앗 심기" class="seed-btn todo">
               <svg
                 width="14"
                 height="14"
@@ -667,8 +668,8 @@
             <span class="two" id="sprout-count">2</span>
           </div>
           <!-- 첫 번째 카드 -->
-          <div class="task-list">
-            <article class="task-card">
+          <div class="task-list" data-status="sprout">
+            <article class="task-card" data-category="design" data-priority="high">
               <div class="task-badges">
                 <span class="project">#디자인</span>
                 <span class="high"
@@ -710,7 +711,7 @@
                 >
               </div>
 
-              <h3>Figma UI 디자인하기</h3>
+              <h3><button type="button" class="detail-btn">Figma UI 디자인하기</button></h3>
 
               <!-- 상세 내용 -->
               <span class="description">
@@ -729,7 +730,7 @@
                   <option value="tree">나무 · 완료</option>
                 </select>
 
-                <button type="button" class="edit-btn">
+                <button type="button" class="edit-btn" aria-label="할 일 수정">
                   <svg
                     width="16"
                     height="16"
@@ -746,7 +747,7 @@
                     />
                   </svg>
                 </button>
-                <button type="button" class="delete-btn">
+                <button type="button" class="delete-btn" aria-label="할 일 삭제">
                   <svg
                     width="17"
                     height="17"
@@ -770,7 +771,7 @@
             </article>
 
             <!-- 두 번째 카드 -->
-            <article class="task-card">
+            <article class="task-card" data-category="development" data-priority="medium">
               <div class="task-badges">
                 <span class="project">#개발</span>
                 <span class="medium"
@@ -797,7 +798,7 @@
                 >
               </div>
 
-              <h3>검색 기능 구현하기</h3>
+              <h3><button type="button" class="detail-btn">검색 기능 구현하기</button></h3>
 
               <!-- 상세 내용 -->
               <span class="description">
@@ -818,7 +819,7 @@
                   <option value="sprout">새싹 · 진행 중</option>
                   <option value="tree">나무 · 완료</option>
                 </select>
-                <button type="button" class="edit-btn">
+                <button type="button" class="edit-btn" aria-label="할 일 수정">
                   <svg
                     width="16"
                     height="16"
@@ -835,7 +836,7 @@
                     />
                   </svg>
                 </button>
-                <button type="button" class="delete-btn">
+                <button type="button" class="delete-btn" aria-label="할 일 삭제">
                   <svg
                     width="17"
                     height="17"
@@ -859,7 +860,7 @@
             </article>
 
             <!-- 새싹 심기 버튼 -->
-            <button type="button" class="seed-btn in-progress">
+            <button type="button" aria-label="씨앗 심기" class="seed-btn in-progress">
               <svg
                 width="14"
                 height="14"
@@ -899,8 +900,8 @@
             <span class="two" id="tree-count">2</span>
           </div>
           <!-- 첫 번째 카드 -->
-          <div class="task-list">
-            <article class="task-card">
+          <div class="task-list" data-status="tree">
+            <article class="task-card" data-category="project" data-priority="high">
               <div class="task-badges">
                 <span class="project">#프로젝트</span>
                 <span class="high"
@@ -942,7 +943,7 @@
                 >
               </div>
 
-              <h3>프로젝트 기획하기</h3>
+              <h3><button type="button" class="detail-btn">프로젝트 기획하기</button></h3>
 
               <!-- 상세 내용 -->
               <span class="description">
@@ -964,7 +965,7 @@
                   <option value="tree">나무 · 완료</option>
                 </select>
 
-                <button type="button" class="edit-btn">
+                <button type="button" class="edit-btn" aria-label="할 일 수정">
                   <svg
                     width="16"
                     height="16"
@@ -981,7 +982,7 @@
                     />
                   </svg>
                 </button>
-                <button type="button" class="delete-btn">
+                <button type="button" class="delete-btn" aria-label="할 일 삭제">
                   <svg
                     width="17"
                     height="17"
@@ -1005,10 +1006,10 @@
             </article>
 
             <!-- 두 번째 카드 -->
-            <article class="task-card">
+            <article class="task-card" data-category="development" data-priority="low">
               <div class="task-badges">
                 <span class="project">#개발</span>
-                <span class="medium"
+                <span class="low"
                   ><svg
                     width="8"
                     height="8"
@@ -1048,7 +1049,7 @@
                 >
               </div>
 
-              <h3>GitHub 저장소 생성하기</h3>
+              <h3><button type="button" class="detail-btn">GitHub 저장소 생성하기</button></h3>
 
               <!-- 상세 내용 -->
               <span class="description">
@@ -1069,7 +1070,7 @@
                   <option value="sprout">새싹 · 진행 중</option>
                   <option value="tree">나무 · 완료</option>
                 </select>
-                <button type="button" class="edit-btn">
+                <button type="button" class="edit-btn" aria-label="할 일 수정">
                   <svg
                     width="16"
                     height="16"
@@ -1086,7 +1087,7 @@
                     />
                   </svg>
                 </button>
-                <button type="button" class="delete-btn">
+                <button type="button" class="delete-btn" aria-label="할 일 삭제">
                   <svg
                     width="17"
                     height="17"
@@ -1110,7 +1111,7 @@
             </article>
 
             <!-- 새싹 심기 버튼 -->
-            <button type="button" class="seed-btn done">
+            <button type="button" aria-label="씨앗 심기" class="seed-btn done">
               <svg
                 width="14"
                 height="14"
@@ -1222,5 +1223,179 @@
       </div>
     </main>
     <!-- 지빈 프로필 모달 끝 -->
+
+    <!-- 1. 새로운 할 일 등록 -->
+    <dialog class="todo-modal" id="register-modal" aria-labelledby="form-title" closedby="any">
+      <header class="modal-header">
+        <h2 id="form-title">새로운 할 일 등록</h2>
+
+        <button type="button" class="close-button" id="register-close" aria-label="닫기">
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+            <path d="M1 1L13 13M1 13L13 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </header>
+
+      <form id="todo-form">
+        <!-- 제목 입력 -->
+        <div class="form-group">
+          <div class="label-row">
+            <label for="todo-title">
+              제목<span class="required">*</span>
+            </label>
+
+            <span class="count" id="title-count">0/50</span>
+          </div>
+
+          <input
+            type="text"
+            id="todo-title"
+            autofocus
+            required
+            aria-describedby="title-error"
+            maxlength="50"
+            placeholder="할 일의 제목을 입력해 주세요."
+          />
+
+          <p class="error-message" id="title-error" role="alert" hidden>제목을 입력해 주세요.</p>
+        </div>
+
+        <!-- 상세 내용 입력 -->
+        <div class="form-group">
+          <div class="label-row">
+            <label for="todo-description">상세 내용(선택)</label>
+
+            <span class="count" id="description-count">0/500</span>
+          </div>
+
+          <textarea
+            id="todo-description"
+            maxlength="500"
+            placeholder="할 일의 내용을 적어 주세요."
+          ></textarea>
+        </div>
+
+        <!-- 메인 보드 필터랑 같은 값을 사용 -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="category">카테고리</label>
+            <select id="category" name="category">
+              <option value="">카테고리 선택</option>
+              <option value="project">프로젝트</option>
+              <option value="design">디자인</option>
+              <option value="development">개발</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="status">진행 상태</label>
+            <select id="status" name="status">
+              <option value="seed">씨앗 · 진행 예정</option>
+              <option value="sprout">새싹 · 진행 중</option>
+              <option value="tree">나무 · 완료</option>
+            </select>
+          </div>
+        </div>
+
+        <fieldset>
+          <legend>우선 순위</legend>
+          <div class="priority-group">
+            <button type="button" class="priority high" data-priority="high" aria-pressed="false">높음</button>
+            <button type="button" class="priority medium active" data-priority="medium" aria-pressed="true">보통</button>
+            <button type="button" class="priority low" data-priority="low" aria-pressed="false">낮음</button>
+          </div>
+        </fieldset>
+
+        <div class="button-group">
+          <button type="button" class="button cancel" id="register-cancel">취소</button>
+          <button type="submit" class="button primary" id="register-button" disabled>등록하기</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- 2. 할 일 상세히 보기 -->
+    <dialog class="todo-modal" id="detail-modal" aria-labelledby="detail-title" closedby="any">
+      <header class="modal-header">
+        <div class="badge-group">
+          <span class="badge status-badge" id="detail-status"></span>
+          <span class="badge category-badge" id="detail-category"></span>
+          <span class="badge" id="detail-priority"></span>
+        </div>
+
+        <button type="button" class="close-button" id="detail-close" aria-label="닫기">
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+            <path d="M1 1L13 13M1 13L13 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </header>
+
+      <!-- 상세 보기 제목 -->
+      <h2 class="detail-title" id="detail-title"></h2>
+      <div class="detail-description" id="detail-description"></div>
+
+      <!-- 등록일과 수정일 -->
+      <div class="date-group">
+        <div class="date-row">
+          <span>등록일</span>
+          <time id="created-date"></time>
+        </div>
+
+        <div class="date-row">
+          <span>수정일</span>
+          <time id="updated-date"></time>
+        </div>
+      </div>
+      <!-- 상세 보기 하단 버튼 -->
+      <div class="button-group">
+        <button type="button" class="button delete" id="delete-button">
+          삭제
+        </button>
+
+        <button type="button" class="button primary" id="edit-button">
+          수정하기
+        </button>
+      </div>
+    </dialog>
+
+    <!-- 3. 삭제 확인 -->
+    <dialog class="todo-modal" id="delete-modal" aria-labelledby="delete-title" closedby="any">
+      <!-- 휴지통 아이콘 -->
+      <div class="delete-icon">
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M3 6h18" />
+          <path d="M8 6V4h8v2" />
+          <path d="M5 6l1 14h12l1-14" />
+          <path d="M10 10v6M14 10v6" />
+        </svg>
+      </div>
+
+      <!-- 삭제 확인 제목 -->
+      <h2 id="delete-title">할 일을 삭제하시겠습니까?</h2>
+
+      <!-- 삭제 대상 -->
+      <div class="delete-target" id="delete-target"></div>
+
+      <!-- 삭제 안내 문구 -->
+      <p class="delete-message">삭제한 할 일은 복구할 수 없습니다.</p>
+
+      <!-- 삭제 확인 하단 버튼 -->
+      <div class="button-group">
+        <button type="button" class="button cancel" id="todo-delete-cancel" autofocus>
+          취소
+        </button>
+
+        <button type="button" class="button danger" id="todo-delete-confirm">
+          삭제하기
+        </button>
+      </div>
+    </dialog>
   </body>
 </html>

@@ -1,30 +1,17 @@
-@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap");
-
-/* khs.html에서 모달 3개를 같이 확인할때만 사용 */
-.modal-preview {
-  background: #eff3e8;
+/* 스크롤바가 사라져도 화면이 옆으로 밀리지 않게 */
+html {
+  scrollbar-gutter: stable;
 }
 
-.preview-list {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 28px;
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 32px;
-}
-
-.preview-list .todo-modal {
-  position: static;
-  margin: 0;
-  max-width: 100%;
-  max-height: none;
+/* 모달이 열려있는 동안 뒷화면은 스크롤되지 않게 */
+html:has(.todo-modal[open]),
+html:has(.profile-modal:not(.is-hidden)) {
+  overflow: hidden;
 }
 
 /* 등록, 상세보기, 삭제 공통 */
 .todo-modal {
+  overscroll-behavior: contain;
   width: 440px;
   margin: auto;
   padding: 24px;
@@ -171,6 +158,7 @@
 
 /* 우선순위 */
 .todo-modal .priority {
+  width: auto;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -270,6 +258,8 @@
 }
 
 .todo-modal .badge {
+  width: auto;
+  height: auto;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -297,6 +287,7 @@
 
 /* 상세 내용 및 스크롤바 */
 .todo-modal .detail-description {
+  white-space: pre-wrap;
   height: 176px;
   overflow-y: auto;
   overflow-x: hidden;
@@ -408,11 +399,6 @@
 }
 
 @media (max-width: 767px) {
-  .preview-list {
-    gap: 20px;
-    padding: 20px 16px;
-  }
-
   .todo-modal {
     padding: 20px;
   }
