@@ -70,9 +70,7 @@ export function getFormValues() {
     description: descriptionInput.value.trim(),
     category: categorySelect.value,
     status: statusSelect.value,
-    categoryName: categorySelect.selectedOptions[0].textContent,
     priority: priority.dataset.priority,
-    priorityName: priority.textContent,
   };
 }
 
