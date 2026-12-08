@@ -187,7 +187,7 @@ function readCard(card) {
     priority: card.dataset.priority,
     status: card.closest(".task-list").dataset.status,
     createdAt: card.querySelector(".date").textContent.replace("심은 날 ", ""),
-    updatedAt: card.dataset.updated || card.querySelector(".date-edit-btn")?.textContent || "-",
+    updatedAt: card.dataset.updated || card.querySelector(".updated-date")?.textContent || "-",
   };
 }
 
@@ -267,8 +267,8 @@ function saveCard(todo) {
 
   if (selectedCard) {
     card.dataset.updated = date;
-    const dateLabel = card.querySelector(".date-edit-btn");
-    if (dateLabel) dateLabel.textContent = "수정 " + date;
+    const updatedDate = card.querySelector(".updated-date");
+    if (updatedDate) updatedDate.textContent = date;
   } else {
     card.dataset.created = Date.now();
     card.querySelector(".date").textContent = "심은 날 " + date;
