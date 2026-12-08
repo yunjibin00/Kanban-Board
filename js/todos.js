@@ -30,7 +30,7 @@ document.querySelectorAll(".task-list").forEach(function (list) {
 
 // 보드에서 클릭을 받으면 나중에 추가한 카드도 같이 처리할 수 있음
 board.addEventListener("click", function (event) {
-  const card = event.tar.closest(".task-card");
+  const card = event.target.closest(".task-card");
   if (!card || event.target.closest(".status-select")) return;
 
   selectedIndex = Number(card.dataset.index);
