@@ -1,4 +1,4 @@
-import { openForm, openDetailModal, openDeleteModal, getFormValues } from "./khs.js";
+import { openForm, openDetailModal, openDeleteModal, getFormValues } from "./modal.js";
 
 // 지빈시작
 
