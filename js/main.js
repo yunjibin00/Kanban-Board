@@ -438,7 +438,7 @@ const dropdownStyle = document.createElement("style");
 dropdownStyle.textContent = `
   .dropdown-menu {
     position: fixed;
-    z-index: 10000;
+    z-index: 51;
     display: flex;
     flex-direction: column;
     width: var(--menu-width);
@@ -469,7 +469,7 @@ dropdownStyle.textContent = `
 
   .dropdown-click {
     position: fixed;
-    z-index: 9998;
+    z-index: 50;
     background: transparent;
     border: 0;
     cursor: pointer;
