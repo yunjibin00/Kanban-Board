@@ -752,6 +752,7 @@ profileSaveBtn.addEventListener("click", () => {
 });
 // 지빈 끝
 
+// 재웅 시작 //
 const INITIAL_SECONDS = 25 * 60;
 
 const minutesEl = document.querySelector(".jw-timer-minutes");
@@ -827,3 +828,152 @@ resetBtn.addEventListener("click", resetTimer);
 
 // 초기 화면 렌더링
 renderTimer();
+
+const WATER_MESSAGES = [
+  "작은 물방울이 모여<br />큰 나무를 키워요.<br />오늘 한 개면 충분해요.",
+  "위대한 일은<br />작은 일들이 모여<br />이루어진다.", // 승호 //
+  "모든 것에는<br />때가 있다.<br />Omnia Tempus Habent.", // 지빈 //
+  "물 좀<br />주세요<br />-새싹-", // 혜란 튜터님 //
+  "어제보다 나은<br />오늘을 만드는 것,<br />그것이 진정한 성장이다.", // 재웅 //
+];
+
+let currentIndex = 0;
+
+const waterMessageEl = document.querySelector(".jw-water-message");
+const waterChangeBtn = document.querySelector(".jw-water-change-btn");
+
+function renderWaterMessage() {
+  if (!waterMessageEl) return;
+  waterMessageEl.innerHTML = WATER_MESSAGES[currentIndex];
+}
+
+function handleWaterChange() {
+  currentIndex = (currentIndex + 1) % WATER_MESSAGES.length;
+  renderWaterMessage();
+}
+
+renderWaterMessage();
+
+if (waterChangeBtn) {
+  waterChangeBtn.addEventListener("click", handleWaterChange);
+}
+
+const GROW_STAGES = {
+  empty: {
+    label: "빈 화분 단계",
+    imgSrc: "./images/stage-empty.svg", // 빈 화분 이미지 경로
+    imgAlt: "빈 화분 이미지",
+  },
+  seed: {
+    label: "씨앗 단계",
+    imgSrc: "./images/stage-seed2.svg",
+    imgAlt: "화분 씨앗 이미지",
+  },
+  plant: {
+    label: "새싹 단계",
+    imgSrc: "./images/stage-plant.svg",
+    imgAlt: "화분 새싹 이미지",
+  },
+  tree: {
+    label: "나무 단계",
+    imgSrc: "./images/stage-tree.svg",
+    imgAlt: "화분 나무 이미지",
+  },
+  fruit: {
+    label: "열매 단계",
+    imgSrc: "./images/stage-fruit-tree.svg",
+    imgAlt: "화분 열매 이미지",
+  },
+};
+const growNumberEl = document.querySelector(".jw-grow-progress-value span");
+const growLabelEl = document.querySelector(".jw-grow-progress-label");
+const growFillEl = document.querySelector(".jw-grow-progress-fill");
+const growImgEl = document.querySelector(".jw-grow-image img");
+const growMessageEl = document.querySelector(".jw-grow-stats-message");
+
+// #jw-status-summary 안의 전체 / 진행 중 / 완료 숫자 요소
+const summaryTotalEl = document.querySelector(".jw-summary-total dd");
+const summaryProgressEl = document.querySelector(".jw-summary-progress dd");
+const summaryCompletedEl = document.querySelector(".jw-summary-completed dd");
+
+let completedCount = 2;
+let inProgressCount = 2;
+let totalCount = 6;
+
+function getStageByPercent(percent) {
+  if (percent >= 100) return GROW_STAGES.fruit;
+  if (percent >= 61) return GROW_STAGES.tree;
+  if (percent >= 31) return GROW_STAGES.plant;
+  if (percent > 0) return GROW_STAGES.seed;
+  return GROW_STAGES.empty;
+}
+
+function renderGrowth(
+  nextCompleted = completedCount,
+  nextTotal = totalCount,
+  nextInProgress = inProgressCount,
+) {
+  totalCount = Math.max(0, Number(nextTotal) || 0);
+  completedCount = Math.max(
+    0,
+    Math.min(totalCount, Number(nextCompleted) || 0),
+  );
+  inProgressCount = Math.max(
+    0,
+    Math.min(totalCount - completedCount, Number(nextInProgress) || 0),
+  );
+
+  const percent =
+    totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
+  const remaining = totalCount - completedCount;
+  const stage = getStageByPercent(percent);
+
+  if (growNumberEl) {
+    growNumberEl.textContent = String(percent);
+  }
+
+  if (growLabelEl) {
+    growLabelEl.textContent = stage.label;
+  }
+
+  if (growFillEl) {
+    growFillEl.style.width = `${percent}%`;
+  }
+
+  if (growImgEl) {
+    growImgEl.src = stage.imgSrc;
+    growImgEl.alt = stage.imgAlt;
+  }
+
+  if (growMessageEl) {
+    growMessageEl.textContent =
+      remaining > 0
+        ? `완료 ${completedCount} / 전체 ${totalCount} · ${remaining}개 더 끝내면 열매를 맺어요!`
+        : `완료 ${completedCount} / 전체 ${totalCount} · 오늘 목표를 모두 이뤘어요!`;
+  }
+
+  // 아래 #jw-status-summary (전체 / 진행 중 / 완료) 동시 반영
+  if (summaryTotalEl) {
+    summaryTotalEl.textContent = String(totalCount);
+  }
+
+  if (summaryProgressEl) {
+    summaryProgressEl.textContent = String(inProgressCount);
+  }
+
+  if (summaryCompletedEl) {
+    summaryCompletedEl.textContent = String(completedCount);
+  }
+}
+
+// 완료 1건 증가 함수 (체크리스트 완료나 타이머/미션 완료 시 호출)
+function completeOneGrowth() {
+  if (completedCount >= totalCount) return;
+  const nextInProgress =
+    inProgressCount > 0 ? inProgressCount - 1 : inProgressCount;
+  renderGrowth(completedCount + 1, totalCount, nextInProgress);
+}
+
+// 초기 화면: 전체 6, 진행 중 2, 완료 2 (33%)
+renderGrowth(2, 6, 2);
+// 재웅 끝 //

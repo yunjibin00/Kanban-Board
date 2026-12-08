@@ -1713,10 +1713,7 @@ main {
 
 /*소영쓰 구역 끝이당*/
 /* ===== 0. 데스크탑 (기본) ===== */
-#jw-header.jw-headercontainer {
-  width: 100%;
-  max-width: 1280px;
-  margin: 0 auto;
+#jw-header {
   padding: 48px 0 24px;
   display: flex;
   align-items: flex-end;
@@ -1732,116 +1729,80 @@ main {
   align-items: center;
   flex-wrap: wrap;
   gap: 6px;
-  margin: 0 0 8px;
-  padding: 0;
-  font-family: "Noto Sans KR", sans-serif;
+  margin-bottom: 8px;
   font-size: 14px;
   font-weight: 700;
-  color: var(--link-text);
-  box-sizing: border-box;
+  color: #1f5c45;
 }
 
 .jw-user-name {
-  margin: 0;
-  padding: 0;
-  font-family: "Noto Sans KR", sans-serif;
   font-size: 34px;
   font-weight: 800;
   line-height: 1.3;
-  color: var(--text);
   word-break: keep-all;
-  box-sizing: border-box;
 }
 
 .jw-user-name mark {
-  background: linear-gradient(transparent 66%, var(--mark-bg) 0%);
-  color: var(--mark-text);
+  background: linear-gradient(transparent 66%, #d4f36b 0%);
   padding: 0 2px;
 }
 
-#jw-status-summary.jw-summary {
+#jw-status-summary {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 0;
-  padding: 0;
   flex-shrink: 0;
-  box-sizing: border-box;
 }
 
-.jw-summary-total,
-.jw-summary-progress,
-.jw-summary-completed {
+.jw-summary-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 40px;
   min-width: 112px;
   padding: 10px 16px;
-  margin: 0;
-  background-color: var(--surface);
-  border: 1px solid var(--border);
+  background-color: #ffffff;
+  border: 1px solid #dde5d3;
   border-radius: 12px;
-  box-sizing: border-box;
 }
 
-.jw-summary-progress {
-  gap: 28px;
-}
-
-.jw-summary-total dt,
-.jw-summary-progress dt,
-.jw-summary-completed dt {
-  margin: 0;
-  padding: 0;
-  font-family: "Noto Sans KR", sans-serif;
+.jw-summary-label {
   font-size: 14px;
-  font-weight: 400;
   line-height: 1.55;
   color: var(--text-sub);
 }
 
-.jw-summary-total dd,
-.jw-summary-progress dd,
-.jw-summary-completed dd {
-  margin: 0;
-  padding: 0;
-  font-family: "Noto Sans KR", sans-serif;
+.jw-summary-value {
   font-size: 17px;
   font-weight: 700;
   line-height: 1.45;
   color: var(--brand-text);
 }
 
-#jw-dashboard-main.jw-main {
-  width: 100%;
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0;
+#jw-dashboard-main {
   display: grid;
   grid-template-columns: 1fr 1fr 2fr;
   gap: 16px;
   align-items: stretch;
-  font-family: "Noto Sans KR", sans-serif;
-  box-sizing: border-box;
 }
 
-.jw-timer {
-  background-color: var(--surface);
-  color: var(--text);
+#jw-timer-section,
+#jw-water-section {
   border-radius: 18px;
   padding: 24px 20px;
-  margin: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 280px;
-  box-sizing: border-box;
+  color: #17201b;
 }
 
-.jw-timer-header h2 {
-  margin: 0;
-  padding: 0;
+#jw-timer-section {
+  background-color: #ffffff;
+}
+
+.jw-timer-header h2,
+.jw-water-header h2,
+.jw-grow-title {
   font-size: 17px;
   font-weight: 800;
   line-height: 1.4;
@@ -1851,19 +1812,16 @@ main {
   text-align: center;
   margin: auto 0;
   padding: 12px 0;
-  box-sizing: border-box;
 }
 
 .jw-timer-display {
-  margin: 0 0 8px;
-  padding: 0;
+  margin-bottom: 8px;
   font-family: "Space Grotesk", sans-serif;
   font-size: clamp(22px, 3.2vw, 40px);
   font-weight: 700;
   color: var(--brand-text);
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
-  box-sizing: border-box;
 }
 
 .jw-timer-display svg {
@@ -1875,39 +1833,30 @@ main {
 }
 
 .jw-timer-message {
-  margin: 0;
-  padding: 0;
   font-size: 13px;
   font-weight: 500;
   line-height: 1.5;
   color: var(--text);
   word-break: keep-all;
-  box-sizing: border-box;
 }
 
 .jw-timer-footer {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
 }
 
 .jw-timer-start-btn,
-.jw-timer-reset-btn {
-  border: 0;
+.jw-timer-reset-btn,
+.jw-water-change-btn {
   border-radius: 12px;
   padding: 10px 20px;
-  margin: 0;
   font-size: 15px;
   font-weight: 500;
   line-height: 1.5;
-  cursor: pointer;
   transition:
     opacity 0.15s ease,
     transform 0.15s ease;
-  box-sizing: border-box;
 }
 
 .jw-timer-start-btn {
@@ -1925,26 +1874,13 @@ main {
   transform: scale(0.98);
 }
 
-#jw-water-section.jw-water {
-  background-color: var(--accent-lime);
-  color: var(--on-accent);
-  border-radius: 18px;
-  padding: 24px 20px;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 280px;
-  box-sizing: border-box;
+#jw-water-section {
+  background-color: #d4f36c;
 }
 
-.jw-water-header h2 {
-  margin: 0;
-  padding: 0;
-  font-size: 17px;
-  font-weight: 800;
-  line-height: 1.4;
-  color: var(--primary-dark);
+.jw-water-header h2,
+.jw-water-message {
+  color: #123b2c;
 }
 
 .jw-water-message {
@@ -1953,15 +1889,11 @@ main {
   font-size: 22px;
   font-weight: 800;
   line-height: 1.42;
-  color: var(--primary-dark);
   word-break: keep-all;
-  box-sizing: border-box;
 }
 
 .jw-water-change-btn {
   align-self: flex-start;
-  border: 0;
-  border-radius: 12px;
   padding: 10px 30px;
   margin: 0;
   font-size: 15px;
@@ -1975,56 +1907,44 @@ main {
 
 #jw-grow-section.jw-grow {
   background-color: var(--highlight-bg);
+  background-color: #ffffff;
+  color: #1f5c45;
+}
+
+#jw-grow-section {
+  background-color: #1f5c45;
   color: #ffffff;
   border-radius: 18px;
   padding: 28px 32px;
   min-height: 280px;
-  margin: 0;
   display: grid;
   grid-template-columns: 124px minmax(0, 1fr);
   column-gap: 28px;
   align-items: center;
-  box-sizing: border-box;
 }
 
 .jw-grow-image {
-  grid-column: 1;
-  margin: 0;
-  padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-sizing: border-box;
 }
 
 .jw-grow-image img {
   display: block;
   width: 100%;
   max-width: 112px;
-  height: auto;
 }
 
 .jw-grow-content {
-  grid-column: 2;
   min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
 
-.jw-grow-status {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
 .jw-grow-title {
-  margin: 0 0 8px;
-  padding: 0;
-  font-size: 17px;
+  margin-bottom: 8px;
   font-weight: 700;
-  line-height: 1.4;
-  color: #ffffff;
 }
 
 .jw-grow-progress {
@@ -2032,9 +1952,6 @@ main {
   align-items: center;
   flex-wrap: wrap;
   gap: 14px;
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
 }
 
 .jw-grow-progress-value {
@@ -2046,8 +1963,6 @@ main {
   font-weight: 700;
   color: var(--accent-lime);
   line-height: 1;
-  margin: 0;
-  padding: 0;
 }
 
 .jw-grow-progress-value > span {
@@ -2071,9 +1986,7 @@ main {
   font-weight: 500;
   line-height: 1.5;
   padding: 6px 20px;
-  margin: 0;
   border-radius: 999px;
-  box-sizing: border-box;
 }
 
 .jw-grow-progress-bar {
@@ -2090,39 +2003,44 @@ main {
   background-color: var(--accent-lime);
 }
 
-.jw-grow-stats {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
 .jw-grow-stats-progress {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  margin: 0 0 6px;
+  margin-bottom: 6px;
   gap: 4px;
   font-size: 13px;
   line-height: 1.5;
-  color: var(--on-primary-sub);
-  box-sizing: border-box;
+  color: #cfe3d8;
 }
 
 .jw-grow-stats-message {
-  margin: 0;
-  padding: 0;
   font-size: 14px;
   line-height: 1.5;
-  color: var(--on-primary-sub);
-  box-sizing: border-box;
+  color: #cfe3d8;
 }
 
-@media (max-width: 1080px) {
-  #jw-header.jw-headercontainer {
+.jw-icon-dot,
+.jw-icon-slash {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.jw-icon-dot {
+  height: 0.28em;
+  margin: 0 0.1em;
+}
+
+.jw-icon-slash {
+  height: 0.95em;
+  margin: 0 0.12em;
+}
+
+/* 태블릿 (769px ~ 1024px) */
+@media (max-width: 1024px) {
+  #jw-header {
     padding: 24px 0 16px;
-    flex-direction: row;
-    align-items: flex-end;
-    justify-content: space-between;
     gap: 16px;
   }
 
@@ -2135,49 +2053,50 @@ main {
   .jw-user-name {
     font-size: 24px;
     line-height: 1.28;
-    max-width: none;
   }
 
-  #jw-status-summary.jw-summary {
-    gap: 8px;
-    flex-wrap: nowrap;
-  }
-
-  .jw-summary-total,
-  .jw-summary-progress,
-  .jw-summary-completed {
+  .jw-summary-item {
     min-width: 96px;
     gap: 20px;
     padding: 9px 14px;
     border-radius: 10px;
   }
 
-  .jw-summary-total dt,
-  .jw-summary-progress dt,
-  .jw-summary-completed dt {
+  .jw-summary-item[data-status="progress"] {
+    gap: 16px;
+  }
+
+  .jw-summary-label {
     font-size: 12px;
   }
 
-  .jw-summary-total dd,
-  .jw-summary-progress dd,
-  .jw-summary-completed dd {
+  .jw-summary-item strong {
     font-size: 15px;
   }
 
-  #jw-dashboard-main.jw-main {
-    padding: 0 0 28px;
+  #jw-dashboard-main {
+    padding-bottom: 28px;
     grid-template-columns: 1fr 1fr;
     gap: 14px;
   }
 
-  .jw-timer {
-    order: 1;
+  .jw-timer,
+  #jw-water-section {
     border-radius: 16px;
     padding: 18px;
     min-height: 196px;
   }
 
-  .jw-timer-header h2 {
+  .jw-timer {
+    order: 1;
+  }
+
+  #jw-water-section {
+    order: 2;
+  }
+
+  .jw-timer-header h2,
+  .jw-water-header h2 {
     font-size: 15px;
   }
 
@@ -2189,7 +2108,8 @@ main {
     margin-bottom: 0;
   }
 
-  .jw-timer-message {
+  .jw-timer-message,
+  .jw-grow-title {
     display: none;
   }
 
@@ -2199,21 +2119,11 @@ main {
   }
 
   .jw-timer-start-btn,
-  .jw-timer-reset-btn {
+  .jw-timer-reset-btn,
+  .jw-water-change-btn {
     padding: 10px 12px;
     font-size: 13px;
     border-radius: 10px;
-  }
-
-  #jw-water-section.jw-water {
-    order: 2;
-    border-radius: 16px;
-    padding: 18px;
-    min-height: 196px;
-  }
-
-  .jw-water-header h2 {
-    font-size: 15px;
   }
 
   .jw-water-message {
@@ -2225,12 +2135,10 @@ main {
   .jw-water-change-btn {
     min-width: 112px;
     padding: 10px 16px;
-    font-size: 13px;
-    border-radius: 10px;
     margin-top: 8px;
   }
 
-  #jw-grow-section.jw-grow {
+  #jw-grow-section {
     order: 3;
     grid-column: 1 / -1;
     border-radius: 18px;
@@ -2248,10 +2156,6 @@ main {
     max-width: 88px;
   }
 
-  .jw-grow-title {
-    display: none;
-  }
-
   .jw-grow-progress-label {
     font-size: 12px;
     padding: 4px 14px;
@@ -2267,8 +2171,9 @@ main {
   }
 }
 
-@media (max-width: 640px) {
-  #jw-header.jw-headercontainer {
+/* 모바일 (~768px) */
+@media (max-width: 768px) {
+  #jw-header {
     padding: 14px 0 10px;
     flex-direction: column;
     align-items: flex-start;
@@ -2284,36 +2189,29 @@ main {
   .jw-user-name {
     font-size: 20px;
     line-height: 1.25;
-    max-width: 100%;
   }
 
-  #jw-status-summary.jw-summary {
+  #jw-status-summary,
+  .jw-grow-stats-progress {
     display: none;
   }
 
-  #jw-dashboard-main.jw-main {
-    padding: 0 0 20px;
+  #jw-dashboard-main {
+    padding-bottom: 20px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
 
-  .jw-timer {
-    order: 1;
+  .jw-timer,
+  #jw-water-section {
     border-radius: 14px;
     padding: 14px 12px;
     min-height: 168px;
   }
 
-  .jw-timer-header h2 {
+  .jw-timer-header h2,
+  .jw-water-header h2 {
     font-size: 13px;
-  }
-
-  .jw-timer-display {
-    margin-bottom: 0;
-  }
-
-  .jw-timer-message {
-    display: none;
   }
 
   .jw-timer-footer {
@@ -2328,21 +2226,9 @@ main {
     border-radius: 8px;
   }
 
-  #jw-water-section.jw-water {
-    order: 2;
-    border-radius: 14px;
-    padding: 14px 12px;
-    min-height: 168px;
-  }
-
-  .jw-water-header h2 {
-    font-size: 13px;
-  }
-
   .jw-water-message {
     font-size: 12px;
     line-height: 1.38;
-    word-break: keep-all;
   }
 
   .jw-water-change-btn {
@@ -2354,12 +2240,9 @@ main {
     margin-top: 8px;
   }
 
-  #jw-grow-section.jw-grow {
-    order: 3;
-    grid-column: 1 / -1;
+  #jw-grow-section {
     border-radius: 16px;
     padding: 16px 14px;
-    min-height: auto;
     grid-template-columns: 64px minmax(0, 1fr);
     column-gap: 14px;
   }
@@ -2372,10 +2255,6 @@ main {
     max-width: 60px;
   }
 
-  .jw-grow-title {
-    display: none;
-  }
-
   .jw-grow-progress {
     gap: 8px;
   }
@@ -2385,14 +2264,9 @@ main {
     padding: 3px 10px;
   }
 
-  .jw-grow-stats-progress {
-    display: none;
-  }
-
   .jw-grow-stats-message {
     font-size: 11px;
     font-weight: 500;
-    color: var(--on-primary-sub);
   }
 }
 /* 지빈 프로필 모달 시작*/
