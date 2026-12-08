@@ -246,9 +246,27 @@ function moveCard(card, status) {
   checkEmptyMessage();
 }
 
+function getToday() {
+  const today = new Date();
+  const month = String(today.getMonth() + 1).padStart(2, "0");
+  const day = String(today.getDate()).padStart(2, "0");
+  return `${month}.${day}`;
+}
+
+function updateCardDate(card) {
+  const date = getToday();
+  card.dataset.updated = date;
+
+  const updatedDate = card.querySelector(".updated-date");
+  if (updatedDate) updatedDate.textContent = date;
+}
+
 board.addEventListener("change", function (event) {
   if (!event.target.matches(".status-select")) return;
-  moveCard(event.target.closest(".task-card"), event.target.value);
+
+  const card = event.target.closest(".task-card");
+  updateCardDate(card);
+  moveCard(card, event.target.value);
   sortCards();
 });
 
@@ -262,16 +280,12 @@ document.querySelector("#todo-form").addEventListener("submit", function (event)
 
 function saveCard(todo) {
   const card = selectedCard || cardTemplate.cloneNode(true);
-  const today = new Date();
-  const date = String(today.getMonth() + 1).padStart(2, "0") + "." + String(today.getDate()).padStart(2, "0");
 
   if (selectedCard) {
-    card.dataset.updated = date;
-    const updatedDate = card.querySelector(".updated-date");
-    if (updatedDate) updatedDate.textContent = date;
+    updateCardDate(card);
   } else {
     card.dataset.created = Date.now();
-    card.querySelector(".date").textContent = "심은 날 " + date;
+    card.querySelector(".date").textContent = "심은 날 " + getToday();
   }
 
   card.querySelector(".detail-btn").textContent = todo.title;
