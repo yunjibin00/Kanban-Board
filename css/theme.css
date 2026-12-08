@@ -29,7 +29,7 @@
   /* 글자 */
   --text: #17201b;
   --text-sub: #5f6b64;
-  --on-primary-sub: #cfe3d8;
+  --on-primary-sub: #a0b3a9;
   --on-accent: #17201b;
 
   /* ✨ 단계 */
@@ -56,7 +56,7 @@
   /* 상태  (우선순위, 삭제) */
   --priority-high-bg: #fdecec;
   --priority-high-text: #b4232a;
-  --priority-mediuym-bg: #fff2d6;
+  --priority-medium-bg: #fff2d6;
   --priority-medium-text: #8a5a00;
   --priority-low-bg: #e3f3ea;
   --priority-low-text: #1a6b45;
