@@ -28,14 +28,14 @@
     />
     <link rel="stylesheet" href="./css/reset.css" />
     <link rel="stylesheet" href="./css/index.css" />
-    <script src="./js/index.js" defer></script>
+    <script type="module" src="./js/index.js"></script>
   </head>
   <body>
     <main class="main">
       <!-- 브랜드 섹션 -->
       <section class="brand_section">
         <!-- 브랜드 로고 -->
-        <div>
+        <div class="brand_button_box">
           <a class="brand_logo" href="./index.html" aria-label="JARANA">
             <div class="logo_icon" aria-hidden="true">
               <svg
@@ -65,6 +65,26 @@
               />
             </svg>
           </a>
+
+          <!-- 다크 모드 버튼 -->
+          <button type="button" class="dark_btn" aria-label="다크 모드 전환">
+            <svg
+              aria-hidden="true"
+              width="17"
+              height="17"
+              viewBox="0 0 17 17"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M15.7727 9.65039C14.5748 9.87419 13.3405 9.80279 12.1764 9.44229C11.0123 9.08179 9.95355 8.44299 9.09185 7.5813C8.23017 6.71959 7.59142 5.66089 7.2309 4.4968C6.87037 3.33271 6.79894 2.0983 7.02278 0.900391C5.68046 1.15122 4.43208 1.76377 3.41232 2.67197C2.39255 3.58017 1.64009 4.74956 1.23611 6.05399C0.832121 7.35843 0.791941 8.74839 1.11989 10.074C1.44784 11.3996 2.13149 12.6105 3.09709 13.5761C4.06268 14.5417 5.27358 15.2253 6.59918 15.5533C7.92477 15.8813 9.31475 15.8411 10.6192 15.4371C11.9237 15.0331 13.0931 14.2806 14.0013 13.2609C14.9095 12.2411 15.5219 10.9927 15.7727 9.65039Z"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke="currentColor"
+              />
+            </svg>
+          </button>
         </div>
 
         <!-- 컨셉 아이콘 목록 -->

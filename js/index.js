@@ -1,10 +1,18 @@
+import {
+  CURRENT_NICKNAME_KEY,
+  NICKNAME_LIST_KEY,
+  NICKNAME_MAX_LENGTH,
+} from "./constants.js";
+import { getNicknameError } from "./nickname.js";
+
+const html = document.querySelector("html");
 const nicknameForm = document.querySelector(".nickname_form");
 const nicknameInput = document.querySelector("#nickname-input");
 const submitButton = document.querySelector(".submit_button");
 const errorMessage = document.querySelector(".error_message");
 const nicknameCount = document.querySelector("#nickname-count");
-const LOCAL_STORAGE_KEY = "JARANA_v1:localstorage_nickname_key";
-const SESSION_STORAGE_KEY = "JARANA_v1:sessionstorage_nickname_key";
+const darkModeBtn = document.querySelector(".dark_btn");
+nicknameInput.maxLength = NICKNAME_MAX_LENGTH;
 let errorTimerId = null;
 
 // ------------------------------
@@ -58,14 +66,7 @@ function getValidValue(value) {
   }
 
   // 배열 요소들 중 올바른 값만 거르기
-  const cleanedArray = value.filter(
-    (item) =>
-      typeof item === "string" &&
-      item.length > 0 &&
-      !/\s/.test(item) &&
-      [...item].length <= 5 &&
-      /^[가-힣a-zA-Z]+$/.test(item),
-  );
+  const cleanedArray = value.filter((item) => !getNicknameError(item));
 
   if (cleanedArray.length !== value.length) {
     const error = new Error("저장된 값 중에 유효하지 않은 값이 있습니다.");
@@ -77,53 +78,11 @@ function getValidValue(value) {
   return cleanedArray;
 }
 
-// 입력값 유효성 검사
-function setValidValue(value) {
-  // 입력값이 문자열이 아닐때
-  if (typeof value !== "string") {
-    const error = new Error("문자열만 입력할 수 있습니다.");
-    error.code = "HANDLED_ERROR";
-    throw error;
-  }
-
-  // 입력값이 없을 때
-  if (value.length === 0) {
-    const error = new Error("닉네임을 입력하세요.");
-    error.code = "HANDLED_ERROR";
-    throw error;
-  }
-
-  // 입력값에 공백이 포함됐을때
-  if (/\s/.test(value)) {
-    const error = new Error("공백은 포함할 수 없습니다.");
-    error.code = "HANDLED_ERROR";
-    throw error;
-  }
-
-  // 닉네임의 길이가 5자 초과일때
-  if ([...value].length > 5) {
-    const error = new Error("5자 이하로 입력해주세요.");
-    error.code = "HANDLED_ERROR";
-    throw error;
-  }
-
-  // 한글이나 영문이 아닐때
-  if (!/^[가-힣a-zA-Z]+$/.test(value)) {
-    const error = new Error("완성된 한글과 영문만 입력해주세요.");
-    error.code = "HANDLED_ERROR";
-    throw error;
-  }
-
-  return value;
-}
-
-// ------------------------------
-
 // 로컬 저장소 값 가져오기
 function getStorageValue() {
   try {
     // 로컬 저장소의 값을 가져오기
-    const nicknameArray = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY));
+    const nicknameArray = JSON.parse(localStorage.getItem(NICKNAME_LIST_KEY));
 
     // 가져온 값의 유효성 검사
     const getValidResult = getValidValue(nicknameArray);
@@ -140,7 +99,7 @@ function getStorageValue() {
     if (getError?.code === "INVALID_ITEM") {
       try {
         // 정제된 배열을 덮어쓰기
-        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(getError.data));
+        localStorage.setItem(NICKNAME_LIST_KEY, JSON.stringify(getError.data));
       } catch (overwriteError) {
         printUnexpectedError("정제 배열 덮어쓰기 실패", overwriteError);
       }
@@ -160,30 +119,25 @@ function getStorageValue() {
 function setStorageValue(input) {
   try {
     // 입력값 유효성 검사
-    const setValidResult = setValidValue(input);
+    const error = getNicknameError(input);
+    if (error) return { ok: false, message: error };
 
     // 닉네임 배열 가져오기
     const nicknameArray = getStorageValue();
 
     // 중복 검사
-    if (nicknameArray.includes(setValidResult)) {
+    if (nicknameArray.includes(input)) {
       return { ok: true, isNew: false };
     }
 
     // 닉네임 배열에 입력값을 추가
-    nicknameArray.push(setValidResult);
+    nicknameArray.push(input);
 
     // 저장소에 저장
-    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(nicknameArray));
+    localStorage.setItem(NICKNAME_LIST_KEY, JSON.stringify(nicknameArray));
 
     return { ok: true, isNew: true };
   } catch (setError) {
-    // 제어된 오류
-    if (setError?.code === "HANDLED_ERROR") {
-      console.warn(setError);
-      return { ok: false, message: setError.message };
-    }
-
     // 예상치 못한 오류
     printUnexpectedError("로컬 저장소에 저장 중 오류 발생", setError);
     return {
@@ -229,7 +183,7 @@ nicknameForm.addEventListener("submit", function (event) {
 
     try {
       // 세션 저장소에 현재 닉네임을 저장
-      sessionStorage.setItem(SESSION_STORAGE_KEY, inputValue);
+      sessionStorage.setItem(CURRENT_NICKNAME_KEY, inputValue);
     } catch (CurNickError) {
       // 닉네임 저장 실패 시
       // 새로운 닉네임이면 입력값 롤백
@@ -244,11 +198,11 @@ nicknameForm.addEventListener("submit", function (event) {
 
             // 처음 입력한 값이 세션 저장소 저장에 실패했을때
             if (nicknameArray.length === 0)
-              localStorage.removeItem(LOCAL_STORAGE_KEY);
+              localStorage.removeItem(NICKNAME_LIST_KEY);
             // 남은 값이 있다면 덮어쓰기
             else
               localStorage.setItem(
-                LOCAL_STORAGE_KEY,
+                NICKNAME_LIST_KEY,
                 JSON.stringify(nicknameArray),
               );
           }
@@ -274,8 +228,7 @@ nicknameForm.addEventListener("submit", function (event) {
     }
 
     // 모두 성공 시 다음 페이지로 이동
-    nicknameInput.dispatchEvent(new Event("input"));
-    nicknameForm.submit();
+    window.location.assign(nicknameForm.action);
   }
 });
 
@@ -285,6 +238,18 @@ nicknameForm.addEventListener("submit", function (event) {
 nicknameInput.addEventListener("input", function () {
   submitButton.disabled = nicknameInput.value.length === 0 ? true : false;
   updateInputLimit(nicknameInput.value);
+});
+
+// ------------------------------
+
+// 다크모드 버튼 클릭 시
+darkModeBtn.addEventListener("click", function () {
+  const darkState = html.getAttribute("data-theme");
+  if (darkState === "dark") {
+    html.removeAttribute("data-theme");
+  } else {
+    html.setAttribute("data-theme", "dark");
+  }
 });
 
 // ------------------------------
