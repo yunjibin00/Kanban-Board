@@ -1,8 +1,6 @@
-<<<<<<< HEAD
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M19 9C19 12.866 15.866 16 12 16C8.13401 16 5 12.866 5 9C5 5.13401 8.13401 2 12 2C15.866 2 19 5.13401 19 9Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#1F5C45"/>
 <path d="M12 9V22M8 22H16" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#1F5C45"/>
-=======
 <svg width="120" height="132" viewBox="0 0 120 132" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M56 91V77L41 64L45 59L60 71L76 58L80 63L66 77V91H56Z" fill="#C98B5A"/>
 <path d="M60.2266 91.3711V71.3711L75.2266 58.3711L79.2266 63.3711L65.2266 77.3711V91.3711H60.2266Z" fill="#B0754A"/>
@@ -11,5 +9,4 @@
 <path d="M33.5 94.5L41.75 132H79.25L87.5 94.5" fill="#C98B5A"/>
 <path d="M72.5 94.5H87.5L79.25 132H66.5L72.5 94.5Z" fill="#B0754A"/>
 <path d="M88.25 87H32.75C30.6789 87 29 88.6789 29 90.75V96.75C29 98.8211 30.6789 100.5 32.75 100.5H88.25C90.3211 100.5 92 98.8211 92 96.75V90.75C92 88.6789 90.3211 87 88.25 87Z" fill="#C98B5A"/>
->>>>>>> 8f79fad (feat: 다른 메시지 추가 및 html,css 정리)
 </svg>

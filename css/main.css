@@ -1825,8 +1825,8 @@ main {
 }
 
 .jw-timer-display svg {
-  width: auto !important;
-  height: 0.56em !important;
+  width: auto ;
+  height: 0.56em ;
   margin: 0 0.08em;
   vertical-align: 0.04em;
   flex-shrink: 0;
@@ -1972,10 +1972,10 @@ main {
 
 .jw-grow-progress-value svg {
   display: block;
-  width: 0.72em !important;
-  min-width: 0.72em !important;
-  max-width: none !important;
-  height: 0.74em !important;
+  width: 0.72em ;
+  min-width: 0.72em ;
+  max-width: none ;
+  height: 0.74em ;
   flex-shrink: 0;
 }
 
