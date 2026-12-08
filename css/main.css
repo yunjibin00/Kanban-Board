@@ -177,7 +177,10 @@ body {
 main {
   margin: 0 auto;
   max-width: 1280px;
-  min-height: 1318px;
+  width: 100%;
+  min-height: 0;
+  padding: 0 24px;
+  box-sizing: border-box;
 }
 
 .toolbar {
@@ -375,16 +378,18 @@ main {
   margin-top: 16px;
 }
 
-/*개별 할 일 카드*/
+/* 개별 할 일 카드 */
 .task-card {
   width: 100%;
   min-width: 0;
-  height: 275px;
+  min-height: 275px;
+  height: auto;
   padding: 16px;
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
   box-sizing: border-box;
+  overflow: visible;
 }
 
 /*프로젝트 및 우선순위 뱃지 영역*/
@@ -451,11 +456,14 @@ main {
 /*할 일 상세 내용*/
 .description {
   display: block;
+  width: 100%;
+  height: 44px;
   white-space: normal;
   color: var(--text-sub);
   font-size: 14px;
   font-family: "Noto Sans KR", sans-serif;
   margin-top: 16px;
+  overflow: auto;
 }
 
 .date {
@@ -484,7 +492,7 @@ main {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-top: 16px;
+  padding-top: 16px;
 }
 
 /*진행 상태 드롭다운*/
@@ -972,8 +980,8 @@ main {
   /* 카드 영역 */
   .card-board {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
   }
 
   .seed,
@@ -985,14 +993,18 @@ main {
 
   .task-card {
     width: 100%;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
   }
 
   /* 카드 버튼 */
   .card-actions {
     display: flex;
+    grid-template-columns: minmax(0, 1fr) 44px 44px;
     align-items: center;
     gap: 8px;
-    margin-top: 16px;
+    margin-top: auto;
     width: 100%;
   }
 
@@ -1002,7 +1014,7 @@ main {
   }
 
   .card-actions .edit-btn {
-    margin-left: 12px;
+    margin-left: 0;
   }
 }
 
@@ -1152,15 +1164,17 @@ main {
 
 @media (max-width: 391px) {
   .mobile-tabs {
-    width: 358px;
+    width: 100%;
+    max-width: 100%;
     height: 44px;
     gap: 8px;
+    box-sizing: border-box;
   }
 
   .mobile-tabs label {
-    width: 114px;
     height: 44px;
-    flex: none;
+    flex: 1;
+    min-width: 0;
   }
 }
 
@@ -1218,15 +1232,17 @@ main {
   .mobile-tabs {
     display: flex !important;
     width: 100%;
+    max-width: 100%;
     height: 44px;
     gap: 8px;
     justify-content: center;
+    box-sizing: border-box;
   }
 
   .mobile-tabs label {
-    flex: 0 0 114px;
-    width: 114px;
-    min-width: 114px;
+    flex: 1;
+    width: auto;
+    min-width: 0;
     height: 44px;
     box-sizing: border-box;
   }
@@ -1699,6 +1715,10 @@ main {
   color: #35443a;
   text-align: left;
   cursor: pointer;
+}
+
+:root {
+  --priority-medium-bg: #fff3cd;
 }
 
 /*소영쓰 구역 끝이당*/
