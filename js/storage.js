@@ -1,9 +1,9 @@
-const nicknameKey = "JARANA_v1:sessionstorage_nickname_key";
-const todoPrefix = "JARANA_v1:todos:";
+import { CURRENT_NICKNAME_KEY, DEFAULT_NICKNAME, TODO_PREFIX } from "./constants.js";
+
 let lastSaved = null;
 
 export function getNickname() {
-  return sessionStorage.getItem(nicknameKey) || "새싹";
+  return sessionStorage.getItem(CURRENT_NICKNAME_KEY) || DEFAULT_NICKNAME;
 }
 
 function isTodo(todo) {
@@ -19,7 +19,7 @@ function isTodo(todo) {
 
 export function loadTodos() {
   try {
-    const saved = localStorage.getItem(todoPrefix + getNickname());
+    const saved = localStorage.getItem(TODO_PREFIX + getNickname());
     if (saved === null) return null;
 
     const todos = JSON.parse(saved);
@@ -37,7 +37,7 @@ export function loadTodos() {
 
 export function saveTodos(todos) {
   try {
-    const key = todoPrefix + getNickname();
+    const key = TODO_PREFIX + getNickname();
     // 다른 탭에서 수정한 내용을 덮어쓰지 않도록 확인
     if (localStorage.getItem(key) !== lastSaved) {
       alert("저장된 할 일이 달라졌어요. 새로고침 후 다시 시도해 주세요.");
@@ -59,8 +59,8 @@ export function changeNickname(newName) {
   if (oldName === newName) return true;
 
   try {
-    const oldKey = todoPrefix + oldName;
-    const newKey = todoPrefix + newName;
+    const oldKey = TODO_PREFIX + oldName;
+    const newKey = TODO_PREFIX + newName;
     if (localStorage.getItem(newKey) !== null) {
       alert("이미 할 일이 저장된 닉네임이에요. 다른 이름을 입력해 주세요.");
       return false;
@@ -70,7 +70,7 @@ export function changeNickname(newName) {
       return false;
     }
     if (lastSaved !== null) localStorage.setItem(newKey, lastSaved);
-    sessionStorage.setItem(nicknameKey, newName);
+    sessionStorage.setItem(CURRENT_NICKNAME_KEY, newName);
     if (lastSaved !== null) localStorage.removeItem(oldKey);
     return true;
   } catch (error) {

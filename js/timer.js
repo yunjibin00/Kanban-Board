@@ -1,4 +1,4 @@
-const INITIAL_SECONDS = 25 * 60;
+import { INITIAL_SECONDS } from "./constants.js";
 
 const minutesEl = document.querySelector(".jw-timer-minutes");
 const secondsEl = document.querySelector(".jw-timer-seconds");

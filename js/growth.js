@@ -1,30 +1,5 @@
-const GROW_STAGES = {
-  empty: {
-    label: "빈 화분 단계",
-    imgSrc: "./images/stage-empty.svg", // 빈 화분 이미지 경로
-    imgAlt: "빈 화분 이미지",
-  },
-  seed: {
-    label: "씨앗 단계",
-    imgSrc: "./images/stage-seed2..svg",
-    imgAlt: "화분 씨앗 이미지",
-  },
-  plant: {
-    label: "새싹 단계",
-    imgSrc: "./images/stage-plant.svg",
-    imgAlt: "화분 새싹 이미지",
-  },
-  tree: {
-    label: "나무 단계",
-    imgSrc: "./images/stage-tree.svg",
-    imgAlt: "화분 나무 이미지",
-  },
-  fruit: {
-    label: "열매 단계",
-    imgSrc: "./images/stage-fruit-tree.svg",
-    imgAlt: "화분 열매 이미지",
-  },
-};
+import { GROW_STAGES } from "./constants.js";
+
 const growNumberEl = document.querySelector(".jw-grow-progress-value span");
 const growLabelEl = document.querySelector(".jw-grow-progress-label");
 const growFillEl = document.querySelector(".jw-grow-progress-fill");

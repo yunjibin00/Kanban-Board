@@ -1,4 +1,4 @@
-const THEME_KEY = "JARANA_v1:theme";
+import { THEME_KEY } from "./constants.js";
 
 const themeBtn = document.querySelector("#themeBtn");
 const root = document.documentElement;
