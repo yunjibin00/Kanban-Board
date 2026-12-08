@@ -1,11 +1,17 @@
-import { CURRENT_NICKNAME_KEY, NICKNAME_LIST_KEY, NICKNAME_MAX_LENGTH } from "./constants.js";
+import {
+  CURRENT_NICKNAME_KEY,
+  NICKNAME_LIST_KEY,
+  NICKNAME_MAX_LENGTH,
+} from "./constants.js";
 import { getNicknameError } from "./nickname.js";
 
+const html = document.querySelector("html");
 const nicknameForm = document.querySelector(".nickname_form");
 const nicknameInput = document.querySelector("#nickname-input");
 const submitButton = document.querySelector(".submit_button");
 const errorMessage = document.querySelector(".error_message");
 const nicknameCount = document.querySelector("#nickname-count");
+const darkModeBtn = document.querySelector(".dark_btn");
 nicknameInput.maxLength = NICKNAME_MAX_LENGTH;
 let errorTimerId = null;
 
@@ -60,7 +66,7 @@ function getValidValue(value) {
   }
 
   // 배열 요소들 중 올바른 값만 거르기
-  const cleanedArray = value.filter(item => !getNicknameError(item));
+  const cleanedArray = value.filter((item) => !getNicknameError(item));
 
   if (cleanedArray.length !== value.length) {
     const error = new Error("저장된 값 중에 유효하지 않은 값이 있습니다.");
@@ -232,6 +238,18 @@ nicknameForm.addEventListener("submit", function (event) {
 nicknameInput.addEventListener("input", function () {
   submitButton.disabled = nicknameInput.value.length === 0 ? true : false;
   updateInputLimit(nicknameInput.value);
+});
+
+// ------------------------------
+
+// 다크모드 버튼 클릭 시
+darkModeBtn.addEventListener("click", function () {
+  const darkState = html.getAttribute("data-theme");
+  if (darkState === "dark") {
+    html.removeAttribute("data-theme");
+  } else {
+    html.setAttribute("data-theme", "dark");
+  }
 });
 
 // ------------------------------
