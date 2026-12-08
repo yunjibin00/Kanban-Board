@@ -1,25 +1,78 @@
 @charset "UTF-8";
 
 :root {
-  --hover-main-color: #123b2c;
-  --main-color: #1f5c45;
   --strong-color: #d4f36b;
-  --hover-bg-color: #dde5d3;
-  --bg-color: #f1f5ea;
-
   --bright-font-color: #cfe3d8;
-  --dark-font-color: #5f6b64;
-
   --error-font-color: #c53030;
-  --error-input-bg-color: #fdecec;
+
+  /* ------------------------------ */
+
+  --brand-section-bg: #1f5c45;
+  --nickname-section-bg: #f1f5ea;
+
+  --seed-icon: #8a5a2b;
+  --sprout-icon: #3d7a2a;
+  --tree-icon: #1f5c45;
 
   --seed-icon-bg: #f2ebdd;
   --sprout-icon-bg: #e3f0d5;
   --tree-icon-bg: #d6e8dc;
+
+  --dark-mode-button-hover: #dde5d3;
+  --dark-mode-button-bg: #f1f5ea;
+  --dark-mode-button-icon: #1f5c45;
+
+  --greeting-title-font-color: #000000;
+  --greeting-subtitle-font-color: #1f5c45;
+
+  --input-bg: #ffffff;
+  --input-border-color: #1f5c45;
+  --input-conditon-text: #5f6b64;
+  --input-text: #000000;
+
+  --submit-button-hover: #123b2c;
+  --submit-button-bg: #1f5c45;
+  --submit-button-font-color: #ffffff;
+  --disabled-submit-button-bg: #a5b9af;
+
+  --outline-color: #000000;
+}
+
+[data-theme="dark"] {
+  --brand-section-bg: #1e3a2d;
+  --nickname-section-bg: #14211b;
+
+  --seed-icon: #e2b98a;
+  --sprout-icon: #d4f36b;
+  --tree-icon: #9bd86f;
+
+  --seed-icon-bg: #14211b;
+  --sprout-icon-bg: #14211b;
+  --tree-icon-bg: #14211b;
+
+  --dark-mode-button-hover: #1f5c45;
+  --dark-mode-button-bg: #14211b;
+  --dark-mode-button-icon: #d4f36b;
+
+  --greeting-title-font-color: #ffffff;
+  --greeting-subtitle-font-color: #d4f36b;
+
+  --input-bg: #1e3a2d;
+  --input-border-color: #1f5c45;
+  --input-conditon-text: #cfe3d8;
+  --input-text: #cfe3d8;
+
+  --submit-button-hover: #e6fa9c;
+  --submit-button-bg: #d4f36b;
+  --submit-button-font-color: #14211b;
+  --disabled-submit-button-bg: #5e7b42;
+
+  --outline-color: #d4f36b;
 }
 
 body {
   font-family: "Noto Sans KR", sans-serif;
+  background-color: var(--nickname-section-bg);
 }
 
 .sr_only {
@@ -58,7 +111,7 @@ section {
   justify-content: space-between;
 
   padding: clamp(24px, 4.44vw, 64px) clamp(16px, 4.44vw, 64px);
-  background-color: var(--main-color);
+  background-color: var(--brand-section-bg);
 }
 
 /* -------------------- */
@@ -74,6 +127,9 @@ section {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+
+  border-radius: 12px;
+  outline-color: var(--outline-color);
 }
 
 /* 로고 아이콘 */
@@ -107,14 +163,15 @@ section {
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background-color: var(--bg-color);
+  background-color: var(--dark-mode-button-bg);
 
-  color: #1f5c45;
+  color: var(--dark-mode-button-icon);
+  outline-color: var(--outline-color);
 }
 
 @media (hover: hover) {
   .dark_btn:hover {
-    background-color: var(--hover-bg-color);
+    background-color: var(--dark-mode-button-hover);
   }
 }
 
@@ -179,6 +236,10 @@ section {
   background-color: var(--seed-icon-bg);
 }
 
+.concept_icon_seed path {
+  stroke: var(--seed-icon);
+}
+
 /* 새싹 */
 .concept_icon_sprout {
   width: 83.33%;
@@ -186,11 +247,19 @@ section {
   background-color: var(--sprout-icon-bg);
 }
 
+.concept_icon_sprout path {
+  stroke: var(--sprout-icon);
+}
+
 /* 나무 */
 .concept_icon_tree {
   width: 100%;
   height: 100%;
   background-color: var(--tree-icon-bg);
+}
+
+.concept_icon_tree path {
+  stroke: var(--tree-icon);
 }
 
 /* 컨셉 아이콘 항목 텍스트 */
@@ -238,7 +307,6 @@ section {
   justify-content: center;
 
   padding: clamp(16px, 4.44vw, 64px);
-  background-color: var(--bg-color);
 }
 
 /* -------------------- */
@@ -265,11 +333,12 @@ section {
 .greeting_text > h2 {
   font-size: clamp(24px, 2.22vw, 32px);
   font-weight: bold;
+  color: var(--greeting-title-font-color);
 }
 
 .greeting_text > p {
   font-size: 14px;
-  color: var(--main-color);
+  color: var(--greeting-subtitle-font-color);
 }
 
 /* -------------------- */
@@ -308,25 +377,25 @@ section {
   width: 100%;
   height: 52px;
   padding: 0 16px;
-  border: 2px solid var(--main-color);
+  border: 2px solid var(--input-border-color);
   border-radius: 12px;
   margin: 0;
+  background-color: transparent;
 
-  color: inherit;
+  color: var(--input-text) !important;
   font: inherit;
 
-  transition:
-    background-color 1s ease-in-out,
-    border-color 1s ease-in-out;
+  transition: border-color 1s ease-in-out;
+  outline-color: var(--outline-color);
 }
 
 .nickname_input.error {
   border-color: var(--error-font-color);
-  background-color: var(--error-input-bg-color);
 }
 
 .nickname_input::placeholder {
   font-size: 14px;
+  color: var(--input-conditon-text);
 }
 
 .nickname_input:focus-visible::placeholder {
@@ -338,7 +407,7 @@ section {
   display: flex;
   justify-content: space-between;
 
-  color: var(--dark-font-color);
+  color: var(--input-conditon-text);
   font-size: 13px;
 }
 
@@ -354,15 +423,20 @@ section {
   width: 100%;
   height: 56px;
   border-radius: 12px;
-  background-color: var(--main-color);
+  background-color: var(--submit-button-bg);
+  outline-color: var(--outline-color);
 }
 
 .submit_button[disabled] {
-  background-color: #a9bbb2;
+  background-color: var(--disabled-submit-button-bg);
 }
 
 .submit_button > span {
-  color: white;
+  color: var(--submit-button-font-color);
+}
+
+.submit_button path {
+  fill: var(--submit-button-font-color);
 }
 
 .submit_button:not([disabled]):focus-visible > .moving_arrow {
@@ -382,7 +456,7 @@ section {
 
 @media (hover: hover) {
   .submit_button:not([disabled]):hover {
-    background-color: var(--hover-main-color);
+    background-color: var(--submit-button-hover);
   }
 
   .submit_button:not([disabled]):hover > .moving_arrow {
