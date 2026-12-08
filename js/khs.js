@@ -98,10 +98,12 @@ priorityButtons.forEach(function (button) {
     // 모든 버튼의 선택 상태 제거
     priorityButtons.forEach(function (item) {
       item.classList.remove("active");
+      item.setAttribute("aria-pressed", "false");
     });
 
     // 클릭한 버튼에 테두리 표시
     button.classList.add("active");
+    button.setAttribute("aria-pressed", "true");
   });
 });
 
@@ -184,71 +186,7 @@ updateDescriptionLimit();
 updateTitleState();
 
 // ------------------------------
-// 12. 카테고리 선택 기능
-// ------------------------------
-
-function connectSelect(selectId, triggerId, menuId, valueId, inputId) {
-  const select = document.querySelector(selectId);
-  const trigger = document.querySelector(triggerId);
-  const menu = document.querySelector(menuId);
-  const value = document.querySelector(valueId);
-  const input = document.querySelector(inputId);
-
-  const options = menu.querySelectorAll(".custom-option");
-
-  // 목록 열기 및 닫기
-  function updateMenu(isOpen) {
-    menu.hidden = !isOpen;
-
-    select.classList.toggle("open", isOpen);
-
-    trigger.setAttribute("aria-expanded", String(isOpen));
-  }
-
-  // 선택창 클릭
-  trigger.addEventListener("click", function () {
-    updateMenu(menu.hidden);
-  });
-
-  // 목록 항목 선택
-  options.forEach(function (option) {
-    option.addEventListener("click", function () {
-      value.textContent = option.textContent.trim();
-
-      input.value = option.dataset.value;
-
-      updateMenu(false);
-    });
-  });
-
-  // 바깥쪽을 클릭하면 닫기
-  document.addEventListener("click", function (event) {
-    if (!select.contains(event.target)) {
-      updateMenu(false);
-    }
-  });
-}
-
-// 카테고리 연결
-connectSelect(
-  "#category-select",
-  "#category-trigger",
-  "#category-options",
-  "#category-value",
-  "#category",
-);
-
-// 진행 상태 연결
-connectSelect(
-  "#status-select",
-  "#status-trigger",
-  "#status-options",
-  "#status-value",
-  "#status",
-);
-
-// ------------------------------
-// 14. 수정일 변경 테스트
+// 12. 수정일 변경 테스트
 // ------------------------------
 
 const editButton = document.querySelector("#edit-button");
