@@ -81,6 +81,7 @@ export function openDetailModal(todo) {
   const category = categorySelect.querySelector(`option[value="${todo.category}"]`);
   const priority = todoForm.querySelector(`[data-priority="${todo.priority}"]`);
   const badge = document.querySelector("#detail-priority");
+  const description = document.querySelector("#detail-description");
 
   document.querySelector("#detail-status").textContent = status.textContent;
   document.querySelector("#detail-category").textContent = todo.category ? "#" + category.textContent : "미분류";
@@ -88,10 +89,12 @@ export function openDetailModal(todo) {
   badge.textContent = priority.textContent;
 
   document.querySelector("#detail-title").textContent = todo.title;
-  document.querySelector("#detail-description").textContent = todo.description || "상세 내용이 없습니다.";
+  description.textContent = todo.description || "상세 내용이 없습니다.";
   document.querySelector("#created-date").textContent = todo.createdAt;
   document.querySelector("#updated-date").textContent = todo.updatedAt;
   detailModal.showModal();
+  detailModal.scrollTop = 0;
+  description.scrollTop = 0;
 }
 
 export function openDeleteModal(todo) {
