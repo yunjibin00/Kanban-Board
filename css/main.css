@@ -283,12 +283,13 @@ main {
 }
 
 .seed {
+  --board-bg: var(--stage-seed-bg);
   width: 100%;
   min-width: 0;
   height: auto;
   min-height: 720px;
   padding: 16px;
-  background-color: var(--stage-seed-bg);
+  background-color: var(--board-bg);
   border-radius: 12px;
   box-sizing: border-box;
   position: relative;
@@ -437,36 +438,48 @@ main {
 }
 
 /*우선순위 뱃지*/
-.high {
+.task-badges span:last-child {
   width: 80px;
   height: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--priority-high-bg);
   border-radius: 12px;
   font-size: 14px;
   box-sizing: border-box;
-  color: var(--priority-high-text);
   font-weight: 500;
   font-family: "Noto Sans KR", sans-serif;
   gap: 8px;
 }
 
-.medium {
-  width: 80px;
-  height: 28px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.task-badges .high {
+  background-color: var(--priority-high-bg);
+  color: var(--priority-high-text);
+}
+
+.task-badges .medium {
   background-color: var(--priority-medium-bg);
-  border-radius: 12px;
-  font-size: 14px;
-  box-sizing: border-box;
   color: var(--priority-medium-text);
-  font-weight: 500;
-  font-family: "Noto Sans KR", sans-serif;
-  gap: 8px;
+}
+
+.task-badges .low {
+  background-color: var(--priority-low-bg);
+  color: var(--priority-low-text);
+}
+
+.card-priority.high::before { content: "▲"; }
+.card-priority.medium::before { content: "●"; }
+.card-priority.low::before { content: "▼"; }
+.card-priority::before { font-size: 10px; }
+
+.detail-btn {
+  text-align: left;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+
+.task-card, .detail-btn {
+  cursor: pointer;
 }
 
 /*할 일 제목*/
@@ -479,12 +492,19 @@ main {
   display: block;
   width: 100%;
   height: 44px;
-  white-space: normal;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   color: var(--text-sub);
   font-size: 14px;
   font-family: "Noto Sans KR", sans-serif;
   margin-top: 16px;
   overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--board-bg) var(--surface);
+}
+
+[data-theme="dark"] .task-card .description {
+  scrollbar-color: var(--bg) var(--surface);
 }
 
 .date {
@@ -645,12 +665,13 @@ main {
 
 /*새싹 전체 박스*/
 .sprout {
+  --board-bg: var(--stage-sprout-bg);
   width: 100%;
   min-width: 0;
   height: auto;
   min-height: 720px;
   padding: 16px;
-  background-color: var(--stage-sprout-bg);
+  background-color: var(--board-bg);
   border-radius: 12px;
   box-sizing: border-box;
   align-self: flex-start;
@@ -703,12 +724,13 @@ main {
 
 /*나무 전체 박스*/
 .tree {
+  --board-bg: var(--stage-tree-bg);
   width: 100%;
   min-width: 0;
   height: auto;
   min-height: 720px;
   padding: 16px;
-  background-color: var(--stage-tree-bg);
+  background-color: var(--board-bg);
   border-radius: 12px;
   box-sizing: border-box;
   align-self: flex-start;
@@ -742,11 +764,6 @@ main {
   50% {
     box-shadow: 0 0 14px rgba(31, 92, 69, 0.8);
   }
-}
-
-.tree .medium {
-  background-color: var(--priority-low-bg);
-  color: var(--priority-low-text);
 }
 
 /* 드롭다운 공통 디자인 */
@@ -1389,193 +1406,6 @@ main {
   }
 }
 
-.edit-modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  background: rgba(0, 0, 0, 0.4);
-  justify-content: center;
-  align-items: center;
-}
-
-.edit-modal-content {
-  width: 90%;
-  max-width: 450px;
-  padding: 24px;
-  background: #fff;
-  border-radius: 16px;
-  box-sizing: border-box;
-}
-
-.edit-modal-content h2 {
-  margin-bottom: 16px;
-}
-
-.edit-modal-content input,
-.edit-modal-content textarea {
-  width: 100%;
-  padding: 12px;
-  margin-bottom: 12px;
-  border: 1px solid #dde5d3;
-  border-radius: 8px;
-  box-sizing: border-box;
-  font: inherit;
-}
-
-.edit-modal-content textarea {
-  display: block;
-  width: 100%;
-  min-height: 150px;
-  resize: vertical;
-  line-height: 1.5;
-  margin: 0 0 12px 0;
-  text-align: left !important;
-  text-indent: 0;
-  direction: ltr;
-  box-sizing: border-box;
-}
-
-.edit-modal-buttons {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-}
-
-.edit-modal .edit-modal-content {
-  text-align: left !important;
-}
-
-.edit-modal .edit-modal-content h2 {
-  text-align: left !important;
-}
-
-.edit-modal .edit-modal-content input,
-.edit-modal .edit-modal-content textarea {
-  text-align: left !important;
-  direction: ltr;
-}
-
-.edit-modal-content textarea#edit-description {
-  display: block !important;
-  width: 100% !important;
-  height: 150px;
-  padding: 12px !important;
-  margin: 0 0 12px 0 !important;
-
-  text-align: left !important;
-  text-indent: 0 !important;
-  direction: ltr !important;
-
-  font-family: "Noto Sans KR", sans-serif !important;
-  font-size: 14px !important;
-  line-height: 1.6 !important;
-
-  box-sizing: border-box !important;
-}
-
-/* 수정 팝업 상세 내용 입력창 정렬 */
-.edit-modal-content textarea {
-  display: block !important;
-  width: 100% !important;
-  margin: 0 0 12px 0 !important;
-  padding: 12px !important;
-  font-family: "Noto Sans KR", sans-serif !important;
-
-  text-align: left !important;
-  text-align-last: left !important;
-  text-indent: 0 !important;
-
-  letter-spacing: normal !important;
-  word-spacing: normal !important;
-  line-height: 1.5 !important;
-
-  direction: ltr !important;
-  box-sizing: border-box !important;
-}
-
-/* 삭제 확인 모달 */
-#delete-confirm {
-  background-color: #fdecec;
-  color: #d9534f;
-  font-family: "Noto Sans KR", sans-serif !important;
-}
-
-#delete-confirm:hover {
-  background-color: #fbdada;
-}
-
-#delete-cancel {
-  background-color: #f7faf2;
-  color: #555;
-  font-family: "Noto Sans KR", sans-serif !important;
-}
-
-#delete-cancel:hover {
-  background-color: #e9efdf;
-}
-
-/* 수정 및 삭제 모달 버튼 박스 */
-.edit-modal-buttons {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-  margin-top: 20px;
-}
-
-.edit-modal-buttons button {
-  min-width: 80px;
-  height: 40px;
-  padding: 0 16px;
-  border: none;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  font-family: "Noto Sans KR", sans-serif;
-}
-
-/* 수정 모달 버튼 색상 */
-#edit-cancel {
-  background-color: #f7faf2;
-  color: #555;
-}
-
-#edit-save {
-  background-color: #e3f0d5;
-  color: #3d7a2a;
-}
-
-/* 마우스 올렸을 때 */
-#edit-cancel:hover {
-  background-color: #e9efdf;
-}
-
-#edit-save:hover {
-  background-color: #d4e8c0;
-}
-
-/* 삭제 모달 버튼 영역 */
-#delete-cancel,
-#delete-confirm {
-  min-width: 80px;
-  height: 40px;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-#delete-cancel {
-  background-color: #f7faf2;
-  color: #555;
-}
-
-#delete-confirm {
-  background-color: #fdecec;
-  color: #d9534f;
-}
-
 /* 빈 박스 안내 문구 */
 .empty-message {
   display: flex;
@@ -1598,150 +1428,6 @@ main {
   font-size: 14px;
   font-weight: 400;
   color: #929b8d;
-}
-
-/* 씨앗 심기 모달 입력창 포커스 아웃라인 제거 */
-#add-title:focus,
-#add-description:focus {
-  outline: none;
-}
-
-/* 씨앗 심기 모달 버튼 디자인 */
-#add-cancel,
-#add-confirm {
-  min-width: 80px;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  outline: none;
-}
-
-/* 취소 버튼 */
-#add-cancel {
-  background: #f7faf2;
-  border: 1px solid #dde5d3;
-  color: #333;
-}
-
-/* 씨앗 심기 버튼 */
-#add-confirm {
-  border: 1px solid transparent;
-  transition: 0.2s;
-}
-
-/* 입력 안내 알림 모달 */
-.edit-modal .alert-content {
-  width: 90%;
-  max-width: 360px;
-  padding: 36px 28px;
-  border-radius: 20px;
-  text-align: center;
-}
-
-.alert-content .alert-icon {
-  font-size: 42px;
-  margin-bottom: 16px;
-}
-
-.alert-content h2 {
-  margin-bottom: 24px;
-  font-size: 20px;
-  font-weight: 700;
-  color: #3d5c32;
-  letter-spacing: -0.5px;
-}
-
-.alert-content .edit-modal-buttons {
-  justify-content: center;
-  margin-top: 0;
-}
-
-#alert-confirm {
-  min-width: 110px;
-  height: 42px;
-  border: none;
-  border-radius: 10px;
-  background: #e3f0d5;
-  color: #3d7a2a;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-#alert-confirm:hover {
-  background: #d2e6bf;
-}
-
-/* 씨앗 이름 입력 안내창 */
-.edit-modal .alert-content {
-  width: 90%;
-  max-width: 360px;
-  padding: 36px 28px;
-  border-radius: 20px;
-  background: #fff;
-  text-align: center !important;
-  box-shadow: 0 12px 40px rgba(31, 92, 69, 0.15);
-}
-
-.edit-modal .alert-content .alert-icon {
-  font-size: 42px;
-  margin-bottom: 16px;
-}
-
-.edit-modal .alert-content h2 {
-  margin: 0 0 24px;
-  text-align: center !important;
-  font-size: 19px;
-  font-weight: 700;
-  color: #3d5c32;
-  letter-spacing: -0.5px;
-}
-
-.edit-modal .alert-content .edit-modal-buttons {
-  justify-content: center;
-  margin-top: 0;
-}
-
-.edit-modal .alert-content #alert-confirm {
-  min-width: 110px;
-  height: 42px;
-  border: none;
-  border-radius: 10px;
-  background: #e3f0d5;
-  color: #3d7a2a;
-  font-family: "Noto Sans KR", sans-serif;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-.edit-modal .alert-content #alert-confirm:hover {
-  background: #d2e6bf;
-}
-
-#edit-title:focus,
-#edit-description:focus {
-  outline: none;
-  box-shadow: none;
-}
-
-.dropdown-menu button {
-  padding: 10px 12px;
-  border: 0;
-  border-radius: 8px;
-  background: white;
-  color: #35443a;
-  text-align: left;
-  cursor: pointer;
-}
-
-:root {
-  --priority-medium-bg: #fff3cd;
 }
 
 @media (max-width: 900px) {

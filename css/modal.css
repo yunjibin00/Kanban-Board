@@ -1,0 +1,529 @@
+/* 스크롤바가 사라져도 화면이 옆으로 밀리지 않게 */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* 모달이 열려있는 동안 뒷화면은 스크롤되지 않게 */
+html:has(.todo-modal[open]),
+html:has(.profile-modal:not(.is-hidden)) {
+  overflow: hidden;
+}
+
+/* 등록, 상세보기, 삭제 공통 */
+.todo-modal {
+  overscroll-behavior: contain;
+  width: 440px;
+  margin: auto;
+  padding: 24px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--surface);
+  color: var(--text);
+  font: 14px/1.5 "Noto Sans KR", sans-serif;
+  box-shadow: 0 20px 35px rgba(37, 54, 40, 0.22);
+}
+
+/* 닫힌 dialog에 display가 적용되면 화면에 계속 보임 */
+.todo-modal[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  animation: modal-open 200ms ease-out;
+}
+
+.todo-modal::backdrop {
+  background: rgba(20, 33, 27, 0.45);
+}
+
+[data-theme="dark"] .todo-modal {
+  color-scheme: dark;
+  box-shadow: 0 20px 35px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] .todo-modal::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.todo-modal > * {
+  flex-shrink: 0;
+}
+
+.todo-modal .modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+.todo-modal h2 {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+/* 닫기 버튼 */
+.todo-modal .close-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  background-color: var(--bg);
+  color: var(--text-sub);
+  border-radius: 12px;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* 등록 폼 */
+#todo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.todo-modal .label-row,
+.todo-modal .form-row,
+.todo-modal .priority-group,
+.todo-modal .button-group {
+  display: flex;
+  gap: 8px;
+}
+
+.todo-modal .label-row {
+  justify-content: space-between;
+  align-items: center;
+}
+
+.todo-modal .form-group {
+  flex: 1;
+  min-width: 0;
+}
+
+.todo-modal label,
+.todo-modal legend {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.todo-modal legend {
+  margin-bottom: 6px;
+}
+
+.todo-modal .count {
+  font-size: 12px;
+  color: var(--text-sub);
+}
+
+.todo-modal input,
+.todo-modal textarea,
+.todo-modal select {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin-top: 8px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  background-color: var(--surface);
+}
+
+.todo-modal input::placeholder,
+.todo-modal textarea::placeholder {
+  color: var(--text-sub);
+}
+
+[data-theme="dark"] .todo-modal input,
+[data-theme="dark"] .todo-modal textarea,
+[data-theme="dark"] .todo-modal select {
+  background-color: var(--surface-soft);
+}
+
+.todo-modal textarea {
+  height: 112px;
+  padding: 10px 12px;
+}
+
+/* 스크롤바도 상세 내용 칸의 둥근 모서리에 맞춤 */
+.todo-modal textarea,
+.todo-modal .detail-description {
+  clip-path: inset(0 round 12px);
+  scrollbar-width: thin;
+  scrollbar-color: var(--surface) var(--surface-soft);
+}
+
+.todo-modal select {
+  appearance: none;
+  padding-right: 32px;
+  background-image: url("../images/arrow-down.svg");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  cursor: pointer;
+}
+
+[data-theme="dark"] .todo-modal select {
+  appearance: auto;
+  background-image: none;
+  padding-right: 8px;
+}
+
+.todo-modal input:focus-visible,
+.todo-modal textarea:focus-visible,
+.todo-modal select:focus-visible {
+  outline: 2px solid var(--btn-bg);
+  outline-offset: 2px;
+}
+
+.todo-modal textarea:focus-visible {
+  outline-offset: -2px;
+}
+
+#todo-title.invalid {
+  border-color: var(--priority-high-text);
+}
+
+#title-error {
+  margin-top: 8px;
+  color: var(--priority-high-text);
+  font-size: 12px;
+}
+
+/* 우선순위 */
+.todo-modal .priority {
+  width: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex: 1;
+  height: 44px;
+  padding: 10px 5px;
+  border: 3px solid transparent;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.todo-modal .high::before,
+.todo-modal .medium::before,
+.todo-modal .low::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+}
+
+.todo-modal .high::before {
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.todo-modal .medium::before {
+  border-radius: 50%;
+}
+
+.todo-modal .low::before {
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.todo-modal .high {
+  background-color: var(--priority-high-bg);
+  color: var(--priority-high-text);
+}
+
+.todo-modal .medium {
+  background-color: var(--priority-medium-bg);
+  color: var(--priority-medium-text);
+}
+
+.todo-modal .low {
+  background-color: var(--priority-low-bg);
+  color: var(--priority-low-text);
+}
+
+/* 선택한 버튼의 테두리 색상 */
+.todo-modal .priority.active {
+  border-color: currentColor;
+}
+
+/* 하단 버튼 */
+.todo-modal .button {
+  flex: 1;
+  height: 44px;
+  padding: 0 8px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.todo-modal .cancel {
+  background-color: var(--bg);
+  color: var(--btn-cancel-text);
+}
+
+.todo-modal .primary {
+  flex: 2;
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
+}
+
+.todo-modal .primary:disabled {
+  background-color: var(--btn-disabled-bg);
+  color: var(--btn-disabled-text);
+  cursor: not-allowed;
+}
+
+.todo-modal .delete {
+  background-color: var(--danger-soft);
+  color: var(--priority-high-text);
+}
+
+.todo-modal .danger {
+  background-color: var(--btn-danger-bg);
+  color: #ffffff;
+}
+
+/* 상세보기 */
+.todo-modal .badge-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.todo-modal .badge {
+  width: auto;
+  height: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+#detail-priority {
+  gap: 4px;
+}
+
+.todo-modal .status-badge {
+  background-color: var(--stage-sprout-bg);
+  color: var(--stage-sprout-text);
+}
+
+.todo-modal .category-badge {
+  background-color: var(--bg);
+  color: var(--link-text);
+}
+
+/* 상세 내용 */
+.todo-modal .detail-description {
+  white-space: pre-wrap;
+  height: 176px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overflow-wrap: anywhere;
+  padding: 16px;
+  background-color: var(--surface-soft);
+  color: var(--text-sub);
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+/* 등록일과 수정일 */
+.todo-modal .date-group {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.todo-modal .date-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 44px;
+  font-size: 14px;
+  color: var(--text-sub);
+}
+
+.todo-modal .date-row span {
+  width: 80px;
+  flex-shrink: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-sub);
+}
+
+.todo-modal .date-row time {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* 가운데 구분선 */
+.todo-modal .date-row + .date-row {
+  border-top: 1px solid var(--border);
+}
+
+/* 삭제 확인 */
+#delete-modal {
+  text-align: center;
+}
+
+/* 휴지통 아이콘 */
+.todo-modal .delete-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  margin: 0 auto;
+  background-color: var(--danger-soft);
+  color: var(--priority-high-text);
+  border-radius: 50%;
+}
+
+.todo-modal .delete-icon svg {
+  display: block;
+}
+
+/* 삭제 확인 제목 */
+#delete-modal h2 {
+  width: 100%;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -0.8px;
+  line-height: 32px;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+/* 삭제할 할 일 제목 */
+.todo-modal .delete-target {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 56px;
+  flex-shrink: 0;
+  padding: 16px 8px;
+  background-color: var(--surface-soft);
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* 삭제 안내 문구 */
+.todo-modal .delete-message {
+  width: 100%;
+  color: var(--text-sub);
+  font-size: 14px;
+  line-height: 25px;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .todo-modal {
+    padding: 20px;
+  }
+
+  .todo-modal h2,
+  #delete-modal h2 {
+    font-size: 20px;
+  }
+
+  .todo-modal .badge {
+    padding: 5px 9px;
+  }
+}
+
+@media (max-width: 380px) {
+  .todo-modal .form-row {
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+/* 버튼 움직임 효과 */
+.todo-modal .priority,
+.todo-modal .button,
+.todo-modal .close-button {
+  transition:
+    transform 150ms ease,
+    background-color 200ms ease,
+    filter 200ms ease,
+    border-color 200ms ease;
+}
+
+/* 마우스를 올렸을 때 */
+.todo-modal .priority:hover,
+.todo-modal .button:hover:not(:disabled),
+.todo-modal .close-button:hover {
+  filter: brightness(0.95);
+}
+
+/* 버튼을 눌렀을 때 */
+.todo-modal .priority:active,
+.todo-modal .button:active:not(:disabled),
+.todo-modal .close-button:active {
+  transform: scale(0.96);
+}
+
+.todo-modal .cancel:hover {
+  background-color: var(--border);
+}
+
+.todo-modal .primary:hover:not(:disabled) {
+  background-color: var(--btn-hover);
+}
+
+.todo-modal .delete:hover {
+  background-color: var(--danger-soft-hover);
+}
+
+.todo-modal .danger:hover {
+  background-color: #a91f1f;
+}
+
+.todo-modal .close-button:hover {
+  background-color: var(--border);
+}
+
+@keyframes modal-open {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 움직임 감소 설정 */
+@media (prefers-reduced-motion: reduce) {
+  .todo-modal .priority,
+  .todo-modal .button,
+  .todo-modal .close-button {
+    transition: none;
+  }
+
+  .todo-modal[open] {
+    animation: none;
+  }
+}
