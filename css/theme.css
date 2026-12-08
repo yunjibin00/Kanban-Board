@@ -44,6 +44,10 @@
   --btn-bg: var(--primary);
   --btn-text: #ffffff;
   --btn-hover: var(--primary-dark);
+  --btn-disabled-bg: #a5b9af;
+  --btn-disabled-text: #46665a;
+  --btn-cancel-text: var(--primary);
+  --btn-danger-bg: #c82c2c;
   --logo-bg: var(--primary);
   --logo-icon: var(--accent-lime);
   --brand-text: var(--primary);
@@ -94,6 +98,10 @@
   --btn-bg: #d4f36b;
   --btn-text: #14211b;
   --btn-hover: #e6fa9c;
+  --btn-disabled-bg: #5e7b42;
+  --btn-disabled-text: var(--btn-text);
+  --btn-cancel-text: #ffffff;
+  --btn-danger-bg: #d94848;
   --logo-bg: #d4f36b;
   --logo-icon: #14211b;
   --brand-text: #ffffff;

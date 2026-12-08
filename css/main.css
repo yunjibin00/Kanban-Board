@@ -283,12 +283,13 @@ main {
 }
 
 .seed {
+  --board-bg: var(--stage-seed-bg);
   width: 100%;
   min-width: 0;
   height: auto;
   min-height: 720px;
   padding: 16px;
-  background-color: var(--stage-seed-bg);
+  background-color: var(--board-bg);
   border-radius: 12px;
   box-sizing: border-box;
   position: relative;
@@ -498,6 +499,12 @@ main {
   font-family: "Noto Sans KR", sans-serif;
   margin-top: 16px;
   overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--board-bg) var(--surface);
+}
+
+[data-theme="dark"] .task-card .description {
+  scrollbar-color: var(--bg) var(--surface);
 }
 
 .date {
@@ -658,12 +665,13 @@ main {
 
 /*새싹 전체 박스*/
 .sprout {
+  --board-bg: var(--stage-sprout-bg);
   width: 100%;
   min-width: 0;
   height: auto;
   min-height: 720px;
   padding: 16px;
-  background-color: var(--stage-sprout-bg);
+  background-color: var(--board-bg);
   border-radius: 12px;
   box-sizing: border-box;
   align-self: flex-start;
@@ -716,12 +724,13 @@ main {
 
 /*나무 전체 박스*/
 .tree {
+  --board-bg: var(--stage-tree-bg);
   width: 100%;
   min-width: 0;
   height: auto;
   min-height: 720px;
   padding: 16px;
-  background-color: var(--stage-tree-bg);
+  background-color: var(--board-bg);
   border-radius: 12px;
   box-sizing: border-box;
   align-self: flex-start;

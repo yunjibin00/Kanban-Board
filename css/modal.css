@@ -17,8 +17,8 @@ html:has(.profile-modal:not(.is-hidden)) {
   padding: 24px;
   border: 0;
   border-radius: 24px;
-  background: #fff;
-  color: #202923;
+  background: var(--surface);
+  color: var(--text);
   font: 14px/1.5 "Noto Sans KR", sans-serif;
   box-shadow: 0 20px 35px rgba(37, 54, 40, 0.22);
 }
@@ -33,6 +33,15 @@ html:has(.profile-modal:not(.is-hidden)) {
 
 .todo-modal::backdrop {
   background: rgba(20, 33, 27, 0.45);
+}
+
+[data-theme="dark"] .todo-modal {
+  color-scheme: dark;
+  box-shadow: 0 20px 35px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] .todo-modal::backdrop {
+  background: rgba(0, 0, 0, 0.6);
 }
 
 .todo-modal > * {
@@ -53,7 +62,7 @@ html:has(.profile-modal:not(.is-hidden)) {
   font-size: 24px;
   font-weight: 900;
   letter-spacing: -1px;
-  color: #18221c;
+  color: var(--text);
   line-height: 1.4;
 }
 
@@ -65,8 +74,8 @@ html:has(.profile-modal:not(.is-hidden)) {
   width: 44px;
   height: 44px;
   flex-shrink: 0;
-  background-color: #f4f7ee;
-  color: #758078;
+  background-color: var(--bg);
+  color: var(--text-sub);
   border-radius: 12px;
   font-size: 28px;
   font-weight: 400;
@@ -110,7 +119,7 @@ html:has(.profile-modal:not(.is-hidden)) {
 
 .todo-modal .count {
   font-size: 12px;
-  color: #617066;
+  color: var(--text-sub);
 }
 
 .todo-modal input,
@@ -121,10 +130,21 @@ html:has(.profile-modal:not(.is-hidden)) {
   height: 44px;
   margin-top: 8px;
   padding: 0 16px;
-  border: 1px solid #dce3da;
+  border: 1px solid var(--border);
   border-radius: 12px;
-  color: #34423a;
-  background-color: white;
+  color: var(--text);
+  background-color: var(--surface);
+}
+
+.todo-modal input::placeholder,
+.todo-modal textarea::placeholder {
+  color: var(--text-sub);
+}
+
+[data-theme="dark"] .todo-modal input,
+[data-theme="dark"] .todo-modal textarea,
+[data-theme="dark"] .todo-modal select {
+  background-color: var(--surface-soft);
 }
 
 .todo-modal textarea {
@@ -132,27 +152,47 @@ html:has(.profile-modal:not(.is-hidden)) {
   padding: 10px 12px;
 }
 
+/* 스크롤바도 상세 내용 칸의 둥근 모서리에 맞춤 */
+.todo-modal textarea,
+.todo-modal .detail-description {
+  clip-path: inset(0 round 12px);
+  scrollbar-width: thin;
+  scrollbar-color: var(--surface) var(--surface-soft);
+}
+
 .todo-modal select {
   appearance: none;
   padding-right: 32px;
-  background: white url("../images/arrow-down.svg") no-repeat right 16px center;
+  background-image: url("../images/arrow-down.svg");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
   cursor: pointer;
+}
+
+[data-theme="dark"] .todo-modal select {
+  appearance: auto;
+  background-image: none;
+  padding-right: 8px;
 }
 
 .todo-modal input:focus-visible,
 .todo-modal textarea:focus-visible,
 .todo-modal select:focus-visible {
-  outline: 2px solid #1e5945;
+  outline: 2px solid var(--btn-bg);
   outline-offset: 2px;
 }
 
+.todo-modal textarea:focus-visible {
+  outline-offset: -2px;
+}
+
 #todo-title.invalid {
-  border-color: #e65b5b;
+  border-color: var(--priority-high-text);
 }
 
 #title-error {
   margin-top: 8px;
-  color: #b4232a;
+  color: var(--priority-high-text);
   font-size: 12px;
 }
 
@@ -194,18 +234,18 @@ html:has(.profile-modal:not(.is-hidden)) {
 }
 
 .todo-modal .high {
-  background-color: #fce9e9;
-  color: #c73c3c;
+  background-color: var(--priority-high-bg);
+  color: var(--priority-high-text);
 }
 
 .todo-modal .medium {
-  background-color: #fff3d9;
-  color: #a16c16;
+  background-color: var(--priority-medium-bg);
+  color: var(--priority-medium-text);
 }
 
 .todo-modal .low {
-  background-color: #e1f1e8;
-  color: #387b59;
+  background-color: var(--priority-low-bg);
+  color: var(--priority-low-text);
 }
 
 /* 선택한 버튼의 테두리 색상 */
@@ -224,29 +264,29 @@ html:has(.profile-modal:not(.is-hidden)) {
 }
 
 .todo-modal .cancel {
-  background-color: #eff3e8;
-  color: #4b7864;
+  background-color: var(--bg);
+  color: var(--btn-cancel-text);
 }
 
 .todo-modal .primary {
   flex: 2;
-  background-color: #1e5945;
-  color: #ffffff;
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
 }
 
 .todo-modal .primary:disabled {
-  background-color: #a5b9af;
-  color: #46665a;
+  background-color: var(--btn-disabled-bg);
+  color: var(--btn-disabled-text);
   cursor: not-allowed;
 }
 
 .todo-modal .delete {
-  background-color: #fce9e9;
-  color: #d24949;
+  background-color: var(--danger-soft);
+  color: var(--priority-high-text);
 }
 
 .todo-modal .danger {
-  background-color: #c82c2c;
+  background-color: var(--btn-danger-bg);
   color: #ffffff;
 }
 
@@ -276,16 +316,16 @@ html:has(.profile-modal:not(.is-hidden)) {
 }
 
 .todo-modal .status-badge {
-  background-color: #e1edd3;
-  color: #598447;
+  background-color: var(--stage-sprout-bg);
+  color: var(--stage-sprout-text);
 }
 
 .todo-modal .category-badge {
-  background-color: #eff3e8;
-  color: #4b7864;
+  background-color: var(--bg);
+  color: var(--link-text);
 }
 
-/* 상세 내용 및 스크롤바 */
+/* 상세 내용 */
 .todo-modal .detail-description {
   white-space: pre-wrap;
   height: 176px;
@@ -293,14 +333,12 @@ html:has(.profile-modal:not(.is-hidden)) {
   overflow-x: hidden;
   overflow-wrap: anywhere;
   padding: 16px;
-  background-color: #f5f8ef;
-  color: #738076;
+  background-color: var(--surface-soft);
+  color: var(--text-sub);
   border-radius: 12px;
   font-size: 14px;
   line-height: 1.6;
   text-align: left;
-  scrollbar-width: thin;
-  scrollbar-color: #a5b5a0 #f5f8ef;
 }
 
 /* 등록일과 수정일 */
@@ -316,7 +354,7 @@ html:has(.profile-modal:not(.is-hidden)) {
   width: 100%;
   height: 44px;
   font-size: 14px;
-  color: #738076;
+  color: var(--text-sub);
 }
 
 .todo-modal .date-row span {
@@ -324,18 +362,18 @@ html:has(.profile-modal:not(.is-hidden)) {
   flex-shrink: 0;
   font-size: 14px;
   font-weight: 500;
-  color: #738076;
+  color: var(--text-sub);
 }
 
 .todo-modal .date-row time {
   font-size: 14px;
   font-weight: 500;
-  color: #202923;
+  color: var(--text);
 }
 
 /* 가운데 구분선 */
 .todo-modal .date-row + .date-row {
-  border-top: 1px solid #dce3da;
+  border-top: 1px solid var(--border);
 }
 
 /* 삭제 확인 */
@@ -352,8 +390,8 @@ html:has(.profile-modal:not(.is-hidden)) {
   height: 64px;
   flex-shrink: 0;
   margin: 0 auto;
-  background-color: #fce9e9;
-  color: #c82c2c;
+  background-color: var(--danger-soft);
+  color: var(--priority-high-text);
   border-radius: 50%;
 }
 
@@ -381,7 +419,7 @@ html:has(.profile-modal:not(.is-hidden)) {
   min-height: 56px;
   flex-shrink: 0;
   padding: 16px 8px;
-  background-color: #f5f8ef;
+  background-color: var(--surface-soft);
   border-radius: 12px;
   font-size: 16px;
   font-weight: 700;
@@ -391,7 +429,7 @@ html:has(.profile-modal:not(.is-hidden)) {
 /* 삭제 안내 문구 */
 .todo-modal .delete-message {
   width: 100%;
-  color: #849087;
+  color: var(--text-sub);
   font-size: 14px;
   line-height: 25px;
   flex-shrink: 0;
@@ -446,15 +484,15 @@ html:has(.profile-modal:not(.is-hidden)) {
 }
 
 .todo-modal .cancel:hover {
-  background-color: #dfe8d7;
+  background-color: var(--border);
 }
 
 .todo-modal .primary:hover:not(:disabled) {
-  background-color: #164634;
+  background-color: var(--btn-hover);
 }
 
 .todo-modal .delete:hover {
-  background-color: #f7cece;
+  background-color: var(--danger-soft-hover);
 }
 
 .todo-modal .danger:hover {
@@ -462,7 +500,7 @@ html:has(.profile-modal:not(.is-hidden)) {
 }
 
 .todo-modal .close-button:hover {
-  background-color: #e4ebdc;
+  background-color: var(--border);
 }
 
 @keyframes modal-open {
