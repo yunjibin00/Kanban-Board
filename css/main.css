@@ -166,6 +166,11 @@
   .header .btn-primary__text {
     display: none;
   }
+
+  .header .header__logo-text {
+    width: 91px;
+    height: auto;
+  }
 }
 
 /* 모바일 374px 이하 */
@@ -186,6 +191,9 @@ body {
 
 main {
   margin: 0 auto;
+  max-width: var(--container-max);
+  padding: 0 var(--container-pad);
+  box-sizing: border-box;
   max-width: 1280px;
   min-height: 1318px;
 }
