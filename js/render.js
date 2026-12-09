@@ -41,23 +41,11 @@ function createCard(todo, index) {
   card.querySelector(".date").textContent = "심은 날 " + todo.createdAt;
 
   let updated = card.querySelector(".updated-date");
-
-  if (!updated) {
-    updated = document.createElement("span");
-    updated.className = "updated-date";
-
-    const dateArea = card.querySelector(".date-area");
-
-    if (dateArea) {
-      dateArea.querySelector(".date-edit-btn")?.append(updated);
-    } else {
-      const date = card.querySelector(".date");
-      date.insertAdjacentElement("afterend", updated);
-    }
-  }
+  const dateArea = card.querySelector(".date-area");
+  const dateButton = dateArea?.querySelector(".date-edit-btn");
 
   updated.textContent =
-    todo.updatedAt && todo.updatedAt !== "-" ? +todo.updatedAt : "";
+    todo.updatedAt && todo.updatedAt !== "-" ? todo.updatedAt : "";
 
   const category = document.querySelector(
     `#category option[value="${todo.category}"]`,

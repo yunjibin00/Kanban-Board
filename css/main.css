@@ -744,6 +744,29 @@ main {
   font-weight: 500;
 }
 
+/* 날짜 글씨 */
+.task-card .date {
+  color: var(--text-sub);
+  font-size: 14px;
+  font-family: "Noto Sans KR", sans-serif;
+  font-weight: 500;
+}
+
+/* 수정 및 완료 날짜 */
+.task-card .date-edit-btn {
+  border: none;
+  background: none;
+  color: var(--stage-seed-text);
+  font-size: 14px;
+  font-family: "Noto Sans KR", sans-serif;
+  font-weight: 500;
+  cursor: default;
+}
+
+.tree .date-edit-btn {
+  color: var(--link-text);
+}
+
 /*나무 전체 박스*/
 .tree {
   --board-bg: var(--stage-tree-bg);
