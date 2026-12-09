@@ -7,12 +7,12 @@ const lists = document.querySelectorAll(".task-list");
 
 function readDescription(card) {
   const description = card.querySelector(".description").cloneNode(true);
-  description.querySelectorAll("br").forEach(br => br.replaceWith("\n"));
+  description.querySelectorAll("br").forEach((br) => br.replaceWith("\n"));
   return description.textContent.trim();
 }
 
 export function getSampleTodos() {
-  return samples.map(card => ({
+  return samples.map((card) => ({
     sample: card.dataset.sample,
     title: card.querySelector(".detail-btn").textContent,
     description: readDescription(card),
@@ -26,7 +26,7 @@ export function getSampleTodos() {
 }
 
 function createCard(todo, index) {
-  const sample = samples.find(card => card.dataset.sample === todo.sample);
+  const sample = samples.find((card) => card.dataset.sample === todo.sample);
   const card = (sample || samples[0]).cloneNode(true);
   delete card.dataset.sample;
   card.dataset.index = index;
@@ -39,31 +39,56 @@ function createCard(todo, index) {
   }
   card.querySelector(".status-select").value = todo.status;
   card.querySelector(".date").textContent = "심은 날 " + todo.createdAt;
-  const updated = card.querySelector(".updated-date");
-  if (updated) updated.textContent = todo.updatedAt;
 
-  const category = document.querySelector(`#category option[value="${todo.category}"]`);
-  card.querySelector(".project").textContent = todo.category ? "#" + category.textContent : "미분류";
+  let updated = card.querySelector(".updated-date");
+
+  if (!updated) {
+    updated = document.createElement("span");
+    updated.className = "updated-date";
+
+    const dateArea = card.querySelector(".date-area");
+
+    if (dateArea) {
+      dateArea.querySelector(".date-edit-btn")?.append(updated);
+    } else {
+      const date = card.querySelector(".date");
+      date.insertAdjacentElement("afterend", updated);
+    }
+  }
+
+  updated.textContent =
+    todo.updatedAt && todo.updatedAt !== "-" ? +todo.updatedAt : "";
+
+  const category = document.querySelector(
+    `#category option[value="${todo.category}"]`,
+  );
+  card.querySelector(".project").textContent = todo.category
+    ? "#" + category.textContent
+    : "미분류";
   if (!sample || sample.dataset.priority !== todo.priority) {
     const badge = card.querySelector(".task-badges span:last-child");
     badge.className = "card-priority " + todo.priority;
-    badge.textContent = document.querySelector(`#todo-form [data-priority="${todo.priority}"]`).textContent;
+    badge.textContent = document.querySelector(
+      `#todo-form [data-priority="${todo.priority}"]`,
+    ).textContent;
   }
   return card;
 }
 
 export function renderBoard(todos) {
-  lists.forEach(list => {
-    list.querySelectorAll(".task-card").forEach(card => card.remove());
+  lists.forEach((list) => {
+    list.querySelectorAll(".task-card").forEach((card) => card.remove());
   });
 
   todos.forEach((todo, index) => {
-    const list = document.querySelector(`.task-list[data-status="${todo.status}"]`);
+    const list = document.querySelector(
+      `.task-list[data-status="${todo.status}"]`,
+    );
     list.insertBefore(createCard(todo, index), list.querySelector(".seed-btn"));
   });
 
   const counts = {};
-  lists.forEach(list => {
+  lists.forEach((list) => {
     const status = list.dataset.status;
     counts[status] = list.querySelectorAll(".task-card").length;
     document.querySelector(`#tab-${status}-count`).textContent = counts[status];
