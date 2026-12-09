@@ -4,14 +4,13 @@ import {
   NICKNAME_MAX_LENGTH,
 } from "./constants.js";
 import { getNicknameError } from "./nickname.js";
+import "./theme.js";
 
-const html = document.querySelector("html");
 const nicknameForm = document.querySelector(".nickname_form");
 const nicknameInput = document.querySelector("#nickname-input");
 const submitButton = document.querySelector(".submit_button");
 const errorMessage = document.querySelector(".error_message");
 const nicknameCount = document.querySelector("#nickname-count");
-const darkModeBtn = document.querySelector(".dark_btn");
 nicknameInput.maxLength = NICKNAME_MAX_LENGTH;
 let errorTimerId = null;
 
@@ -238,18 +237,6 @@ nicknameForm.addEventListener("submit", function (event) {
 nicknameInput.addEventListener("input", function () {
   submitButton.disabled = nicknameInput.value.length === 0 ? true : false;
   updateInputLimit(nicknameInput.value);
-});
-
-// ------------------------------
-
-// 다크모드 버튼 클릭 시
-darkModeBtn.addEventListener("click", function () {
-  const darkState = html.getAttribute("data-theme");
-  if (darkState === "dark") {
-    html.removeAttribute("data-theme");
-  } else {
-    html.setAttribute("data-theme", "dark");
-  }
 });
 
 // ------------------------------
