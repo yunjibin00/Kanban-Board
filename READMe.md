@@ -2,7 +2,7 @@
 
 오늘의 할 일이 내일의 나를 키워요. 할 일을 씨앗처럼 심고, 키우고, 열매 맺는 성장형 칸반보드 투두리스트
 
-배포 주소: https://yunjibin00.github.io/kanban-todo/
+배포 주소: https://yunjibin00.github.io/Kanban-Board/
 Figma 시안: https://www.figma.com/proto/fPTDuWeCuA2AvnTmsCdFNw/5%EC%A1%B0-%EB%94%94%EC%9E%90%EC%9D%B8-%EC%8B%9C%EC%95%88?node-id=144-1634&t=Y0TdC0bMRsLuKJnH-1
 
 -목차
