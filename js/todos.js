@@ -1,9 +1,14 @@
-import { openForm, openDetailModal, openDeleteModal, getFormValues } from "./modal.js";
+import {
+  openForm,
+  openDetailModal,
+  openDeleteModal,
+  getFormValues,
+} from "./modal.js";
 import { loadTodos, saveTodos } from "./storage.js";
-import { getSampleTodos, renderBoard } from "./render.js";
+import { renderBoard } from "./render.js";
 
 const board = document.querySelector(".card-board");
-let todos = loadTodos() ?? getSampleTodos();
+let todos = loadTodos() ?? [];
 let selectedIndex = null;
 
 renderBoard(todos);
@@ -73,25 +78,41 @@ board.addEventListener("change", function (event) {
   const status = event.target.value;
   const nextTodos = [...todos];
   nextTodos[index] = { ...todos[index], status, updatedAt: getToday() };
-  if (!applyChanges(nextTodos, status)) event.target.value = todos[index].status;
+  if (!applyChanges(nextTodos, status))
+    event.target.value = todos[index].status;
 });
 
-document.querySelector("#todo-form").addEventListener("submit", function (event) {
-  event.preventDefault();
-  const todo = getFormValues();
-  if (!todo.title) return;
+document
+  .querySelector("#todo-form")
+  .addEventListener("submit", function (event) {
+    event.preventDefault();
+    const todo = getFormValues();
+    if (!todo.title) return;
 
-  const nextTodos = [...todos];
-  if (selectedIndex === null) {
-    nextTodos.unshift({ ...todo, created: Date.now(), createdAt: getToday(), updatedAt: "-" });
-  } else {
-    nextTodos[selectedIndex] = { ...todos[selectedIndex], ...todo, updatedAt: getToday() };
-  }
+    const nextTodos = [...todos];
+    if (selectedIndex === null) {
+      nextTodos.unshift({
+        ...todo,
+        created: Date.now(),
+        createdAt: getToday(),
+        updatedAt: "-",
+      });
+    } else {
+      nextTodos[selectedIndex] = {
+        ...todos[selectedIndex],
+        ...todo,
+        updatedAt: getToday(),
+      };
+    }
 
-  if (applyChanges(nextTodos, todo.status)) document.querySelector("#register-modal").close();
-});
+    if (applyChanges(nextTodos, todo.status))
+      document.querySelector("#register-modal").close();
+  });
 
-document.querySelector("#todo-delete-confirm").addEventListener("click", function () {
-  const nextTodos = todos.filter((todo, index) => index !== selectedIndex);
-  if (applyChanges(nextTodos)) document.querySelector("#delete-modal").close();
-});
+document
+  .querySelector("#todo-delete-confirm")
+  .addEventListener("click", function () {
+    const nextTodos = todos.filter((todo, index) => index !== selectedIndex);
+    if (applyChanges(nextTodos))
+      document.querySelector("#delete-modal").close();
+  });

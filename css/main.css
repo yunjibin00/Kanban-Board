@@ -6,14 +6,14 @@
 }
 
 .header__inner {
-  max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 var(--container-pad);
   box-sizing: border-box;
   display: flex;
   justify-content: space-between;
   align-items: center;
   height: 79px;
+  padding: 0 16px;
+  max-width: 1280px;
 }
 
 .header svg {
@@ -190,17 +190,12 @@ body {
 }
 
 main {
-  margin: 0 auto;
-  max-width: var(--container-max);
-  padding: 0 var(--container-pad);
   box-sizing: border-box;
-  max-width: 1280px;
   width: 100%;
+  max-width: 1280px;
   min-height: 0;
-  padding: 0 24px;
-  padding-bottom: 90px;
-
-  box-sizing: border-box;
+  padding: 0 16px 90px;
+  margin: 0 auto;
 }
 
 .toolbar {
@@ -287,7 +282,6 @@ main {
   width: 100%;
   min-width: 0;
   height: auto;
-  min-height: 720px;
   padding: 16px;
   background-color: var(--board-bg);
   border-radius: 12px;
@@ -398,6 +392,14 @@ main {
   flex-direction: column;
   gap: 16px;
   margin-top: 16px;
+  max-height: 636px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--text-sub) transparent;
+}
+
+.task-list > * {
+  flex-shrink: 0;
 }
 
 /* 개별 할 일 카드 */
@@ -604,7 +606,9 @@ main {
 
 /*씨앗 심기 버튼*/
 .seed-btn {
-  position: relative;
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
   width: 100%;
   height: 44px;
   box-sizing: border-box;
@@ -616,6 +620,16 @@ main {
   font-size: 14px;
   font-family: "Noto Sans KR", sans-serif;
   border: 0;
+}
+
+@media (min-width: 768px) {
+  .seed-btn::before {
+    content: "";
+    position: absolute;
+    inset: -16px 0 0 0;
+    background-color: var(--board-bg);
+    z-index: -1;
+  }
 }
 
 .seed-btn.todo {
@@ -678,7 +692,6 @@ main {
   width: 100%;
   min-width: 0;
   height: auto;
-  min-height: 720px;
   padding: 16px;
   background-color: var(--board-bg);
   border-radius: 12px;
@@ -737,7 +750,6 @@ main {
   width: 100%;
   min-width: 0;
   height: auto;
-  min-height: 720px;
   padding: 16px;
   background-color: var(--board-bg);
   border-radius: 12px;
@@ -1384,6 +1396,8 @@ main {
   .card-board .task-list {
     margin-top: 0;
     gap: 8px;
+    max-height: none;
+    overflow-y: visible;
   }
   .card-board {
     margin-top: 8px;
@@ -1407,7 +1421,7 @@ main {
   justify-content: center;
   gap: 10px;
   width: 100%;
-  min-height: 300px;
+  min-height: 275px;
   text-align: center;
 }
 
@@ -1933,7 +1947,7 @@ main {
 .jw-timer-display {
   margin-bottom: 8px;
   font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(22px, 3.2vw, 40px);
+  font-size: 40px;
   font-weight: 700;
   color: var(--brand-text);
   line-height: 1.2;
@@ -2074,7 +2088,7 @@ main {
   align-items: center;
   gap: 0.08em;
   font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(22px, 3.2vw, 40px);
+  font-size: 40px;
   font-weight: 700;
   color: var(--accent-lime);
   line-height: 1;
@@ -2147,12 +2161,16 @@ main {
   margin: 0 0.1em;
 }
 
+.jw-user-name .mobile-only {
+  display: none;
+}
+
 .jw-icon-slash {
   height: 0.95em;
   margin: 0 0.12em;
 }
 
-/* 태블릿 (769px ~ 1024px) */
+/* 태블릿 (768px ~ 1024px) */
 @media (max-width: 1024px) {
   #jw-header {
     padding: 24px 0 16px;
@@ -2287,7 +2305,7 @@ main {
 }
 
 /* 모바일 (~768px) */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   #jw-header {
     padding: 14px 0 10px;
     flex-direction: column;
@@ -2299,6 +2317,15 @@ main {
     font-size: 10px;
     gap: 4px;
     margin-bottom: 4px;
+  }
+
+  .jw-greeting-message,
+  .jw-icon-dot {
+    display: none;
+  }
+
+  .jw-user-name .mobile-only {
+    display: inline;
   }
 
   .jw-user-name {
@@ -2327,6 +2354,9 @@ main {
   .jw-timer-header h2,
   .jw-water-header h2 {
     font-size: 13px;
+  }
+  .jw-timer-display {
+    font-size: 32px;
   }
 
   .jw-timer-footer {
@@ -2360,6 +2390,9 @@ main {
     padding: 16px 14px;
     grid-template-columns: 64px minmax(0, 1fr);
     column-gap: 14px;
+  }
+  .jw-grow-progress-value {
+    font-size: 32px;
   }
 
   .jw-grow-content {
